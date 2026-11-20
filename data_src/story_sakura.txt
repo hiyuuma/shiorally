@@ -1,0 +1,1509 @@
+@event sakura_c1
+title: 4月上旬　名前を呼ぶ一本
+bgm practice
+bg gym_evening
+outfit sakura sport
+show sakura normal center
+narr: 就任翌日の放課後。桜が球かごを台の横へ運ぶ。
+sakura: 一毅、そこ。球、踏むよ。
+you: 分かってる。今、拾おうとしてた。
+sakura(smile): その返事、家の前でも聞いた。
+narr: 桜は左手のラケットで球をすくう。
+narr: 白いヘアピンが夕日に小さく光る。
+you: コーチ初日の次の日に、もう信用がない。
+sakura: 昨日だけで昔の分は消えないでしょ。
+narr: 桜が笑って、フォア側へ体を寄せる。
+sakura: じゃ、今日の私を見て。昔の分は抜き。
+narr: 相手のブロックを、桜のフォアドライブが押し戻す。
+se hit
+narr: 左足を残し、次の球へ小さく構え直す。
+you: 打った後、前に残れるようになったな。
+sakura: うん。下がると、次の短い球が遠いから。
+narr: 体育館の入口で、見学の生徒が声をひそめる。
+unknown: あの人、高瀬の幼なじみだって。
+unknown: 天才のそばにいたなら、強いんだろうな。
+narr: 桜の次のドライブが台の端を越える。
+sakura(normal): 球、ちょっと浮いた。
+you: 今のは振る前に、入口を見た。
+sakura: 見てない。……いや、見た。
+narr: 桜は落ちた球を追わず、かごへ手を入れる。
+sakura: 言われるの、別に珍しくないよ。
+sakura: でも私、横で見てただけじゃないんだけど。
+choice
+> 「今の足の戻し方を教えて」 => trust sakura +6; goto FOOT
+> 「桜の一本として見てる」 => bond sakura +5; goto NAME
+:FOOT
+sakura(focus): 打って終わりにしない。左足で、戻る場所を残す。
+you: なるほど。俺の言い方より、その方が伝わる。
+sakura: じゃ、書いて。青木桜の説明って。
+you: 分かった。今の言葉をそのまま残す。
+goto JOIN
+:NAME
+sakura(worried): そう言うなら、いいところだけ見ないで。
+you: 次の球への入り方も、今のミスも見る。
+sakura: うん。それなら、もう一本打てる。
+narr: 桜は入口から台へ、目線を戻す。
+goto JOIN
+:JOIN
+narr: 一毅が記録帳の見出しに、青木桜と書く。
+sakura: 大きすぎ。試合の看板じゃないんだから。
+you: 小さくすると、あとで読めなくなる。
+sakura(smile): 自分の字の問題じゃん。
+narr: 桜の短い笑いが、打球音の間へ入り込む。
+sakura: あとさ。帰り、一緒のつもりで待たなくていいよ。
+you: 自主練、残るのか。
+sakura: 今日はね。帰る時は、私から声かける。
+you: 了解。俺も仕事が残ってる。
+sakura: じゃあ、お互い終わってから相談。
+narr: 幼なじみの返事に、一つ新しい約束が増える。
+narr: 桜は左手で球を包み、台へ向き直る。
+sakura(focus): 今度は入口じゃなく、返ってくる球を見る。
+narr: 球が台を二度たたき、桜の前で跳ねる。
+se hit
+stat sakura footwork +1
+team +2
+
+@event sakura_c2
+title: 4月下旬　止めた映像の先
+bgm practice
+bg clubroom
+show sakura normal center
+narr: 部室の画面で、中学時代のダブルス映像が動く。
+narr: 一毅が打ち、拓海が場所を空ける。
+sakura: この試合、私、観客席の一番端にいた。
+you: 球が飛んできて、拾ってくれたよな。
+sakura: 覚えてるの、そこなんだ。
+narr: 桜が一時停止を押す。一毅の足が画面に残る。
+sakura: ここの回り込み、ずっと真似してた。
+you: 右利きの俺を、左右反対に？
+sakura: そこは反対。でも、待つ位置まで同じにしてた。
+narr: 桜は机の上に紙を置き、台を四角く描く。
+sakura: 左利きなら、こっちから角度が出るのに。
+sakura: 一毅みたいに大きく動いて、狭くしてた。
+you: 俺にはあの場所が必要だった。桜には違うかもな。
+sakura(worried): 格好よかったから、理由は後でいいと思った。
+narr: 部室の戸が軽くたたかれる。
+takumi: 懐かしい音がした。俺の空振り、編集してくれよ。
+you: 証拠は消さない。
+takumi: 桜まで研究してんの？　容赦ないな。
+sakura: 一毅がどくの、遅いところも見てる。
+takumi: そうそう。天才にも、どいてって言わなきゃ。
+narr: 拓海の声と一緒に、画面の再生が始まる。
+narr: 映像の拓海が一毅へ短く声を飛ばす。
+sakura: あ、今の一本。拓海が先にコースを作った。
+takumi: ようやく俺の見せ場か。じゃ、男子部戻る。
+narr: 戸が閉まり、二人分の足音が画面に続く。
+you: 俺だけの形じゃなかったんだな。
+sakura: 知ってたはずなのに、見えてなかった。
+choice
+> 「桜ならどこで待つ？」 => trust sakura +6; goto DRAW
+> 「真似した理由も残そう」 => bond sakura +4; goto KEEP
+:DRAW
+sakura(focus): 台から離れすぎない。返球が浅いなら、ここ。
+narr: 桜が台の角のそばに、小さな丸を描く。
+you: その位置で、ミドルに来た球も打てるか試そう。
+sakura: うん。映像の正解じゃなく、私の足で確かめる。
+goto JOIN
+:KEEP
+sakura: あこがれまで、なかったことにしなくていい？
+you: それで始めた練習は、桜の時間だろ。
+sakura(smile): そっか。じゃあ、この映像は借りとく。
+sakura: ただし明日は、私の映像も並べる。
+goto JOIN
+:JOIN
+narr: 桜が紙の上に、待つ位置を二つ描く。
+sakura: 似てるとか違うとか、言う前に見たい。
+sakura: どっちで次の球に届くか。
+you: 台のこちら側からも撮ろう。左足が見えるように。
+sakura: 一毅、今ちゃんと、私の足って言ったね。
+you: 言った。間違ってるところがあれば、止めてくれ。
+sakura: 止めるよ。動画みたいに遠慮なく。
+narr: 桜が保存名に、自分の名前を打ち込む。
+narr: 昔の二人の映像は、消さずに隣へ残す。
+sakura(normal): 明日、拓海にもレシーブ頼んでみる。
+you: あいつの得意なコースから始めよう。
+sakura: うん。誰の真似かより、誰が返すかだね。
+narr: 再生バーが進む。桜の手は停止ボタンから離れる。
+stat sakura tactics +1
+
+@event sakura_c3
+title: 5月中旬　譲られない席
+bgm match_close
+bg gym_day
+outfit sakura sport
+show sakura focus left
+show megumi normal right
+narr: 校内戦の台へ、桜がタオルを置く。
+sakura: めぐみ先輩、今日は遠慮しません。
+megumi: いつも要らないよ。エースの席も譲らない。
+narr: 桜の左手から、短い下回転サーブが出る。
+narr: めぐみはストップで返し、桜を台へ引く。
+se hit
+narr: 次はミドル。桜の肘が詰まり、球が上がる。
+sakura: ……もう一歩、横だった。
+you: 打ちに行く前に、次の戻り場所も見よう。
+megumi: 高瀬、今の一言は分かった。
+narr: 桜がうなずき、球を左の掌へ載せる。
+narr: フォアドライブの角度が、めぐみのバックを押す。
+se hit
+narr: それでも、返るブロックは桜の待つ場所を外す。
+sakura: 読まれてる。
+megumi: 読ませてる。打つ前に、そこしか見てない。
+narr: 校内戦の終了を告げる声が響く。
+se game
+narr: 桜が台の向こうのめぐみへ握手を求める。
+sakura(sad): ありがとうございました。次、またお願いします。
+megumi: 受けるよ。私がいる間は、何回でも。
+narr: めぐみが球かごへ戻り、反復練習を始める。
+hide megumi
+sakura: 優しく譲られるより、いい。……でも、悔しい。
+you: 最後の一本、途中で目線が先に動いた。
+sakura: 分かってる。決めたくて、返球の前に決めた。
+narr: 桜はタオルを顔の前で止め、下ろす。
+choice
+> 「今、何を練習したい？」 => trust sakura +6; goto ASK
+> 「悔しい顔のままでいい」 => bond sakura +5; goto FACE
+:ASK
+sakura(focus): コースを選ぶ前に、相手のラケットを見る練習。
+you: 返球を二種類にしてもらおう。先輩に頼めるか。
+sakura: 頼む。一本ずつ教えてください、じゃなくて。
+sakura: 私が選べるように、返してくださいって。
+goto JOIN
+:FACE
+sakura: 泣くと思ってる？　今は、ちょっと腹立ってる。
+you: 俺にも言っていい。さっきの助言が遅かったなら。
+sakura: 遅かった。でも私も、聞くのを遅らせた。
+you: 次はタイムアウトの前に、合図を決めよう。
+goto JOIN
+:JOIN
+show suzu normal right
+suzu: 桜先輩。次は私が挑戦します。
+sakura: めぐみ先輩に？
+suzu: はい。先輩にも、その次に。次は私が勝ちます。
+narr: 桜の手が、タオルを畳む途中で止まる。
+sakura(focus): 予約だけで席は取れないよ。
+suzu: だから、台で言います。
+sakura(smile): それなら受ける。私も、予約して終わらない。
+narr: すずが台へ向かう。桜は離れず、そのサーブを見る。
+you: もう休憩するか。
+sakura: 水は飲む。でも見たい。あの子の最初の一本。
+narr: 左手のラケットを置き、桜はボトルの蓋を開ける。
+sakura: 私の目標、前にも後ろにも人がいるんだね。
+you: 桜は、その間で何を選ぶ？
+sakura: 後で答える。今、ちょっと考える。
+narr: 桜の目線が、他人の席から台の白線へ移る。
+stat sakura adapt +1
+team +2
+
+@event sakura_c4
+title: 5月下旬　青木桜の目標
+bgm intimate
+bg road_sunset
+show sakura normal center
+narr: 県予選の案内を持ち、二人は海沿いの道へ出る。
+narr: 桜が歩幅を落とし、案内の自分の名前をなぞる。
+sakura: 一毅。今日は、途中で言葉を足さないで聞いて。
+you: 分かった。
+sakura(focus): 私、自分の名前で全国に立ちたい。
+sakura: 一毅の幼なじみだから、じゃなくて。
+sakura: めぐみ先輩の代わりだから、でもなくて。
+narr: 波の音が、桜の言葉の切れ目へ入る。
+sakura: 一毅を支えたいのも本当だよ。
+sakura: でもそれで、私の目標を小さくしたくない。
+you: 俺のために、隣に残ろうとしてた？
+sakura(worried): たまに。練習より、一緒に帰る方を選んだり。
+sakura: 自分で選んだのに、後で誰かのせいにしそうで。
+narr: 桜が案内を折らず、鞄の平らな場所へ入れる。
+sakura: そんな自分は、台に連れていきたくない。
+you: 俺も、知ってるつもりで桜の時間を使ってた。
+sakura: だから、コーチにも幼なじみにも言っとく。
+sakura: 私は私の勝ち方で、あの場所へ行きたい。
+choice
+> 「桜が選ぶ形を聞かせて」 => trust sakura +6; goto SHAPE
+> 「支える側に俺も立ちたい」 => bond sakura +5; goto SIDE
+:SHAPE
+sakura: 前で打つ。左から、相手に遠い角度を作る。
+sakura: でも、返ってこないつもりでは打たない。
+you: 決める球と、次へつなぐ球を分けて考えよう。
+sakura(focus): うん。それなら私、説明できるかもしれない。
+goto JOIN
+:SIDE
+sakura: それ、私が遠くへ行っても言える？
+you: 言える。そばに置くことと、支えることは違う。
+sakura: 私も一毅の予定を、勝手に決めない。
+sakura: まず明日、別々に帰っても連絡はできるね。
+goto JOIN
+:JOIN
+you: 真似じゃない桜の勝ち方を、一緒に探す。
+sakura(smile): ……それ、今の一毅の言葉？
+you: うん。すぐ答えが出るとは言えないけど。
+sakura: すぐ出されたら、また真似しちゃう。
+narr: 桜が小さな石を避け、自分から道の内側を歩く。
+sakura: 選考で甘くしないでね。すずにも、先輩にも。
+you: 技術と状態で見る。最終判断は真琴先生だ。
+sakura: うん。私の願いと、登録の話は分けよう。
+narr: 曲がり角が近づく。桜は立ち止まらない。
+sakura: 明日はサーブを撮りたい。十球ずつ、同じ場所へ。
+you: 撮る角度は、桜が決めてくれ。
+sakura: 分かった。名前だけじゃなく、説明も自分で書く。
+narr: 一毅は手帳の空いた行に、桜の言葉を記す。
+you: 全国のこと、遠慮せず何度でも言ってくれ。
+sakura: 言うよ。まだ届いてない間も。
+narr: 海に向いた桜の目が、夕焼けをまっすぐ受ける。
+sakura(focus): 青木桜の目標。今日から、それで呼んで。
+flag sakura_wish
+
+@event sakura_s1
+title: 6月下旬　先手を作る言葉
+bgm practice
+bg gym_evening
+outfit sakura sport
+show sakura focus left
+show tsumugi normal right
+narr: 桜がサーブ練習の紙へ、三球目と書き込む。
+sakura: フォア前から、バッククロス。角度は出る。
+sakura: でも、その後だけ急に一毅の説明になる。
+you: 強く踏み込め、って書いてあるな。
+sakura: 何に対してか、分からないんだよね。
+tsumugi: 逆横回転なら、相手の面で返る方向も変わるよ。
+narr: つむぎがラケットを置き、受ける位置を確かめる。
+sakura: 同じコースでも、同じ球にはならない。
+you: まず、どんなレシーブを誘いたい？
+sakura: 長いツッツキ。左のフォアで先に触りたい。
+narr: 桜の逆横回転サーブが、斜めに台を横切る。
+se hit
+narr: つむぎが面を合わせ、球を短く止める。
+sakura(worried): これだ。先に振ろうとすると、台に詰まる。
+tsumugi: 回転を見て短く返せるなら、そうするかな。
+you: 今、三球目で何を選べた？
+sakura: ストップに、ストップで返してもよかった。
+sakura: 攻撃しない一本も、先手を渡さない一本になる。
+narr: 桜が紙の強くという文字に、一本線を引く。
+sakura: まず相手に横へ触らせる。私は、足を開きすぎない。
+sakura: 長く返ったら打つ。短かったら、台に寄る。
+choice
+> 「返球を言葉にしてから打とう」 => trust sakura +6; goto CALL
+> 「失敗した形も図に残そう」 => trust sakura +4; goto MAP
+:CALL
+sakura: 長い、短い。それを、自分で声に出す？
+you: 俺が教える前に、何が見えたか聞きたい。
+sakura(focus): じゃ、つむぎ。次は言うまで待たないで返して。
+tsumugi: うん。判断する時間ごと試してみよう。
+goto JOIN
+:MAP
+sakura: 成功の矢印だけじゃ、詰まる場所が消えるね。
+narr: 桜が台の手前に、小さく迷いと書く。
+you: そこへ足を置きすぎた理由も、あとで聞かせて。
+sakura: 最初から打つつもりだった。それも書いとく。
+goto JOIN
+:JOIN
+narr: 桜がもう一度、掌に球を載せる。
+sakura(focus): 長い。
+se hit
+narr: 左のドライブが、つむぎのミドルへ向かう。
+sakura: 今は角度を広げるより、相手の肘を詰めたかった。
+tsumugi: うん。どっちへ返すか、ちょっと迷った。
+you: その説明なら、次に何を確かめるか分かる。
+sakura: まだ、サーブが少し長くなる。
+sakura: 読まれた時の戻りも、形になってない。
+narr: 紙には、得点の矢印の隣に次の構えが増える。
+sakura: 一毅、答えが分かっても、先に言わないでね。
+you: まず桜の言葉を聞く。危ない無理は止めるけど。
+sakura(smile): そこは頼む。自分で考えるのと、無茶は違う。
+narr: つむぎが球を拾い、紙の端へ返球の印を足す。
+sakura: これ、私の説明で人に伝わるまで続けたい。
+narr: サーブと三球目の間に、桜自身の判断が入る。
+stat sakura serve +1
+
+@event sakura_s2
+title: 7月下旬　桜花の先手
+bgm practice
+bg camp_night
+outfit sakura sport
+show sakura focus left
+show tsumugi normal right
+narr: 合宿の夜。多目的室から、窓越しに海が見える。
+makoto: 使用時間はあと十五分。片づけまで含めてな。
+sakura: はい。最後の一本を、何本もにしません。
+narr: 桜の紙には、サーブの長さと返球の印が並ぶ。
+sakura: フォア前からバッククロス。そこは、もう言える。
+sakura: 逆横回転で触らせて、長ければ三球目で先に打つ。
+you: さっき短く返された時、何を急いだ？
+sakura: 先に攻めるのを、先に振ることだと思った。
+narr: つむぎがうなずき、受ける面を少し開く。
+tsumugi: 読めたら、短く返す。そこも試していい？
+sakura: もちろん。決まる球だけ練習しても意味ない。
+narr: 桜がトスを上げる。球が斜めの白線へ落ちる。
+se hit
+narr: つむぎのストップへ、桜は左足を台の前へ寄せる。
+narr: 小さな返球の後、もう一度バック側を待つ。
+sakura: 今、攻撃できなくても、ここに戻れた。
+you: 長い球の時と、何が違った？
+sakura: 腕じゃない。先に、足で二つの返球を待った。
+narr: 桜が紙を見ずに、次の一本を組み立てる。
+choice
+> 「今見えたことを説明して」 => trust sakura +6; goto WORD
+> 「相手に読まれる球も試そう」 => trust sakura +5; goto READ
+:WORD
+sakura(focus): 横回転で返す面を狭くする。でも返球は決めつけない。
+sakura: 浅ければ台へ。深ければ左のフォアで先に触る。
+you: うん。俺の踏み込めより、動く場所が見える。
+sakura: 言ってから打つと、自分にもちゃんと聞こえる。
+goto JOIN
+:READ
+sakura: つむぎ、次は長くミドルに返して。狙いは隠さなくていい。
+tsumugi: 分かった。三球目を打った後も、返すから。
+sakura: うん。最初の一発だけで終わりにしない。
+you: 俺は打った後の戻りを見てる。
+goto JOIN
+:JOIN
+narr: 逆横回転の球が、相手のバッククロスへ入る。
+narr: 長い返球を見て、桜が左のフォアを小さく引く。
+se hit
+narr: ドライブの後、桜の足が前陣へ戻る。
+narr: ブロックの球へ、もう一度ラケットが届く。
+sakura(smile): これ。強く打てたからじゃない。
+sakura: 自分で選んだから、次も待てた。
+tsumugi: 最初の攻撃を作って、その後の場所も残してる。
+you: 桜、この形に名前をつけるなら？
+sakura(shy): 名前まで？　じゃあ……桜花の先手。
+you: おうかのせんて。桜が咲く方の桜花だな。
+sakura: 確認しなくていい。もう言ったから。
+narr: 桜が早口で球を数え、かごを持ち上げる。
+sakura(focus): 読まれたら変える。返されたら、もう一度選ぶ。
+sakura: 一毅の必勝の形じゃなくて、私の始め方。
+narr: つむぎが紙の見出しに、桜花の先手と記す。
+se skill
+narr: 桜はその文字を見てから、自分で台を畳む。
+you: 説明も、動きも、桜が作ったな。
+sakura(smile): うん。明日は、人に伝えられるか試す。
+stat sakura tactics +2
+flag skill_sakura
+
+@event sakura_c5
+title: 9月上旬　夏のページを閉じずに
+bgm title
+bg clubroom
+show sakura normal center
+narr: 桜が夏の記録を机へ広げ、付箋を一枚外す。
+sakura: ずっと、後で読むって書いてた。
+sakura: 九月になったし。今日は、ちゃんと読もうと思う。
+you: 一緒に見てもいいか。
+sakura: うん。でも、いい夏だったねだけで済まさないで。
+if flag sakura_indiv_withdrew goto WITHDREW
+if flag sakura_team_bench goto BENCH
+if flag akane_vs_sakura goto AKANE
+goto RESULT
+:WITHDREW
+sakura(worried): 個人戦を棄権した日の欄、白いままにしてた。
+sakura: 打てなかった悔しさを、敗戦の記録にしたくなくて。
+you: 不出場は不出場として残そう。試合を作らなくていい。
+sakura: うん。次に出るための体調管理を、ここへ書く。
+if flag sakura_team_bench goto BENCH_WITHDREW
+goto TEAM
+:BENCH_WITHDREW
+sakura: 団体もベンチだった。声を出すだけでは埋まらない思いがある。
+you: その思いも、次の練習の理由として聞かせてくれ。
+goto TEAM
+:BENCH
+sakura(sad): 団体は、登録されても台には立たなかった。
+sakura: ベンチの拍手と、出たかった気持ちは両方ある。
+you: 出場したことにはしない。次の選考へ何を変える？
+sakura: 前で構え直す速さ。練習で、見える形にする。
+if flag akane_vs_sakura goto AKANE
+goto RESULT
+:AKANE
+if flag sakura_beat_akane goto AKANE_WIN
+sakura(sad): 個人戦で茜に負けたこと、まだ思い出す。
+sakura: 先に動かれると、私まで急いで振ってしまった。
+you: 茜と実際に向き合って分かったことだな。
+sakura: 次は、速さに合わせる前に自分の間を作る。
+goto RESULT
+:AKANE_WIN
+sakura(smile): 個人戦で茜に勝った一本、何度も見返した。
+sakura: でもあの速い返球、次も同じように待てるとは限らない。
+you: 勝った記録と、次の準備を分けよう。
+sakura: うん。茜の名前の横に、もう一つ課題を書く。
+goto RESULT
+:RESULT
+if flag sakura_p2 goto P2
+if flag sakura_p1 goto P1
+if flag sakura_p0 goto P0
+goto TEAM
+:P2
+sakura: 個人の県ベスト四以上。自分の名前で届いた記録は残す。
+you: その先へ進む準備も、桜の言葉で書こう。
+goto TEAM
+:P1
+sakura: 個人の県ベスト十六以上。届いた場所と、先の課題が見える。
+you: 一枚の紙に両方書けるな。
+goto TEAM
+:P0
+sakura: 個人の県ベスト十六という目標は、次へ持ち越す。
+you: 記録にない結果を足さず、今ある課題から始めよう。
+goto TEAM
+:TEAM
+if flag t3 goto T3
+if flag t2 goto T2
+if flag t1 goto T1
+if flag t0 goto T0
+goto JOIN
+:T3
+sakura: 団体の全国優勝は、部のみんなで受け止めたい。
+goto JOIN
+:T2
+sakura: 団体が全国へ進んだ夏。その先へ届かない思いも残す。
+goto JOIN
+:T1
+sakura: 団体は県ベスト八以上。全国への続きは、新しい部で作りたい。
+goto JOIN
+:T0
+sakura: 団体の県ベスト八の目標も、練習の初めに戻しておく。
+goto JOIN
+:JOIN
+narr: 桜がページの下に、今の課題と見出しをつける。
+sakura: 夏の私を、ずっと同じ場所に置いておかない。
+choice
+> 「次の一週間から書こう」 => trust sakura +6; goto WEEK
+> 「先輩にも今の言葉を届けよう」 => bond sakura +4; goto TELL
+:WEEK
+sakura: 月曜は戻り足。火曜は短いレシーブへの判断。
+you: 休む日も、同じ欄へ入れよう。
+sakura: うん。白い場所を、罪悪感で埋めない。
+goto CLOSE
+:TELL
+sakura: めぐみ先輩に？　まだまとまってないけど。
+you: まとまってないところも、相談していいだろ。
+sakura: そうだね。答えを借りるんじゃなく、今の私を話す。
+goto CLOSE
+:CLOSE
+narr: 桜は夏の付箋を捨てず、ページの裏へ貼る。
+sakura(focus): ここからの私も、ちゃんと見てて。
+narr: 閉じた記録帳の上に、新しい練習表が重なる。
+
+@event sakura_c6
+title: 10月上旬　番号を欲しいと言う
+bgm practice
+bg gym_evening
+outfit sakura sport
+show sakura focus left
+show suzu normal right
+narr: 新しい練習表に、秋季県団体の目標欄ができる。
+hiyori: 番号の希望も理由も、遠慮せず書いてね。
+sakura: 私、エースの番号を背負いたい。
+suzu: 私もです。先輩が先に書いたから、引きません。
+sakura(smile): 引かれたら困る。先に書く競争じゃないし。
+narr: 桜が鉛筆を止め、すずのサーブ練習を見る。
+suzu: 短いと思って前に入ると、長いのも来ますよ。
+sakura: じゃあ、最初から両方待つ。
+se hit
+narr: 桜のレシーブが、台の中央へ深く入る。
+narr: すずは打球を見送り、次の球を掌へ載せる。
+suzu: さっきより、戻りが早いですね。
+sakura: すずが返すつもりで打ったから。
+you: 番号の理由、今の言葉でも書けると思う。
+sakura: 得点したいだけじゃ、足りないかな。
+you: 得点したいは必要だろ。その先も聞きたい。
+sakura(focus): 流れが悪い時、自分の判断で始められる選手。
+sakura: ベンチの言葉を待つだけじゃなく、相談して選ぶ。
+narr: すずが桜の目標欄をのぞき、自分の欄へ戻る。
+suzu: 私は、先に攻めて止まらないことです。
+sakura: じゃ、互いの課題を隠さず、試し合おう。
+choice
+> 「競争の練習を一緒に組もう」 => trust sakura +6; goto RIVAL
+> 「番号と自分の名前を並べよう」 => bond sakura +5; goto OWN
+:RIVAL
+sakura: 私の苦手なミドル、すずに遠慮なく狙ってもらう。
+suzu: その代わり、私には短い球を混ぜてください。
+you: 結果だけじゃなく、迷った場面を二人で残そう。
+sakura: うん。相手を止めるより、自分を伸ばす競争にする。
+goto JOIN
+:OWN
+sakura: 誰かの番号を借りるんじゃなく、私が着るってことね。
+you: めぐみ先輩と同じ勝ち方で埋めなくていい。
+sakura: すずと違うところも、理由を言えるようにする。
+suzu: 私のことも、後輩だからって省かないでください。
+goto JOIN
+:JOIN
+narr: 桜が目標欄の下に、判断と戻り足と書く。
+sakura: 一毅に分かってもらうだけじゃ、足りない。
+sakura: ひよりにも、すずにも。私が何をしたいか言う。
+you: 起用は、練習と状態を見て真琴先生と相談する。
+sakura: うん。選ばれる約束じゃなく、挑む約束にする。
+narr: 桜が紙をひよりへ渡す。その手は引っ込まない。
+hiyori: 受け取ったよ。競争も、団体の準備として続けよう。
+suzu: 次のレシーブ練習、私からお願いしていいですか。
+sakura: いいよ。交代で、自分の狙いを言ってから。
+narr: 二人が台の左右へ分かれ、球を数える。
+you: 桜。目標の主語が、全部自分になったな。
+sakura(smile): 一年かけて待たなくても、今から使えるんだね。
+sakura(focus): 私は、私の判断で最初の一本を作る。
+narr: 左手のラケットが、台の縁で静かに構えられる。
+stat sakura focus +2
+flag g_sakura
+
+@event sakura_r1
+title: 8月中旬　いつもの仕草、知らない気持ち
+bgm daily
+bg clubroom
+show sakura normal center
+narr: 扇風機の前で、桜が冷えた水を二本並べる。
+sakura: 一毅、どっち。常温の方もある。
+you: 冷えてる方。ありがとう。
+sakura: じゃ、こっちは私。
+narr: 桜が白いヘアピンを直し、ボトルを開ける。
+narr: 指先が前髪を外す、その短い動きに一毅の目が止まる。
+sakura: ……何。ラベル、私の方が新しい？
+you: いや。今の仕草、前からしてたかなって。
+sakura(shy): ピン留めるくらい、ずっとしてるでしょ。
+sakura: ほら、明日の練習表。こっち見て。
+narr: 桜が早口で紙を差し出す。耳のそばが少し赤い。
+you: （知ってるつもりの動きが、急に遠く見える）
+narr: 一毅が紙を受け取る。その角がボトルに当たる。
+sakura(smile): ほら。今日は一毅の方が落ち着いてない。
+you: そうかもしれない。
+sakura: しっかりして、って言うといつも怒るのに。
+you: 今日は、言われても否定できない。
+narr: 桜が笑いかけてから、視線を紙へ落とす。
+sakura(worried): 私も、ちょっと変なんだよね。
+sakura: 水、好み変わったかもしれないって迷った。
+you: だから二本、選べるように？
+sakura: 昔なら勝手に渡してた。今は、聞きたくなった。
+choice
+> 「これからも聞いてほしい」 => bond sakura +6; goto ASK
+> 「俺も桜の今を知りたい」 => bond sakura +5; goto NOW
+:ASK
+sakura: じゃ、苦手な飲み物とか、変わったら言ってよ。
+you: 桜も。言わなくても分かるって、思わないようにする。
+sakura(smile): 毎回お伺い立てるのは面倒だけど。
+sakura: でも、知らない一毅がいるのは、少し面白い。
+goto JOIN
+:NOW
+sakura(shy): 今、喉が渇いてる。あと、少し緊張してる。
+you: 俺と話すのに？
+sakura: そうだよ。他の人だと、こんなに説明しない。
+narr: 桜がボトルの蓋を、何も言わず机へ置く。
+goto JOIN
+:JOIN
+narr: 練習表の時間欄に、一毅が丸をつける。
+you: 明日、リハビリで少し遅れる。
+sakura: うん。先に始める。終わったら、その日の話も聞きたい。
+you: 部活の話だけじゃなく？
+sakura: そう。言いたくないところまで聞かないけど。
+narr: 桜が白いヘアピンへ手を伸ばし、途中で止める。
+sakura(shy): もう見ないで。気にすると変になる。
+you: ごめん。でも、変だとは思ってない。
+sakura: そういう返事が、今は困るの。
+narr: 扇風機が首を振り、二人の間の紙を揺らす。
+sakura(normal): 帰り、今日は一緒に歩きたい。いい？
+you: いい。仕事、ここまでにする。
+sakura(smile): うん。私も、自分で終わりを決めてきた。
+narr: 桜が机を拭き、空いた椅子を元の場所へ戻す。
+narr: いつもの帰り道へ出るまでに、一つずつ確かめる。
+
+@event sakura_r2
+title: 10月上旬　食卓のあとで聞く今
+bgm daily
+bg black
+show sakura normal center
+narr: 高瀬家の食卓で、桜が小皿を一枚ずらす。
+yoshino: 桜ちゃん、煮物もどうぞ。食べる量は自分でね。
+sakura: ありがとうございます。これ、少しだけもらいます。
+you: 母さん、俺の皿には勝手に足すのに。
+yoshino: 今日は聞いた方がよかった？
+you: うん。まだ食べたいけど、自分で足す。
+narr: 佳乃が箸を置き、二人の返事にうなずく。
+yoshino: じゃあ、今日は二人とも自分で。
+sakura(smile): 何か、新しい家のルールみたい。
+you: ずっと同じじゃなくてもいいだろ。
+narr: 桜の笑い声が、湯気の向こうへ軽く届く。
+bg road_sunset
+bgm intimate
+narr: 夕食のあと、一毅は桜と海沿いの道へ出る。
+sakura: 今日、母さんの前で普通に話せたね。
+you: 桜まで母さんって呼ぶの、昔からだよな。
+sakura: あ。佳乃さんって言い直すと、逆に変かな。
+you: 好きな呼び方でいいと思う。今度、本人にも聞こう。
+narr: 桜が笑ってから、通学鞄の持ち方を変える。
+sakura: 前はここで、明日の卓球の話だけしてた。
+sakura: 今は、それだけで帰りたくない。
+you: じゃあ、俺から。最近、待つ時間が苦手なんだ。
+you: 教える時も、リハビリでも。答えを急いでしまう。
+sakura(worried): 私の練習でも？
+you: うん。桜が考えてるのに、言葉を足したくなる。
+sakura: それ、気づいた時に言って。私も合図できるから。
+choice
+> 「桜の今の不安も聞きたい」 => bond sakura +6; goto WORRY
+> 「黙って考える時間も作ろう」 => bond sakura +5; goto QUIET
+:WORRY
+sakura: 部活が終わった後、自分に何が残るのか怖い。
+sakura: 全国だけ言ってたら、他の話がなくなりそうで。
+you: なくさなくていい。今日、煮物の味も話してた。
+sakura(smile): あれ、私、前より好きになってた。少しずつ変わるね。
+goto JOIN
+:QUIET
+sakura: 返事がないと、怒ってるのかなって思う時がある。
+you: 考え中って言う。無視するための黙るじゃない。
+sakura: じゃあ私も、今はうまく言えないって言っていい？
+you: もちろん。言える時に、もう一度聞かせてくれ。
+goto JOIN
+:JOIN
+narr: 桜が歩道の広い場所で、一毅の方へ向き直る。
+sakura(focus): 一毅の回復を、私の予定に入れないでおくね。
+sakura: いつまでに戻って、じゃなくて。今日どうだったって聞く。
+you: 俺も、桜が全国へ行く時を勝手に決めない。
+sakura: でも、行きたいって話は何度でもするよ。
+you: 聞く。卓球の話以外も、聞きたい。
+narr: 桜が口を開き、少しだけ言葉を選ぶ。
+sakura(shy): じゃあ次、母さんの夕食じゃなくて。
+sakura: 私が、一毅を誘う。商店街の新しい店。
+you: 練習が終わった日、二人で行こう。
+sakura: うん。昔の好みを、当てるゲームはしないから。
+narr: 桜がスマホへ候補の時間を打ち込む。
+narr: 二人の予定が、一方の空欄へ押し込まれずに並ぶ。
+
+@event sakura_r3
+title: 12月上旬　答えを聞くための言葉
+bgm intimate
+bg road_sunset
+show sakura worried center
+narr: 下校の角で、一毅が桜へ声をかける。
+you: 桜。今日は、練習の相談じゃない話をしたい。
+sakura: うん。ここなら、立ち止まれる。
+if flag confess_ok goto YES
+:NOT_YET
+you: 桜が好きだ。幼なじみだから、じゃなくて。
+you: 今の桜と、恋人として一緒にいたい。
+narr: 桜は目をそらさず、鞄の持ち手を握り直す。
+sakura(worried): 言ってくれて、ありがとう。
+sakura: でも、今は全国のことしか考えられない。ごめん。
+you: ……そうか。
+sakura: 一毅が嫌だからじゃない。でも、それで曖昧にしない。
+sakura: 恋人になりたいって、今の私からは言えない。
+narr: 一毅が息を吸う。返事を急ぐ癖を、言葉の前で止める。
+you: 分かった。今の答えを、都合よく言い換えない。
+sakura(sad): 昔みたいに戻ればいい、っていうのも違うね。
+you: うん。少し気まずい。俺には、整理する時間が要る。
+sakura: それは待つ。いつまでって聞かない。
+choice
+> 「伝えたことは後悔しない」 => bond sakura +2; goto NO_HONEST
+> 「今日はここで別れよう」 => trust sakura +3; goto NO_SPACE
+:NO_HONEST
+sakura: 私も、聞かなかったことにはしない。
+you: 答えが欲しくて伝えた。だから、その答えを受け取る。
+sakura: うん。私が言えたことも、急いで変えないでね。
+narr: 一毅がうなずく。桜の手が鞄の持ち手から緩む。
+goto NO_JOIN
+:NO_SPACE
+sakura: 分かった。明日の連絡は、部の用事だけにしようか。
+you: そうしてくれると助かる。無視したいわけじゃない。
+sakura: 私も、理由を勝手に決めない。必要なことは話す。
+narr: 桜が道の先を見てから、もう一度一毅を見る。
+goto NO_JOIN
+:NO_JOIN
+sakura(focus): 練習の評価は、今日の返事と分けてほしい。
+you: 分ける。選考に持ち込まないし、今まで通りだけとも言わない。
+you: 迷ったら真琴先生に相談する。桜に責任を負わせない。
+sakura: ありがとう。私も、コーチの話はきちんと聞く。
+narr: 二人が別々の方向へ、一歩ずつ向き直る。
+sakura: 一毅。寒いから、帰ったら温かいもの飲んで。
+sakura(sad): ……その一言は、今も言いたいから。
+you: うん。桜も。今日は聞いてくれてありがとう。
+narr: 桜の返事が、風の中でもはっきり届く。
+flag confession_failed
+goto DONE
+:YES
+you: 桜が好きだ。幼なじみだから、じゃなくて。
+you: 迷っても自分で選ぶ、今の桜と一緒にいたい。
+narr: 桜の口元が動き、言いかけた言葉が止まる。
+sakura(shy): 私も。……言う順番、先に取られた。
+you: 桜も、話すつもりだった？
+sakura: うん。いつも隣にいるから好き、で済ませたくなくて。
+sakura: 考えてから聞いてくれる一毅を、今、選びたい。
+narr: 桜が鞄を持ち替え、空いた手をゆっくり下ろす。
+sakura: 私と、恋人になってくれる？
+you: なりたい。桜と、ちゃんと話しながら。
+sakura(smile): ちゃんと、が二人とも多いね。
+you: 慣れてる分、抜かしてきたことも多いから。
+sakura: じゃ、抜かさず聞く。今、うれしい？
+you: うれしい。緊張がまだ抜けないくらい。
+choice
+> 「次は部活以外でも誘いたい」 => bond sakura +6; goto YES_DATE
+> 「知らないところも教えてほしい」 => bond sakura +5; goto YES_NEW
+:YES_DATE
+sakura: うん。でも、練習を休む約束にはしないよ。
+you: お互いの予定を見て、空いた時間を選ぼう。
+sakura(shy): じゃあ、商店街の続き。今度は私が時間も決める。
+narr: 桜がスマホを取り出しかけ、今は鞄へ戻す。
+goto YES_JOIN
+:YES_NEW
+sakura: 実は、冬の海って少し苦手。風で目が痛いから。
+you: 知らなかった。帰り道、内側も選べるな。
+sakura(smile): 今日はここでいい。言ったあとに歩きたかったから。
+narr: 二人が風を避け、一歩だけ道の内側へ寄る。
+goto YES_JOIN
+:YES_JOIN
+sakura(focus): 私、全国へ行きたいのは変えない。
+you: 変えなくていい。俺のリハビリも、俺が向き合う。
+sakura: それと、番号は実力で欲しい。交際の約束と混ぜない。
+you: 分ける。コーチとして迷ったら、真琴先生にも相談する。
+narr: 桜がうなずく。その後で、やっと笑顔がほどける。
+sakura(shy): 分ける話ができて、安心した。
+sakura: だから今は、恋人として、一緒に帰りたい。
+you: うん。桜が選んだ道で帰ろう。
+narr: 同じ方向へ足音が並ぶ。答えは、二人の言葉で残る。
+flag dating
+goto DONE
+:DONE
+end
+
+@event sakura_r4
+title: 2月中旬　つなぐ手、別々の目標
+bgm intimate
+bg road_sunset
+show sakura normal center
+narr: 冷たい風の通学路で、桜が予定表を見せる。
+sakura: 来週の休日、会おうって言ってたでしょ。
+sakura: その時間、すずとレシーブを試したいんだ。
+you: 分かった。会うのは、別の日にしよう。
+sakura(worried): すぐいいよって言われると、ちょっと怖い。
+you: 会いたかったから、残念ではある。
+sakura: うん。その方が、私も話せる。
+narr: 桜が予定の横へ、短い線を引く。
+sakura: 恋人になったら、断る時に言い訳を増やすのかなって。
+sakura: コーチだから、って答えられるのも違う気がして。
+you: 今は恋人として聞いてる。練習は桜の選択だ。
+sakura: ありがとう。でも、私だけ決めて終わりにもしたくない。
+you: じゃあ、会いたい時を二人で出そう。
+narr: 桜がスマホをしまい、道の先にある広場を見る。
+sakura: その前に、今日の分を聞いてもいい？
+you: うん。
+sakura(shy): 少し遠回りしたい。一毅と、部活の話なしで。
+choice
+> 「今日は恋人として歩こう」 => bond sakura +6; goto WALK
+> 「会いたい気持ちも伝え合おう」 => bond sakura +5; goto TALK
+:WALK
+you: 練習表は、鞄にしまう。今の桜の話を聞く。
+sakura(smile): じゃ、最初は商店街のパン。前のより硬かった。
+you: そんな話でいい。俺は朝、駅で手袋を落とした。
+sakura: もう。なくし物の話は、昔からちっとも変わらない。
+goto JOIN
+:TALK
+sakura: 私、休日を替えてほしいけど、会わなくていいわけじゃない。
+you: 俺も。理解することと、寂しくないことは違う。
+sakura: 言ってくれた方が、次の予定を楽しみにできる。
+sakura(smile): じゃあ、火曜の帰り。私から誘ってもいい？
+goto JOIN
+:JOIN
+narr: 広い歩道へ出ると、桜が一度立ち止まる。
+sakura(shy): 今度は、言わないと分からない方のお願い。
+sakura: 手、つないでもいい？　無理のない方で。
+you: うん。今は左手で。
+narr: 一毅が鞄を持ち替える。桜はその動きを待つ。
+cg cg_sakura_r
+narr: 夕焼けの道で、桜が空いた手を差し出す。
+narr: 一毅の左手へ、桜の右手がそっと重なる。
+sakura: ……いつもの道なのに、変だね。
+you: 歩く速さを、前より気にしてる。
+sakura(smile): 私も。ずっと知ってた相手の手なのに。
+narr: 二人は歩き始める。つないだ手を引っ張らない。
+sakura: 一毅のリハビリがある日は、その予定を先に言って。
+sakura: 私の練習も、同じように伝えるから。
+you: 俺が全力で打てる日を、交際の予定にしないでおこう。
+sakura(focus): うん。打てるかどうかで、好きの答えは変えない。
+you: 桜の番号や勝敗でも、変えない。
+sakura: でも悔しい日は、悔しいって聞いてね。
+you: 聞く。その日に何が必要かも、桜に聞く。
+narr: 桜の指が少し緩む。一毅も、力を合わせて緩める。
+sakura: じゃあ今日は、励ましより、普通の話がいい。
+sakura: 手をつないで歩くの、もう少し慣れたい。
+you: 俺も。知らないことが増えるのが、うれしい。
+narr: 桜が風へ向けず、一毅の方へ笑顔を向ける。
+sakura(shy): 私、今の一毅の恋人でいたい。
+sakura: 知ってるから省略、はしない。一つずつ選ぶ。
+cgoff
+show sakura smile center
+narr: 分かれ道で、二人が手をほどく。
+you: 火曜、ここで待ち合わせよう。変更があれば連絡する。
+sakura: うん。今日は私から言う。会えてうれしかった。
+narr: 別々の目標へ帰る二人の間に、次の約束が残る。
+flag couple_sakura
+
+@event sakura_f1
+if flag revision_accepted goto REV
+title: 8月中旬　三人分の練習表
+bgm practice
+bg clubroom
+show sakura normal center
+goto START
+:REV
+title: 12月下旬　三人分の練習表
+bgm practice
+bg clubroom
+show sakura normal center
+sakura: この前の返事、ありがとう。今日は友達として相談するね。
+goto START
+:START
+narr: 桜が机に三枚の練習表を広げる。
+sakura: 男子部の拓海に、レシーブを頼みたいんだ。
+you: あいつなら、いつものコースで返してくれるだろ。
+sakura: いつもの、じゃない方が欲しい。
+narr: 一毅が紙を見る。桜の欄に、ミドルとある。
+sakura: 私が慣れてる球ばかりだと、練習にならない。
+takumi: で、俺の嫌な球まで練習する話？
+narr: 部室の入口から拓海の声が届く。
+sakura(smile): そう。頼む代わりに、私も返す。
+takumi: いいな。俺、ストップに前へ入るの遅いんだ。
+you: 中学の時は、そこ得意だっただろ。
+takumi: 今は深いレシーブ待ちすぎる。昔の俺で決めるなよ。
+narr: 一毅が言葉を止め、拓海の欄を見る。
+sakura: ほら。今日は三人とも、自分で説明しよう。
+you: 俺の欄、打つ練習じゃなくて質問って書いてある。
+sakura: 分からないまま答えない練習。私たちが相手する。
+takumi: 先に答えたら、笛でも吹く？
+sakura: 笛は要らない。違うって言うから。
+choice
+> 「三人とも順番に課題を言おう」 => trust sakura +6; goto TURN
+> 「俺にも質問を返してほしい」 => trust sakura +5; goto RETURN
+:TURN
+sakura: じゃ、私から。ミドルでも体を詰まらせず戻りたい。
+takumi: 俺は短い球の後、下がりすぎないこと。
+you: 俺は二人の答えが違っても、一つにまとめない。
+sakura(smile): 決まった。今日は、違う課題で同じ台を使う。
+goto JOIN
+:RETURN
+sakura: 分かった。じゃあ、今どこを見て助言しようと思った？
+you: 桜のラケット。でも足が止まる理由までは見てない。
+takumi: そこ、俺が横から撮る。俺の番は桜に頼む。
+sakura: うん。観察する側も、交代できるね。
+goto JOIN
+:JOIN
+narr: 桜が三枚を重ねず、机の端へ一列に並べる。
+sakura: 昔、一毅と拓海の練習を横で見てたでしょ。
+sakura: 今度は、見てるだけで終わりたくない。
+you: 三人とも違う役で、同じ時間にいる。
+takumi: 一毅、帰りの飲み物決める係も頼む。
+sakura: それは自分で決めて。昔みたいに全部一毅に投げない。
+takumi: はいはい。じゃ、俺はお茶で。
+narr: 紙の余白に、桜が交代の順番を書き込む。
+sakura(focus): 私の番が終わっても、二人の話を聞く。
+sakura: それが、一緒に練習するってことにしたい。
+you: 俺も。知ってる顔だからこそ、最初に聞く。
+narr: 拓海が球かごを持ち、桜が三人分の紙を運ぶ。
+narr: 昔のつながりが、今日の練習の形へ変わる。
+
+@event sakura_f2
+if flag revision_accepted goto LATE
+title: 10月下旬　昔のままにしないで
+bgm practice
+bg clubroom
+goto START
+:LATE
+title: 12月下旬　昔のままにしないで
+bgm practice
+bg clubroom
+goto START
+:START
+show sakura worried center
+narr: 文化祭の感想カードが、部室の机へ戻ってくる。
+narr: 桜が一枚を置き、自分の練習メモを開く。
+sakura: 体験の説明をしてた時、気づいたんだけど。
+sakura: 私、自分で話す方が分かることもある。
+you: そうだな。でも難しい説明は、俺が代わるよ。
+narr: 桜の指が、メモの端で止まる。
+sakura(focus): それ。頼んでない。
+you: 負担を減らしたかっただけだ。
+sakura: 一毅は私を昔のままだと思ってる。
+sakura: 人前で話すの苦手な桜は、横で球を渡せばいいって。
+you: そんなつもりじゃ……。
+narr: 一毅が最後まで言わず、椅子から体を起こす。
+sakura(sad): 知ってる。悪いつもりじゃないの、知ってるよ。
+sakura: だから私も、嫌だって言うのが遅くなる。
+narr: 桜が自分の紙へ、説明の順番を書き足す。
+sakura: 前より言えるようになったところ、試させてよ。
+you: ごめん。できない方を先に思い出した。
+sakura: 助けてほしい時は言う。今は、一回聞いて。
+choice
+> 「最後まで桜の説明を聞く」 => trust sakura +6; goto LISTEN
+> 「俺の決めつけを指摘してほしい」 => trust sakura +5; goto CHECK
+:LISTEN
+sakura: じゃ、短い下回転のレシーブ。面だけじゃなく足も見て。
+sakura: 私は先に寄りすぎると、長い球へ戻れなくなる。
+you: 相手に説明する順番も、体験してから理由なんだな。
+sakura: そう。難しい言葉を先に渡すと、固まるから。
+goto JOIN
+:CHECK
+sakura: 毎回私が止める係になるのは、ちょっと違う。
+you: そうだな。まず自分で、今の様子を見て聞く。
+sakura: それでもずれたら言う。喧嘩じゃなく、確認として。
+you: 言われた時に、昔はこうだったって返さない。
+goto JOIN
+:JOIN
+narr: 桜が椅子へ座り直す。まだ笑顔には戻らない。
+sakura: 私も一毅なら分かるって、言わずに期待してた。
+sakura: 今日は先に、聞いてほしいって言えばよかった。
+you: でも、言わない桜だけが悪かったことにはしない。
+narr: 戸の向こうで、拓海の靴音が止まる。
+takumi: 今、入っていい？　練習表の確認に来た。
+sakura: いいよ。私の説明を聞いてから、条件を変えてほしい。
+takumi: 了解。短く返す方から？
+sakura(focus): うん。でも途中で長い球も入れて。
+sakura: 一毅には、私が決めた後に見えたことを言ってほしい。
+you: 分かった。先に答えを渡さない。
+narr: 桜がペンを置き、紙を一毅にも見える向きへ返す。
+sakura: 昔の話をやめたいわけじゃないよ。
+sakura: 今日の私の返事を、昔の私で上書きしないで。
+you: うん。今の言葉を聞いた。次の練習で、変える。
+narr: 机の紙には、桜自身が選んだ説明の順番が残る。
+
+@event sakura_f3
+if flag revision_accepted goto LATE
+title: 11月下旬　助言は受け取って選ぶ
+bgm practice
+bg gym_evening
+goto START
+:LATE
+title: 12月下旬　助言は受け取って選ぶ
+bgm practice
+bg gym_evening
+goto START
+:START
+outfit sakura sport
+show sakura focus center
+narr: 桜と拓海が、条件つきの練習を始める。
+sakura: サーブの後、三球目を必ず打つ、はなし。
+takumi: 短く返ったら止める。長ければ打つ。そっちは自分で決める？
+sakura: うん。一毅は、五本終わってから意見を言って。
+you: 分かった。五本の間は、見る。
+narr: 桜の短いサーブへ、拓海が深いツッツキを返す。
+se hit
+narr: 桜のドライブがネットに当たり、手前へ落ちる。
+sakura: 今のは、打つって選んだ。失敗の理由は後で話す。
+narr: 次のサーブは長い。拓海のバックハンドが先に走る。
+narr: 桜が前陣に残り、ブロックでラリーへ戻す。
+takumi: そっちも先に打たせるんだな。
+sakura: うん。全部、私が先に振る必要はない。
+narr: 五本目が終わり、桜は台から半歩だけ離れる。
+sakura: 一毅、何が見えた？
+you: 最初のミスは、打点が低かった。回転も残ってた。
+you: 短い球を待ちすぎて、長い球への入りが遅れたと思う。
+sakura: 私は、足を止めたのが先だと思った。
+sakura: 打つ前に、失敗したら何て言われるか考えた。
+narr: 一毅が記録帳の行を一つ空ける。
+you: 俺の観察と、桜の感覚は別々に残そう。
+sakura(worried): 違う方を正解にして終わらなくていい？
+you: 次の条件を変えて、両方確かめればいい。
+choice
+> 「桜が次の条件を選んで」 => trust sakura +7; goto CHOOSE
+> 「意見が違うまま検証しよう」 => trust sakura +6; goto BOTH
+:CHOOSE
+sakura: じゃ、深い球だけ十本。迷う条件を一つ外す。
+takumi: 回転の強さは混ぜていいか。
+sakura: うん。足が止まる理由と、面の角度を分けてみたい。
+you: 記録は俺がつける。桜の選び方も一緒に。
+goto JOIN
+:BOTH
+sakura: 一毅の低い打点も、私の迷いも消さないで。
+you: 消さない。映像は横から撮って、桜の言葉を先に残す。
+takumi: 俺の返し方も聞いてくれ。深くしたつもりで、浅い時ある。
+sakura(smile): そっか。私たち、三人分の理由があるんだ。
+goto JOIN
+:JOIN
+narr: 桜はタオルを置き、自分で次の球を選ぶ。
+sakura(focus): 拓海、深く。私は左足を動かす。
+se hit
+narr: ドライブが台へ入り、拓海のブロックが返る。
+narr: 桜はもう一球をつなぎ、そこで構えを解く。
+sakura: 今のは打点も違った。でも、足を出すって決められた。
+you: 助言を信じることと、全部俺に決めさせることは違うな。
+sakura: うん。違うって言っても、一毅を信用してないわけじゃない。
+takumi: 俺もその方が助かる。得意な球ばかり頼まれないし。
+narr: 一毅が記録帳を閉じる前に、桜へ向ける。
+you: 今日は俺の質問、答えを誘導してなかったか。
+sakura: 低い打点だと思う、って先に言うと少し寄っちゃう。
+sakura: 次は何が起きた、だけで聞いてみて。
+you: 分かった。俺の練習も、続いてるな。
+sakura(smile): 一毅だけ教える側じゃないんだよ。
+narr: 拓海が球かごを持ち、残り時間を確かめる。
+takumi: 最後は俺の課題で。桜、短く返してくれ。
+sakura: 了解。私の説明も、あとで遠慮なく直して。
+narr: 台の両側が交代する。一毅は新しい見出しを書き込む。
+sakura: 昔の私たちを知ってても、今の答えは聞く。
+sakura: 今日、それが練習でできたね。
+you: うん。次も、言葉が違ったら立ち止まろう。
+narr: 三人の役が入れ替わるたび、対等な時間が増えていく。
+
+@event sakura_f4
+title: 2月下旬　明日も名前で呼び合う
+bgm intimate
+bg gym_evening
+outfit sakura sport
+show sakura normal center
+narr: 夜の体育館。片づけを終えた台に、灯りが残る。
+makoto: 鍵は私が閉める。話が終わったら玄関へおいで。
+sakura: はい。すぐ行きます。
+narr: 桜が最後の球をかごへ入れ、一毅の前に立つ。
+sakura: 来月で、この学年も終わるね。
+you: 一年前は、コーチの予定なんてなかった。
+sakura: 私も、一毅にこんなに文句を言う予定なかった。
+you: 昔から結構言ってたけど。
+sakura(smile): 今は、文句の後まで話すようになったでしょ。
+narr: 桜が手帳を開き、次年度と書いたページを見せる。
+sakura: 私は卓球を続けたい。全国へ行きたい。
+sakura: でもその先は、まだ全部決めてない。
+you: 俺も。リハビリと向き合いながら、自分の道を考える。
+sakura: 何を選んでも、昔の一毅ならって言わないで聞きたい。
+sakura: 私のことも、幼なじみだから分かるで終わらせないで。
+narr: 体育館の入口から、拓海の声が届く。
+takumi: 先に玄関で待ってる。俺だけ置いて帰るなよ。
+sakura: 帰らないよ。あとで拓海の次年度の話も聞く。
+takumi: 了解。三人とも、別の予定表で集合な。
+narr: 靴音が遠ざかる。桜が一毅へ手帳を戻す。
+choice
+> 「違う道でも、今の話を聞こう」 => trust sakura +7; goto PATH
+> 「困った時は遠慮なく呼ぼう」 => trust sakura +6; goto CALL
+:PATH
+sakura(focus): 同じ進路にそろえる約束じゃないよね。
+you: うん。別の場所にいても、分かったふりをしない。
+sakura: 私も聞く。一毅が迷ってるなら、昔の答えを渡さない。
+sakura: 拓海にもそれを言おう。三人とも、更新していく。
+goto JOIN
+:CALL
+sakura: 呼んだら必ず来て、じゃなくて。まず連絡する約束？
+you: うん。行けない日は言う。その上で何ができるか考える。
+sakura(smile): それなら続けられる。助けてが、借りにならない。
+sakura: 私も、すぐ答えられない時はちゃんと言う。
+goto JOIN
+:JOIN
+narr: 桜が手帳へ、二人の言葉を短く書く。
+sakura: 同じ場所にいることだけを、友情の条件にしない。
+you: 今日の相手の話を聞く。意見が違えば、話し直す。
+sakura: うん。格好つけすぎかな。
+you: 一週間後に忘れてたら、まず言い合おう。
+sakura(smile): 忘れた方だけ責めない。ここからまた始める。
+narr: 桜がラケットケースを置き、右の拳を前へ出す。
+sakura(focus): じゃあ、幼なじみだから、じゃなくて。
+sakura: 今の一毅を友達に選ぶ。来年も、自分で選ぶ。
+you: 俺も、今の桜と友達でいたい。
+cg cg_sakura_f
+narr: 一毅が左の拳を上げる。桜が高さを合わせる。
+narr: 二つの拳が、体育館の灯りの下で軽く触れる。
+sakura(smile): 昔の試合の合図みたい。
+you: でもこれは、二人の今の約束だな。
+sakura: うん。昔から知ってる、今も知りたい友達。
+narr: 拳が離れる。桜はその手でケースを持つ。
+sakura: 一毅の選ぶ道を、私の目標の脇役にしない。
+you: 桜の目標も、俺の復帰を待つ話にしない。
+sakura: ありがとう。その方が、一緒に先へ行ける。
+cgoff
+show sakura smile center
+narr: 二人が消灯前の白線を越え、玄関へ向かう。
+takumi: 遅い。次は俺の話を五分、聞いてくれ。
+sakura: 五分で足りる？　帰り道、ちゃんと聞くよ。
+you: 三人とも、今の課題からだな。
+narr: 桜がうなずく。体育館の鍵の音が、後ろに響く。
+flag friend_pact
+
+@event sakura_revise
+title: 12月中旬　友達という答えを、自分から
+bgm intimate
+bg clubroom
+show sakura worried center
+narr: 練習後の部室で、桜が一毅へ椅子を向ける。
+sakura: 今、私の話を聞く時間ある？
+you: ある。部の連絡とは別の話だな。
+sakura: うん。この前の返事を、変える話じゃない。
+narr: 桜は手帳を閉じ、両手を机の上へ置く。
+sakura(focus): 恋人には、今はなれない。そこは曖昧にしない。
+sakura: でも幼なじみだから、今まで通りね、も違うと思った。
+you: 俺も、同じに見せようとすると少し苦しい。
+sakura(sad): そうだよね。ちゃんと聞かなきゃ分からなかった。
+sakura: ごめん、じゃなくて、私のしたいことを言いたい。
+narr: 桜が一度息をつき、一毅の顔を見る。
+sakura: 幼なじみとしてじゃなく、友達として、ちゃんと隣にいたい。
+sakura: 一毅の今の話を聞いて、違うと思ったら言う。
+sakura: 私の話も、昔の私で決めずに聞いてほしい。
+you: 友情へ進めば、気まずさも消えるってことではないな。
+sakura: うん。すぐ消さなくていい。私も、急いで明るくしない。
+sakura: 受け入れてくれるなら、今度は二人で作り直したい。
+choice
+> 「友達として向き合いたい」 => trust sakura +6; goto ACCEPT
+> 「今は答えを出さない」 => trust sakura +2; goto WAIT
+:ACCEPT
+you: 桜の今の言葉を聞いた。俺も、友達として向き合いたい。
+sakura(smile): ありがとう。分かったつもりになったら、止め合おう。
+you: 昔の話もできる。今と同じだって決めなければ。
+sakura: うん。最初の相談、三人の練習について持ってくるね。
+narr: 桜が閉じた手帳の上に、新しい付箋を置く。
+flag revision_accepted
+goto JOIN
+:WAIT
+you: 今は答えを出さない。期待させる返事も、したくない。
+sakura(normal): 分かった。それも一毅の今の答えだね。
+sakura: 返事を急かさない。必要な部の話は、ちゃんとする。
+you: ありがとう。俺も、避けたいから黙ることはしない。
+narr: 桜は付箋を貼らず、手帳の間へ戻す。
+goto JOIN
+:JOIN
+narr: 机の向こうで、桜が椅子を元の向きへ戻す。
+sakura: 今日は聞いてくれて、ありがとう。
+you: 話してくれて、ありがとう。昔からの一言じゃないんだな。
+sakura(smile): そう。今日、言いたかった一言。
+narr: 桜が戸を開ける。廊下の明かりが机へ届く。
+narr: 二人の返事は、それぞれの意思として部室に残る。
+
+@event sakura_end_r
+title: 3月下旬　桜並木のまだ先へ
+bgm intimate
+bg road_sunset
+show sakura smile center
+narr: 年度末の海沿いの通学路に、春の風が届く。
+narr: 桜が鞄から次年度の手帳を出し、またしまう。
+sakura: 今日は予定の話、あとでいい？
+you: いいよ。少し歩こう。
+sakura: ここの桜並木、来週にはもっと咲くかな。
+you: 分からない。でも、つぼみは昨日より開いてる。
+sakura(smile): 毎日通ってるのに、前はあまり見なかったね。
+narr: 桜の白いヘアピンのそばへ、細い枝の影が落ちる。
+sakura: 一毅。四月の私って、どんな顔してた？
+you: 名前より先に、幼なじみって呼ばれるのが嫌そうだった。
+sakura: 嫌じゃないふり、下手だったね。
+you: 今は、自分から嫌なことも言うようになった。
+narr: 桜が笑い、海を見てから足元へ目を戻す。
+sakura: 夏の記録も、昔の私のまま置かずに読める。
+if flag sakura_indiv_withdrew goto SUM_WITHDREW
+if flag sakura_team_bench goto SUM_BENCH
+if flag akane_vs_sakura goto SUM_AKANE
+goto SUM_P
+:SUM_WITHDREW
+sakura: 個人戦を棄権した欄も、今は次の準備につながる場所だよ。
+if flag sakura_team_bench goto SUM_BENCH_AFTER
+goto SUM_P
+:SUM_BENCH_AFTER
+sakura: 団体でベンチにいた時間も、出たかった気持ちごと残してる。
+goto SUM_P
+:SUM_BENCH
+sakura: 団体でベンチにいた私も、今の練習の理由になってる。
+if flag akane_vs_sakura goto SUM_AKANE
+goto SUM_P
+:SUM_AKANE
+if flag sakura_beat_akane goto SUM_AKANE_WIN
+sakura: 茜との個人戦で負けた記録も、次へ試す課題と一緒にある。
+goto SUM_P
+:SUM_AKANE_WIN
+sakura: 茜との個人戦で勝った記録も、次は別の勝負だと読める。
+goto SUM_P
+:SUM_P
+if flag sakura_p2 goto SUM_P2
+if flag sakura_p1 goto SUM_P1
+if flag sakura_p0 goto SUM_P0
+goto SUM_T
+:SUM_P2
+sakura: 個人の県ベスト四以上。あの到達点は、青木桜の記録だね。
+goto SUM_T
+:SUM_P1
+sakura: 個人の県ベスト十六以上。届いた場所から、先を目指したい。
+goto SUM_T
+:SUM_P0
+sakura: 個人の県ベスト十六の目標は、次の一年へ持っていく。
+goto SUM_T
+:SUM_T
+if flag t3 goto SUM_T3
+if flag t2 goto SUM_T2
+if flag t1 goto SUM_T1
+if flag t0 goto SUM_T0
+goto JOIN
+:SUM_T3
+sakura: 団体の全国優勝も、今の部に残していく大事な夏の記録だよ。
+goto JOIN
+:SUM_T2
+sakura: 団体が全国へ進んだ夏も、届かなかった先も忘れない。
+goto JOIN
+:SUM_T1
+sakura: 団体の県ベスト八以上から、全国への道を次につなぎたい。
+goto JOIN
+:SUM_T0
+sakura: 団体の県ベスト八という目標も、私たちの次の準備になる。
+goto JOIN
+:JOIN
+narr: 桜が手帳のない方の手を、一毅へ差し出す。
+sakura(shy): 手、つないでいい？　今日は、ここの並木まで。
+you: うん。
+narr: 一毅の左手に、桜の右手が重なる。
+sakura: 私、一毅の隣にいると、昔へ戻るんだと思ってた。
+sakura: でも今は、一緒に歩いても先の話ができる。
+you: 俺も。桜の目標を聞くことが、待つ言い訳じゃなくなった。
+choice
+> 「来年の桜の話も聞きたい」 => bond sakura +6; goto NEXT
+> 「俺の選ぶ道も話していく」 => bond sakura +5; goto MY_PATH
+:NEXT
+sakura: 全国へ行きたい。これは来年も、私の目標。
+sakura: そのために休む日も、競う相手も、自分で選ぶ。
+you: 聞くよ。春の新入生にも、桜の言葉で伝えられるな。
+sakura(smile): うん。最初の説明を、一毅に丸投げしない。
+goto CLOSE
+:MY_PATH
+sakura: うん。まだ決まってなくても、今考えてることを聞きたい。
+you: リハビリと向き合って、その日の自分から考える。
+sakura: 私が先に答えを作らない。志帆さんにも、自分で話してね。
+you: そうする。桜に聞いてほしい時も、自分から言う。
+goto CLOSE
+:CLOSE
+narr: 並木の先で、まだ小さい花が一つ開く。
+sakura: 咲いたら終わりじゃないんだね。次の枝もある。
+you: 俺たちも、今日で分かったつもりにならずにいよう。
+sakura(shy): うん。来年も、一毅を好きだって自分で言いたい。
+sakura: 幼なじみの分じゃなく、恋人として。
+you: 俺も。今の桜と、また新しい一年を作りたい。
+narr: 分かれ道で手をほどき、二人が次に会う時間を確かめる。
+sakura(smile): 明日は私から連絡する。桜の咲き具合も、教える。
+you: ありがとう。俺も、見つけたことを送る。
+narr: 春の道が二つに分かれる。その先は、二人の今から続く。
+
+@event sakura_end_f
+title: 3月下旬　古い写真の、新しい三人
+bgm daily
+bg community
+show sakura normal center
+narr: 海辺の広場へ、桜が薄い封筒を持ってくる。
+sakura: 部室を整理したら、これ出てきた。
+narr: 中学時代の一毅と拓海、桜が一枚の写真に並ぶ。
+you: 桜が端で、ボール袋持ってる。
+sakura: 写真だと、また見てる係みたい。
+takumi: その後、お前に球出し交代させられたんだよな。
+sakura(smile): そう。私だって打ちたいって言った。
+narr: 桜が古い写真を、折らずに封筒へ戻す。
+sakura: あの時も言ってたのに、私も自分で忘れてた。
+you: 写真にないことは、本人に聞かないと分からない。
+takumi: 俺の決めた一本も写ってない。記憶の申請を出す。
+sakura: 申請じゃなくて話して。今は、ちゃんと聞くから。
+narr: 三人が広場のベンチへ、それぞれの鞄を置く。
+sakura: めぐみ先輩から、連絡来たよ。
+sakura: 新しい場所でも反復練習はやめない、だって。
+you: 先輩らしいな。俺たちの課題も伝えたい。
+sakura: うん。すずは、次の校内戦の相談をもうしてる。
+sakura: 私の返事を待ってくれるけど、引く気はないみたい。
+takumi: 男子部にもその勢い欲しいな。
+you: 拓海が先に、自分の目標を話せばいい。
+takumi: じゃ、俺は県で上へ行く。人の結果で遠慮しない。
+narr: 桜がうなずき、自分の手帳を開く。
+sakura(focus): 私は、私の名前で全国に立ちたい。
+sakura: 次の一年も、誰かの隣にいるために小さくしない。
+you: 俺も、自分の道を考える。まだ決まってない部分ごと。
+choice
+> 「次の目標を三人で書こう」 => trust sakura +6; goto WRITE
+> 「今の三人でも写真を撮ろう」 => trust sakura +5; goto PHOTO
+:WRITE
+sakura: いいね。達成の約束じゃなく、今望んでることを書く。
+takumi: 途中で変えたら、報告な。黙って消さない。
+you: 俺は伝わる言葉で話す。次の相手にも聞き直す。
+sakura(smile): じゃ、三人分。昔の目標を写さずに。
+goto JOIN
+:PHOTO
+sakura: いいよ。今度は、誰も球を持つ係じゃない。
+takumi: 俺、端の方がいい。変な顔でも文句言うなよ。
+you: 自分で立つ場所、選べるんだな。
+sakura(smile): うん。見返したら、その時の話をまた聞こう。
+goto JOIN
+:JOIN
+narr: 桜が広場の時計を見て、次の予定を確かめる。
+sakura: 午後は、すずとサーブの相談。帰りは別になる。
+takumi: 俺も男子部。じゃ、集合は次の空いてる日だな。
+you: 決めたら送ろう。合わなかったら、また別の日に。
+sakura: 前なら、同じ時間に帰れないと少し残念だった。
+sakura: 今も残念。でも、それだけで遠くなったとは思わない。
+narr: 一毅が古い写真の封筒を返す。桜は受け取り、自分の鞄へ入れる。
+you: 昔の写真は、昔の三人として残せる。
+sakura: うん。今の私たちは、その横に置こう。
+takumi: 次は俺の練習も見に来てくれ。桜の意見、頼む。
+sakura(focus): 見る。でも昔の得意コースで決めつけないからね。
+takumi: 望むところ。
+narr: 桜が一毅の前へ、右の拳を差し出す。
+narr: 一毅が左の拳を軽く合わせ、拓海も自分から続く。
+sakura: 別々に挑む。困ったら話す。変わったら、また聞く。
+you: あの体育館の約束、ここでも続いてるな。
+sakura(smile): うん。昔からの三人で、今からの友達。
+narr: 三つの鞄が持ち上がる。広場の道が、それぞれへ開く。
+sakura: じゃ、また。今日のことは、私から連絡する。
+narr: 桜の声が海風に乗る。次の返事は、また新しい言葉になる。
+
+@event sakura_end_open
+title: 3月下旬　答えのないページにも名前を
+bgm title
+bg road_sunset
+show sakura normal center
+narr: 年度末の下校道で、桜が一毅と同じ信号を待つ。
+sakura: 一毅。帰り、こっちだった？
+you: 今日は。用事を済ませてから帰る。
+sakura: 私も少し寄り道。じゃあ、ここまで話そう。
+narr: 桜が次年度の手帳を、鞄の外側へ入れ直す。
+sakura: まだ空白が多いんだ。練習以外は、特に。
+you: 俺のも。去年より、勝手に埋めなくなった。
+sakura: それ、私の予定も？
+you: うん。幼なじみだから一緒、って書かない。
+narr: 桜が一度黙り、ゆっくりうなずく。
+sakura(worried): 私たちのこと、はっきり結べなかったね。
+you: でも、話したことまでなかったことにはしない。
+sakura: そうだね。分かったつもりのままだった頃には戻らない。
+narr: 信号が変わる。二人が歩道へ並んで進む。
+sakura(focus): 私、次も自分の名前で全国を目指す。
+sakura: 一毅のためだから、って言って逃げない。
+you: 俺も、自分が何をしたいか、俺の言葉で考える。
+choice
+> 「今日の目標を聞けてよかった」 => trust sakura +4; goto GOAL
+> 「空白は急いで埋めなくていい」 => bond sakura +3; goto SPACE
+:GOAL
+sakura: うん。言えただけで叶うわけじゃないけど。
+you: それでも、次の練習を自分で選べる言葉だな。
+sakura: 明日は短いレシーブから。そこなら、今すぐ始められる。
+goto JOIN
+:SPACE
+sakura: 空白って、失敗の跡みたいに見えてた。
+you: まだ決めてないことを、決めたことにはしないだけだ。
+sakura(smile): そっか。後で自分の字を足せる場所だね。
+goto JOIN
+:JOIN
+narr: 曲がり角で、桜が立ち止まる。
+sakura: 今日話せて、よかった。普段通りのふりじゃなくて。
+you: 俺も。次に会ったら、その日の桜の話を聞きたい。
+sakura: 私も一毅の話を聞く。何か変わったら、教えて。
+narr: 桜は答えを求めて手を差し出さず、自分の鞄を持つ。
+sakura: 関係の名前より先に、今日の私の名前を覚えてて。
+you: 青木桜。今、自分で目標を選んでる。
+sakura(smile): うん。高瀬一毅も、昔の天才だけじゃないからね。
+narr: 二人が別の道へ歩き出す。角を曲がる前に、桜が振り返る。
+sakura: また、学校で。
+you: また。
+narr: 短い返事が届く。白いページには、二人の現在が残る。
+
+@event sakura_msg1
+title: 4月中旬　夜の連絡・忘れ物
+bgm intimate
+bg road_sunset
+se notify
+narr: スマホが震える。帰宅した夜、桜から連絡が届く。
+sakura: 一毅、部室に手帳置いてた。棚の二段目に入れといたよ。
+sakura: 勝手に中は見てない。明日、名前はちゃんと書いて。
+choice
+> 「ありがとう、明日取りに行く」 => bond sakura +2; goto THANKS
+> 「桜の忘れ物も預かるよ」 => trust sakura +2; goto RETURN
+:THANKS
+sakura: うん。朝は私がいなくても、棚から取れるから。
+sakura: 今日はもう休んで。また明日。
+goto JOIN
+:RETURN
+sakura: それは助かる。でも、私の忘れ物は本人に確認ね。
+sakura: 昔のボトルと同じだと思わないでよ。
+goto JOIN
+:JOIN
+narr: 一毅は返信を送ってから、明日の持ち物へ手帳と書く。
+
+@event sakura_msg2
+title: 5月下旬　夜の連絡・説明の練習
+bgm practice
+bg road_sunset
+se notify
+narr: スマホが震える。夜の画面に、桜の短い図が現れる。
+sakura: 左のフォアで打った後、ここに戻る。矢印、通じる？
+sakura: 一毅の図を写さず描いてみた。まず感想だけ聞きたい。
+choice
+> 「戻る位置が見えるよ」 => trust sakura +3; goto CLEAR
+> 「もう少し桜の言葉で聞きたい」 => trust sakura +2; goto WORD
+:CLEAR
+sakura: よかった。明日は、実際に足がそこへ戻るか試す。
+sakura: 図だけできた、で終わらせないから。
+goto JOIN
+:WORD
+sakura: 次の球を待つ場所を残す、って感じ。強く打つより先に。
+sakura: また明日、台で説明するね。
+goto JOIN
+:JOIN
+narr: 一毅は図を保存する。ファイル名には、桜の名前を入れる。
+
+@event sakura_msg3
+title: 7月中旬　夜の連絡・合宿の余白
+bgm intimate
+bg road_sunset
+se notify
+narr: スマホが震える。夜、桜から合宿の持ち物の質問が来る。
+sakura: 練習メモ、別の冊子にしようかな。荷物増えるけど。
+sakura: 書きたいことが多いと、先に全部埋めちゃいそうなんだよね。
+choice
+> 「試してから書く欄も作ろう」 => trust sakura +3; goto TEST
+> 「空白のまま持っていこう」 => bond sakura +2; goto BLANK
+:TEST
+sakura: それいい。思いつきと試したこと、分けられる。
+sakura: 明日、表の形だけ作ってみる。
+goto JOIN
+:BLANK
+sakura: うん。合宿で見えたことを、私の字で足す場所にする。
+sakura: 今日は表紙だけ決めて寝ようかな。
+goto JOIN
+:JOIN
+narr: 最後に、青木桜の練習帳という表紙の写真が届く。
+
+@event sakura_msg4
+title: 9月中旬　夜の連絡・新しい呼び方
+bgm intimate
+bg road_sunset
+se notify
+narr: スマホが震える。夜の通知に、桜の文字が並ぶ。
+sakura: 今日、ひよりに目標聞かれた。すずも隣にいた。
+sakura: 次期って呼ばれるより、何をしたいか先に言おうと思った。
+choice
+> 「桜は何て言った？」 => trust sakura +3; goto ASK
+> 「明日の練習も自分で選ぼう」 => bond sakura +2; goto NEXT
+:ASK
+sakura: 自分の判断で最初の攻撃を作る、って。
+sakura: 番号だけじゃ説明できないこと、もっとあるね。
+goto JOIN
+:NEXT
+sakura: うん。短いレシーブへの入り方から試す。
+sakura: すずにも条件を出してもらう。遠慮なしで。
+goto JOIN
+:JOIN
+narr: 一毅は返事を送り、新体制の練習表を開く。
+
+@event sakura_msg5
+title: 11月上旬　夜の連絡・聞き直すこと
+bgm intimate
+bg road_sunset
+se notify
+narr: スマホが震える。夜、桜から一つだけ質問が届く。
+sakura: 今日の私の説明、早口だった？　後輩に途中で聞かれた。
+sakura: 聞き返されると、前は失敗した気がした。今は直せる気がする。
+choice
+> 「聞き返せる説明だったんだね」 => trust sakura +3; goto OPEN
+> 「明日もう一度聞かせて」 => bond sakura +2; goto AGAIN
+:OPEN
+sakura: あ、それは考えてなかった。黙られるより分かるね。
+sakura: 次は、どこから分からなくなったか聞いてみる。
+goto JOIN
+:AGAIN
+sakura: うん。今度は、図を見せる前に一言で言ってみる。
+sakura: 分からなかったら、ちゃんと止めて。
+goto JOIN
+:JOIN
+narr: 一毅は、聞き直せる相手がいると返信に足す。
+
+@event sakura_msg6
+title: 1月下旬　夜の連絡・まだ白いページ
+bgm intimate
+bg road_sunset
+se notify
+narr: スマホが震える。冬の夜、桜から手帳の写真が届く。
+sakura: 新しいページ、まだ白い。書きたい目標だけ、見出しにした。
+sakura: 私は私の名前で挑む。長いから、二行になったけど。
+choice
+> 「桜の字で残せてるね」 => bond sakura +3; goto NAME
+> 「次の一本から書いていこう」 => trust sakura +2; goto ONE
+:NAME
+sakura: うん。誰かの言葉を借りなくても、書けた。
+sakura: 一毅のページも、今度話せる分だけ聞かせてね。
+goto JOIN
+:ONE
+sakura: 明日は短い球と長い球を混ぜて、自分で選ぶ。
+sakura: できたことも、迷ったことも、同じページへ。
+goto JOIN
+:JOIN
+narr: 返信のあと、画面が静かになる。明日の余白は、そのまま残る。

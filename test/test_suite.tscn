@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://test/test_suite.gd" id="1_test"]
 
-[node name="Generic2DTestSuite" type="Node"]
+[node name="TestSuite" type="Node"]
 script = ExtResource("1_test")

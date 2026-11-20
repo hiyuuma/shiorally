@@ -1,6 +1,26 @@
 {
   "version": 2,
   "groups": {
+    "audio": {
+      "name": "Audio",
+      "order": 20
+    },
+    "backgrounds": {
+      "name": "Backgrounds",
+      "order": 30
+    },
+    "cg": {
+      "name": "Cg",
+      "order": 40
+    },
+    "chars": {
+      "name": "Chars",
+      "order": 50
+    },
+    "fonts": {
+      "name": "Fonts",
+      "order": 60
+    },
     "template": {
       "name": "Template",
       "order": 0
@@ -8,13 +28,709 @@
   },
   "bundles": {},
   "assets": {
+    "assets/audio/daily.ogg": {
+      "path": "/manus-storage/game/sha256/2d4dd304209001b934c7dc6e0dde30a75519891dd5003a6b72bc394a7f915eb5.ogg",
+      "sha256": "sha256:2d4dd304209001b934c7dc6e0dde30a75519891dd5003a6b72bc394a7f915eb5",
+      "size": 1884244,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/intimate.ogg": {
+      "path": "/manus-storage/game/sha256/9bed6c45a66962687110fbc7dfba04b6f7c399e3710766a4f73a81e56fd4d1ce.ogg",
+      "sha256": "sha256:9bed6c45a66962687110fbc7dfba04b6f7c399e3710766a4f73a81e56fd4d1ce",
+      "size": 1707742,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/match.ogg": {
+      "path": "/manus-storage/game/sha256/9659bb747ab946f6f2e6d770fddcbf600330a28f65ce13e8bfe5e7cf17738712.ogg",
+      "sha256": "sha256:9659bb747ab946f6f2e6d770fddcbf600330a28f65ce13e8bfe5e7cf17738712",
+      "size": 1854463,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/match_close.ogg": {
+      "path": "/manus-storage/game/sha256/0af6ed58faffdaad2028677621bb88a708b4f8e45351ab28f6a5afb33e958e8e.ogg",
+      "sha256": "sha256:0af6ed58faffdaad2028677621bb88a708b4f8e45351ab28f6a5afb33e958e8e",
+      "size": 1935586,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/practice.ogg": {
+      "path": "/manus-storage/game/sha256/9cabeb6e3564297d47725cbb4f40cd2b9ae8935ff267ca0d93a7dfd33e8014d2.ogg",
+      "sha256": "sha256:9cabeb6e3564297d47725cbb4f40cd2b9ae8935ff267ca0d93a7dfd33e8014d2",
+      "size": 1873981,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_cancel.ogg": {
+      "path": "/manus-storage/game/sha256/8048895529479052cae935499e3262764e1eabee6be77dec9d56f97b8a149720.ogg",
+      "sha256": "sha256:8048895529479052cae935499e3262764e1eabee6be77dec9d56f97b8a149720",
+      "size": 9696,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_confirm.ogg": {
+      "path": "/manus-storage/game/sha256/85eca3a86196d6f0d2d7ce4d8884b6430dadc7f501734dd2ceeb594349ad0d83.ogg",
+      "sha256": "sha256:85eca3a86196d6f0d2d7ce4d8884b6430dadc7f501734dd2ceeb594349ad0d83",
+      "size": 7228,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_day.ogg": {
+      "path": "/manus-storage/game/sha256/d9e292343064ecfd96ce50984fbb439869707ba34bf21747bcc7b9f49c1f77c5.ogg",
+      "sha256": "sha256:d9e292343064ecfd96ce50984fbb439869707ba34bf21747bcc7b9f49c1f77c5",
+      "size": 9686,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_game.ogg": {
+      "path": "/manus-storage/game/sha256/c106fba0538df72d061b171a30e7d123412ec782e4e8cddc471bd8fd211a771d.ogg",
+      "sha256": "sha256:c106fba0538df72d061b171a30e7d123412ec782e4e8cddc471bd8fd211a771d",
+      "size": 14184,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_hit.ogg": {
+      "path": "/manus-storage/game/sha256/dd1d904e5055a5593573accaa8d96ff0b5bb4bb809b14449b9d080ccd117b7a6.ogg",
+      "sha256": "sha256:dd1d904e5055a5593573accaa8d96ff0b5bb4bb809b14449b9d080ccd117b7a6",
+      "size": 7262,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_invalid.ogg": {
+      "path": "/manus-storage/game/sha256/e2930aa3e4b8ccd7d0c5b3a8ba170772c88576c891c87cb4baa9d46a364a8c60.ogg",
+      "sha256": "sha256:e2930aa3e4b8ccd7d0c5b3a8ba170772c88576c891c87cb4baa9d46a364a8c60",
+      "size": 6845,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_notify.ogg": {
+      "path": "/manus-storage/game/sha256/d3cc15e803ffdaf8979ffb64fc80642dbc0d48936068ec05e3612407a8a678fb.ogg",
+      "sha256": "sha256:d3cc15e803ffdaf8979ffb64fc80642dbc0d48936068ec05e3612407a8a678fb",
+      "size": 9138,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_point.ogg": {
+      "path": "/manus-storage/game/sha256/acb269c989ec1e2d55b2836ca871fe03497a5d76f11faea3563a1a65f8083faf.ogg",
+      "sha256": "sha256:acb269c989ec1e2d55b2836ca871fe03497a5d76f11faea3563a1a65f8083faf",
+      "size": 8594,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_skill.ogg": {
+      "path": "/manus-storage/game/sha256/f7dde1387e1ec0cc9927de6096995191a303c50a0e834baee5af039151606ba2.ogg",
+      "sha256": "sha256:f7dde1387e1ec0cc9927de6096995191a303c50a0e834baee5af039151606ba2",
+      "size": 7460,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/se_team.ogg": {
+      "path": "/manus-storage/game/sha256/32a2b479eb2e2f802aded3b98aa4eefae0c2db62fab19f6daf3dfc39dd0bb156.ogg",
+      "sha256": "sha256:32a2b479eb2e2f802aded3b98aa4eefae0c2db62fab19f6daf3dfc39dd0bb156",
+      "size": 16369,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/audio/title.ogg": {
+      "path": "/manus-storage/game/sha256/4c525efe45cdc5c29cc39a0f70b5915eda99ae187cedcce67e525888d09782fd.ogg",
+      "sha256": "sha256:4c525efe45cdc5c29cc39a0f70b5915eda99ae187cedcce67e525888d09782fd",
+      "size": 1889036,
+      "assetType": "audio",
+      "groupId": "audio",
+      "used": true
+    },
+    "assets/backgrounds/arena.webp": {
+      "path": "/manus-storage/game/sha256/1610e3c4fbdfd77e372ea5b89dc142e25fb232c0283963fbb72fd50e0e5ee70d.webp",
+      "sha256": "sha256:1610e3c4fbdfd77e372ea5b89dc142e25fb232c0283963fbb72fd50e0e5ee70d",
+      "size": 189404,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/camp.webp": {
+      "path": "/manus-storage/game/sha256/adb2e871ef76d204e9cf52d27f33bdf1d6c354b742d919516938ebf4d9d9518b.webp",
+      "sha256": "sha256:adb2e871ef76d204e9cf52d27f33bdf1d6c354b742d919516938ebf4d9d9518b",
+      "size": 389028,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/camp_night.webp": {
+      "path": "/manus-storage/game/sha256/44f9fdd8945b105b64c415953cd45d6cb97b0d5971baa5d83aed9ea2e80e7c00.webp",
+      "sha256": "sha256:44f9fdd8945b105b64c415953cd45d6cb97b0d5971baa5d83aed9ea2e80e7c00",
+      "size": 339606,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/classroom.webp": {
+      "path": "/manus-storage/game/sha256/9849ebd81b03d6bd3a867fa3816fdeb6566058edbbe8be0ab524343279360a1e.webp",
+      "sha256": "sha256:9849ebd81b03d6bd3a867fa3816fdeb6566058edbbe8be0ab524343279360a1e",
+      "size": 131078,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/classroom_evening.webp": {
+      "path": "/manus-storage/game/sha256/8132491b01f81dd0ff32eff44b0af4ec1a2e442133b29b84455d29b15b74e3ca.webp",
+      "sha256": "sha256:8132491b01f81dd0ff32eff44b0af4ec1a2e442133b29b84455d29b15b74e3ca",
+      "size": 160566,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/clubroom.webp": {
+      "path": "/manus-storage/game/sha256/dffd82f55195aa28220bc7b4a5980ea98e4fb2fbbb60becbc6884597b01bd02e.webp",
+      "sha256": "sha256:dffd82f55195aa28220bc7b4a5980ea98e4fb2fbbb60becbc6884597b01bd02e",
+      "size": 159136,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/community.webp": {
+      "path": "/manus-storage/game/sha256/25bb78039f377eed5aa8e2cae0b390e4194de00c1f0ed13b7c43a465ea3524ec.webp",
+      "sha256": "sha256:25bb78039f377eed5aa8e2cae0b390e4194de00c1f0ed13b7c43a465ea3524ec",
+      "size": 334944,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/gym_day.webp": {
+      "path": "/manus-storage/game/sha256/83fb5bee1e95203dc893be6180e4c25915f2c8a7854371f22aa6602d1b3c0b92.webp",
+      "sha256": "sha256:83fb5bee1e95203dc893be6180e4c25915f2c8a7854371f22aa6602d1b3c0b92",
+      "size": 152512,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/gym_evening.webp": {
+      "path": "/manus-storage/game/sha256/02ac09853251ec0c536a4bb9fd87e3b57df791f477c65eecf099dbb68967c292.webp",
+      "sha256": "sha256:02ac09853251ec0c536a4bb9fd87e3b57df791f477c65eecf099dbb68967c292",
+      "size": 169662,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/road.webp": {
+      "path": "/manus-storage/game/sha256/a1cd060b93ad3cfcadfaab0ee2b45fe7e923be3a64d05a89f9879749d26a6c95.webp",
+      "sha256": "sha256:a1cd060b93ad3cfcadfaab0ee2b45fe7e923be3a64d05a89f9879749d26a6c95",
+      "size": 336588,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/road_sunset.webp": {
+      "path": "/manus-storage/game/sha256/d850009558aeecb4904643ddab592e137d58a3bb4a92085a761989b696eb3023.webp",
+      "sha256": "sha256:d850009558aeecb4904643ddab592e137d58a3bb4a92085a761989b696eb3023",
+      "size": 353504,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/backgrounds/yunagi_gym.webp": {
+      "path": "/manus-storage/game/sha256/cd5e3bf213fc9b4e0b940861e72441b93053b17d9640a3fd71966da392c47a33.webp",
+      "sha256": "sha256:cd5e3bf213fc9b4e0b940861e72441b93053b17d9640a3fd71966da392c47a33",
+      "size": 142908,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": true
+    },
+    "assets/cg/cg_akane_f.webp": {
+      "path": "/manus-storage/game/sha256/8d346b3ca9a32cf582f7fb99296f21641898b582cba4332bd194627a4ecf46f0.webp",
+      "sha256": "sha256:8d346b3ca9a32cf582f7fb99296f21641898b582cba4332bd194627a4ecf46f0",
+      "size": 164654,
+      "assetType": "image",
+      "groupId": "cg",
+      "used": true
+    },
+    "assets/cg/cg_akane_r.webp": {
+      "path": "/manus-storage/game/sha256/59ee429cd2fb00e37ea309e80132be799314baf61003ca4889098e186d00ddbe.webp",
+      "sha256": "sha256:59ee429cd2fb00e37ea309e80132be799314baf61003ca4889098e186d00ddbe",
+      "size": 226824,
+      "assetType": "image",
+      "groupId": "cg",
+      "used": true
+    },
+    "assets/cg/cg_fuko_f.webp": {
+      "path": "/manus-storage/game/sha256/89b957188e31e821ea3b42d9197e809003d2a50bb88aaa30ebc45229ce8c3abd.webp",
+      "sha256": "sha256:89b957188e31e821ea3b42d9197e809003d2a50bb88aaa30ebc45229ce8c3abd",
+      "size": 157844,
+      "assetType": "image",
+      "groupId": "cg",
+      "used": true
+    },
+    "assets/cg/cg_fuko_r.webp": {
+      "path": "/manus-storage/game/sha256/470b95a632d8a846472016ad3dc768245d0f461081a4be1fa45ac501542d6996.webp",
+      "sha256": "sha256:470b95a632d8a846472016ad3dc768245d0f461081a4be1fa45ac501542d6996",
+      "size": 139010,
+      "assetType": "image",
+      "groupId": "cg",
+      "used": true
+    },
+    "assets/cg/cg_sakura_f.webp": {
+      "path": "/manus-storage/game/sha256/be8dcfaafd24d4ec9351825f4ccafb4134cf3fd12558a7013e9a951efe5d98ab.webp",
+      "sha256": "sha256:be8dcfaafd24d4ec9351825f4ccafb4134cf3fd12558a7013e9a951efe5d98ab",
+      "size": 147020,
+      "assetType": "image",
+      "groupId": "cg",
+      "used": true
+    },
+    "assets/cg/cg_sakura_r.webp": {
+      "path": "/manus-storage/game/sha256/f8ce9ebac4766806169e8c8fa38ea3419a0acb04d8fd8cca138b97f9cc6dff50.webp",
+      "sha256": "sha256:f8ce9ebac4766806169e8c8fa38ea3419a0acb04d8fd8cca138b97f9cc6dff50",
+      "size": 237850,
+      "assetType": "image",
+      "groupId": "cg",
+      "used": true
+    },
+    "assets/chars/akane_face.webp": {
+      "path": "/manus-storage/game/sha256/1826981bac4e2dbb9b3ef768bf4e228966f1e60b19080aa1e400b15960323fd7.webp",
+      "sha256": "sha256:1826981bac4e2dbb9b3ef768bf4e228966f1e60b19080aa1e400b15960323fd7",
+      "size": 24980,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_sport_focus.webp": {
+      "path": "/manus-storage/game/sha256/2edc830415d40ace79532420f5e7a0d563a82bd444327ab8772fd40ed9504d73.webp",
+      "sha256": "sha256:2edc830415d40ace79532420f5e7a0d563a82bd444327ab8772fd40ed9504d73",
+      "size": 140236,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_sport_normal.webp": {
+      "path": "/manus-storage/game/sha256/e4d6ee567e93bf3378b9ac18613f2f81e77e84e09b71894e3f87577bba73b852.webp",
+      "sha256": "sha256:e4d6ee567e93bf3378b9ac18613f2f81e77e84e09b71894e3f87577bba73b852",
+      "size": 144166,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_sport_sad.webp": {
+      "path": "/manus-storage/game/sha256/3fd14676e4a999fd212755723a2eb6d7f3a7495e7ec51536aa3358879c20bba3.webp",
+      "sha256": "sha256:3fd14676e4a999fd212755723a2eb6d7f3a7495e7ec51536aa3358879c20bba3",
+      "size": 137646,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_sport_shy.webp": {
+      "path": "/manus-storage/game/sha256/39eb11ec9dc0c5ce9f60a60e4bf9d28897d4c25126f90dbc44c986cc710ac91f.webp",
+      "sha256": "sha256:39eb11ec9dc0c5ce9f60a60e4bf9d28897d4c25126f90dbc44c986cc710ac91f",
+      "size": 137952,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_sport_smile.webp": {
+      "path": "/manus-storage/game/sha256/aa154e2cf7cfb0a1f0280af0f0be0d6b42296867369290e390e29b0abafa629b.webp",
+      "sha256": "sha256:aa154e2cf7cfb0a1f0280af0f0be0d6b42296867369290e390e29b0abafa629b",
+      "size": 136778,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_sport_worried.webp": {
+      "path": "/manus-storage/game/sha256/9c7dbee4eea35c3ffb5f9a636641500f71fbcec274ea880fce66adbae892b2da.webp",
+      "sha256": "sha256:9c7dbee4eea35c3ffb5f9a636641500f71fbcec274ea880fce66adbae892b2da",
+      "size": 136270,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_uniform_focus.webp": {
+      "path": "/manus-storage/game/sha256/735f489911c50610d3c9ddccc90642bbb8db1c2d6b661f5f3db475554ab08559.webp",
+      "sha256": "sha256:735f489911c50610d3c9ddccc90642bbb8db1c2d6b661f5f3db475554ab08559",
+      "size": 146216,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_uniform_normal.webp": {
+      "path": "/manus-storage/game/sha256/832abe656d6594e88140187aff9efc28c396bfc791d3eaa764e57acc4d936949.webp",
+      "sha256": "sha256:832abe656d6594e88140187aff9efc28c396bfc791d3eaa764e57acc4d936949",
+      "size": 145468,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_uniform_sad.webp": {
+      "path": "/manus-storage/game/sha256/1fb3943f92ec44ea2bf1e382a2f40df94170fb08a02aefb42582c40261605a7f.webp",
+      "sha256": "sha256:1fb3943f92ec44ea2bf1e382a2f40df94170fb08a02aefb42582c40261605a7f",
+      "size": 141212,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_uniform_shy.webp": {
+      "path": "/manus-storage/game/sha256/e581d85f163340b30b282ad5ec40d5f24a082eee29742a43322b1c152078a3a4.webp",
+      "sha256": "sha256:e581d85f163340b30b282ad5ec40d5f24a082eee29742a43322b1c152078a3a4",
+      "size": 143106,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_uniform_smile.webp": {
+      "path": "/manus-storage/game/sha256/201bc03f8727c82dc200d177c8248cb21a3055ea1809102fa8c2fe80a8957b26.webp",
+      "sha256": "sha256:201bc03f8727c82dc200d177c8248cb21a3055ea1809102fa8c2fe80a8957b26",
+      "size": 145010,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/akane_uniform_worried.webp": {
+      "path": "/manus-storage/game/sha256/12b411ef8d174f2f4e50807c6f407a122a95d833e29470fb730af31300220449.webp",
+      "sha256": "sha256:12b411ef8d174f2f4e50807c6f407a122a95d833e29470fb730af31300220449",
+      "size": 144734,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_face.webp": {
+      "path": "/manus-storage/game/sha256/158cd6c597ac9b1d938ec4aa6f5699502f80db232a803f34a6655f622421b77f.webp",
+      "sha256": "sha256:158cd6c597ac9b1d938ec4aa6f5699502f80db232a803f34a6655f622421b77f",
+      "size": 26598,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_sport_focus.webp": {
+      "path": "/manus-storage/game/sha256/bd944d325a7bf80cc4494c04ab7c54e10e449f95acf9c9cd0aec57218f34e036.webp",
+      "sha256": "sha256:bd944d325a7bf80cc4494c04ab7c54e10e449f95acf9c9cd0aec57218f34e036",
+      "size": 103594,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_sport_normal.webp": {
+      "path": "/manus-storage/game/sha256/be6f3045091c3a5e6ca832314c75b7f4cf305c26fc6646b86772ec4737b85fc8.webp",
+      "sha256": "sha256:be6f3045091c3a5e6ca832314c75b7f4cf305c26fc6646b86772ec4737b85fc8",
+      "size": 105590,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_sport_sad.webp": {
+      "path": "/manus-storage/game/sha256/0f1e9caf4a32170075e967c0f378fe639c7554b06acb18f5403693ea75100059.webp",
+      "sha256": "sha256:0f1e9caf4a32170075e967c0f378fe639c7554b06acb18f5403693ea75100059",
+      "size": 104768,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_sport_shy.webp": {
+      "path": "/manus-storage/game/sha256/7e94eda69db4d2290340156a48386cd1081c954e0e781734928196e64f725138.webp",
+      "sha256": "sha256:7e94eda69db4d2290340156a48386cd1081c954e0e781734928196e64f725138",
+      "size": 99820,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_sport_smile.webp": {
+      "path": "/manus-storage/game/sha256/66d1a39db02c695df483410e2530d2418ad347f412a2cf4c417df1360e7b554a.webp",
+      "sha256": "sha256:66d1a39db02c695df483410e2530d2418ad347f412a2cf4c417df1360e7b554a",
+      "size": 104668,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_sport_worried.webp": {
+      "path": "/manus-storage/game/sha256/7070fad7675e08cb49cfa60bcf60e01e685ec7629344327eb4898028654821f7.webp",
+      "sha256": "sha256:7070fad7675e08cb49cfa60bcf60e01e685ec7629344327eb4898028654821f7",
+      "size": 104244,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_uniform_focus.webp": {
+      "path": "/manus-storage/game/sha256/1b083b56633472ec6f25827783053de2e70f14f7a15ca5f4d76b8f498ee17d8d.webp",
+      "sha256": "sha256:1b083b56633472ec6f25827783053de2e70f14f7a15ca5f4d76b8f498ee17d8d",
+      "size": 101196,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_uniform_normal.webp": {
+      "path": "/manus-storage/game/sha256/6370f7b19ae8e1ed92658d05592c73b6f975f207c6ac8f8082a720f3976102e8.webp",
+      "sha256": "sha256:6370f7b19ae8e1ed92658d05592c73b6f975f207c6ac8f8082a720f3976102e8",
+      "size": 99312,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_uniform_sad.webp": {
+      "path": "/manus-storage/game/sha256/69fd872a1fb353d981b1c0f2a76e89ead811271aa053dc2b22abd29f4a06c184.webp",
+      "sha256": "sha256:69fd872a1fb353d981b1c0f2a76e89ead811271aa053dc2b22abd29f4a06c184",
+      "size": 99280,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_uniform_shy.webp": {
+      "path": "/manus-storage/game/sha256/279ee03b74fcd7e601f4441d99a80e7ac52ee522a569de4ab9cab2ffa62ad8a3.webp",
+      "sha256": "sha256:279ee03b74fcd7e601f4441d99a80e7ac52ee522a569de4ab9cab2ffa62ad8a3",
+      "size": 95692,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_uniform_smile.webp": {
+      "path": "/manus-storage/game/sha256/203070b9546910fe85c14b601ba3aca371bcd5df9df8eb52e5bde7cc99a27adc.webp",
+      "sha256": "sha256:203070b9546910fe85c14b601ba3aca371bcd5df9df8eb52e5bde7cc99a27adc",
+      "size": 99122,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/fuko_uniform_worried.webp": {
+      "path": "/manus-storage/game/sha256/d1878526c0ffd5c92788c7877d74dc099de772846e0e7c56a897fd068f642ab8.webp",
+      "sha256": "sha256:d1878526c0ffd5c92788c7877d74dc099de772846e0e7c56a897fd068f642ab8",
+      "size": 99548,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/honoka_face.webp": {
+      "path": "/manus-storage/game/sha256/f7ba3bb295de592b5354e51347933bf584b113f8de6b1f30cb0d6f603773bee0.webp",
+      "sha256": "sha256:f7ba3bb295de592b5354e51347933bf584b113f8de6b1f30cb0d6f603773bee0",
+      "size": 28968,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/honoka_normal.webp": {
+      "path": "/manus-storage/game/sha256/ed9cfe955a61718fac18b7c3cdcb1c7608ecbbc85bd141a5b46613c0f6bfa3b8.webp",
+      "sha256": "sha256:ed9cfe955a61718fac18b7c3cdcb1c7608ecbbc85bd141a5b46613c0f6bfa3b8",
+      "size": 170998,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/makoto_face.webp": {
+      "path": "/manus-storage/game/sha256/180a6ec0d89470c310ad92dcbb014f53039e9652c960eef761d6f66bfbf54d5c.webp",
+      "sha256": "sha256:180a6ec0d89470c310ad92dcbb014f53039e9652c960eef761d6f66bfbf54d5c",
+      "size": 20446,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/makoto_normal.webp": {
+      "path": "/manus-storage/game/sha256/b627c28e9f81693bcea2f33d95f71b62378ca2daf7286152730867877d7bc217.webp",
+      "sha256": "sha256:b627c28e9f81693bcea2f33d95f71b62378ca2daf7286152730867877d7bc217",
+      "size": 143288,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/megumi_face.webp": {
+      "path": "/manus-storage/game/sha256/e1989f656ed420211381197d95aa2f9d65a64e7e43c68967f9f84bf5f82a7e5e.webp",
+      "sha256": "sha256:e1989f656ed420211381197d95aa2f9d65a64e7e43c68967f9f84bf5f82a7e5e",
+      "size": 30840,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/megumi_normal.webp": {
+      "path": "/manus-storage/game/sha256/c5073d8f9142ff24695c0208efde8698071526d15d5f2d173a691b0219624463.webp",
+      "sha256": "sha256:c5073d8f9142ff24695c0208efde8698071526d15d5f2d173a691b0219624463",
+      "size": 185566,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_face.webp": {
+      "path": "/manus-storage/game/sha256/6564af13318f304468ec8e46f8deb215feed9a307970a6017317c8d5cee82577.webp",
+      "sha256": "sha256:6564af13318f304468ec8e46f8deb215feed9a307970a6017317c8d5cee82577",
+      "size": 24428,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_sport_focus.webp": {
+      "path": "/manus-storage/game/sha256/31612b032d2a0401f16e30689b68ac4c27cfe8dd00d04b963304db561f930f68.webp",
+      "sha256": "sha256:31612b032d2a0401f16e30689b68ac4c27cfe8dd00d04b963304db561f930f68",
+      "size": 114478,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_sport_normal.webp": {
+      "path": "/manus-storage/game/sha256/a0c6d7065ba4e69f4702b7bb6c61c4db0b348d2a68b87d3ecaa98273d1732c57.webp",
+      "sha256": "sha256:a0c6d7065ba4e69f4702b7bb6c61c4db0b348d2a68b87d3ecaa98273d1732c57",
+      "size": 115372,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_sport_sad.webp": {
+      "path": "/manus-storage/game/sha256/99c2de5853afaf0f7910a3956e6af24fcedd09494685ad5a03cad4e2df0883f2.webp",
+      "sha256": "sha256:99c2de5853afaf0f7910a3956e6af24fcedd09494685ad5a03cad4e2df0883f2",
+      "size": 116492,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_sport_shy.webp": {
+      "path": "/manus-storage/game/sha256/bb5ca0a4a8055fa1d146744ec47fd8df3d659d19664caffbac963c9f4ff1c028.webp",
+      "sha256": "sha256:bb5ca0a4a8055fa1d146744ec47fd8df3d659d19664caffbac963c9f4ff1c028",
+      "size": 117160,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_sport_smile.webp": {
+      "path": "/manus-storage/game/sha256/4be0c268d6f7c47b860ff69f03f80b54c3f8da65b208789799cbd988b81b67be.webp",
+      "sha256": "sha256:4be0c268d6f7c47b860ff69f03f80b54c3f8da65b208789799cbd988b81b67be",
+      "size": 114952,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_sport_worried.webp": {
+      "path": "/manus-storage/game/sha256/f95a0cfb3120fcddb97bf6e32a3c78877b53824129bb3b6153b75871be558fe2.webp",
+      "sha256": "sha256:f95a0cfb3120fcddb97bf6e32a3c78877b53824129bb3b6153b75871be558fe2",
+      "size": 116620,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_uniform_focus.webp": {
+      "path": "/manus-storage/game/sha256/72a5b773b67320bc6ef7d564e6379f16baa24673ffc26ef1d59f05b6e1eed836.webp",
+      "sha256": "sha256:72a5b773b67320bc6ef7d564e6379f16baa24673ffc26ef1d59f05b6e1eed836",
+      "size": 106490,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_uniform_normal.webp": {
+      "path": "/manus-storage/game/sha256/0540f78bd4c8fa7754d97fc526029dc7626ffbf6ff682b49c336ad11588c3039.webp",
+      "sha256": "sha256:0540f78bd4c8fa7754d97fc526029dc7626ffbf6ff682b49c336ad11588c3039",
+      "size": 109514,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_uniform_sad.webp": {
+      "path": "/manus-storage/game/sha256/37dbb9641af3bf6bd8a8213f878e205f2cd8a4e14548c50f868ba115b36c4791.webp",
+      "sha256": "sha256:37dbb9641af3bf6bd8a8213f878e205f2cd8a4e14548c50f868ba115b36c4791",
+      "size": 108484,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_uniform_shy.webp": {
+      "path": "/manus-storage/game/sha256/57a48458cb36bfc0d8371fdb523de123570be656444f0b94b5a2ed2b6c4711ec.webp",
+      "sha256": "sha256:57a48458cb36bfc0d8371fdb523de123570be656444f0b94b5a2ed2b6c4711ec",
+      "size": 107764,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_uniform_smile.webp": {
+      "path": "/manus-storage/game/sha256/d2b3c84696098e4018984b1db81ffc25ca14014302df1c7ecad05e2f84b9bfae.webp",
+      "sha256": "sha256:d2b3c84696098e4018984b1db81ffc25ca14014302df1c7ecad05e2f84b9bfae",
+      "size": 108394,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/sakura_uniform_worried.webp": {
+      "path": "/manus-storage/game/sha256/d37e98cd161a01563878cafa70e747fc7b97e6b878e3abb879d7cbbec12d6440.webp",
+      "sha256": "sha256:d37e98cd161a01563878cafa70e747fc7b97e6b878e3abb879d7cbbec12d6440",
+      "size": 106976,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/suzu_face.webp": {
+      "path": "/manus-storage/game/sha256/dfdc227444c005fa3fd2d254d94af4bc08c73ff6987d24de0cb95dd1de7f91bd.webp",
+      "sha256": "sha256:dfdc227444c005fa3fd2d254d94af4bc08c73ff6987d24de0cb95dd1de7f91bd",
+      "size": 26134,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/suzu_normal.webp": {
+      "path": "/manus-storage/game/sha256/1f3fc07a77d39c49a0c708bfe0bbe1f02933a528339166a6d0dd18a6b99f3d52.webp",
+      "sha256": "sha256:1f3fc07a77d39c49a0c708bfe0bbe1f02933a528339166a6d0dd18a6b99f3d52",
+      "size": 160236,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/tsumugi_face.webp": {
+      "path": "/manus-storage/game/sha256/451b0ef811907a74a1938f2c1d7d3ec883ec46a3ebae6e3e13339e6f2072f498.webp",
+      "sha256": "sha256:451b0ef811907a74a1938f2c1d7d3ec883ec46a3ebae6e3e13339e6f2072f498",
+      "size": 26290,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/tsumugi_normal.webp": {
+      "path": "/manus-storage/game/sha256/cf0a7b4cc4f0cfcdf47fbc29d1a5095b89014e12a4bcc6213fd46b874b02fa2a.webp",
+      "sha256": "sha256:cf0a7b4cc4f0cfcdf47fbc29d1a5095b89014e12a4bcc6213fd46b874b02fa2a",
+      "size": 141060,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/yui_face.webp": {
+      "path": "/manus-storage/game/sha256/1b95742ecb220847aa4589a6d6458de23e38c77a9a8e2eadd9922ce34d3f8a9e.webp",
+      "sha256": "sha256:1b95742ecb220847aa4589a6d6458de23e38c77a9a8e2eadd9922ce34d3f8a9e",
+      "size": 25842,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/chars/yui_normal.webp": {
+      "path": "/manus-storage/game/sha256/cc2ca502b188acb157963b3e48b50211ac8dcc622925d6a669c4271bf8eccc25.webp",
+      "sha256": "sha256:cc2ca502b188acb157963b3e48b50211ac8dcc622925d6a669c4271bf8eccc25",
+      "size": 160320,
+      "assetType": "image",
+      "groupId": "chars",
+      "used": true
+    },
+    "assets/fonts/NotoSansJP-VF.subset.woff2": {
+      "path": "/manus-storage/game/sha256/78f0d4a25be968383f7fa6659a2a46225fbc19227470e6f4eb6f442935b97472.woff2",
+      "sha256": "sha256:78f0d4a25be968383f7fa6659a2a46225fbc19227470e6f4eb6f442935b97472",
+      "size": 2112412,
+      "assetType": "font",
+      "groupId": "fonts",
+      "used": true
+    },
+    "assets/fonts/ZenMaruGothic-Bold.subset.woff2": {
+      "path": "/manus-storage/game/sha256/3cbac1e588daf8e57dc49be7ebb38c75b821a1b617fe4a35cdda2bc24d1df1c9.woff2",
+      "sha256": "sha256:3cbac1e588daf8e57dc49be7ebb38c75b821a1b617fe4a35cdda2bc24d1df1c9",
+      "size": 1495460,
+      "assetType": "font",
+      "groupId": "fonts",
+      "used": true
+    },
     "assets/template/characters/runner.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/c88485773d6ff9361e036f37d8ac76fb77b8c3f7c041c3f52c8dd222adc8cc21/assets/characters/runner.png",
       "sha256": "sha256:c88485773d6ff9361e036f37d8ac76fb77b8c3f7c041c3f52c8dd222adc8cc21",
       "size": 68885,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/characters/sentinel.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/0d9fb751bca5507ba14f7090573e6605a94753390a9e7c53bf2f590f0a24918d/assets/characters/sentinel.png",
@@ -22,7 +738,7 @@
       "size": 64998,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/environment/backdrop.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/ec4ab7867e60fb483dd438459f587b478aac4c1e71ec4fe509ce74a18de34216/assets/environment/backdrop.png",
@@ -30,7 +746,7 @@
       "size": 971282,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/environment/foreground.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/4b6916024c69961fbfa7cdc929c68f547fea4561e61ebdb3405b3aba0efbd94d/assets/environment/foreground.png",
@@ -38,7 +754,7 @@
       "size": 58603,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/fonts/Figtree-VF.subset.woff2": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/25/game-template/game-generic/2026.09.25-typography-v1/b3976c5969c8b1afd81dc3e314b61d8ffe3f3f58cf40906443105d330e6e0bdf/assets/template/fonts/Figtree-VF.subset.woff2",
@@ -70,7 +786,7 @@
       "size": 50950,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/powerups/magnet.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/6e7354aa6510a462717218b09b9d784bb161b87878bff62ef4f2a9d03c053de7/assets/powerups/magnet.png",
@@ -78,7 +794,7 @@
       "size": 53724,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/powerups/overdrive.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/6a48a85886c0551c1af0df576b0225f0ec3ae86b326fd84fc614083fbfe2908b/assets/powerups/overdrive.png",
@@ -86,7 +802,7 @@
       "size": 37238,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/powerups/shield.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/8cebf0cf730ca35c8c8697192ef78121c926442328a0725e0bd3e31701d64f13/assets/powerups/shield.png",
@@ -94,7 +810,7 @@
       "size": 39659,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/powerups/slow_field.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/96874c000866b2e7503b40da73888afb918ae36e462f51488415157da52a8637/assets/powerups/slow_field.png",
@@ -102,7 +818,7 @@
       "size": 49145,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/ui/loading-background.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/25/game-template/game-generic/2026.09.25-typography-v1/16dde3061f4e60802f8f0d1a6b875e72b6add05192237b03fef1fd313968a13a/assets/template/ui/loading-background.png",
@@ -110,7 +826,7 @@
       "size": 473356,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/ui/pause_glass.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/c88a4725838df85e72c7270865848f275b62c525c5679a2a8b7ecefb1af82d4b/assets/ui/pause_glass.png",
@@ -118,7 +834,7 @@
       "size": 115691,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/ui/title_glass.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/8860db07768f093d4effea10b51431f76a1552d4bc7fd4e57757f189c51f0429/assets/ui/title_glass.png",
@@ -126,7 +842,7 @@
       "size": 155592,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     }
   }
 }

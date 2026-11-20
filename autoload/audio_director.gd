@@ -7,16 +7,22 @@ const MAX_UI_VOICES := 2
 # Optional resource paths. Empty means intentionally silent; add project audio
 # here or call register_cue() after importing an AudioStream resource.
 const CUES := {
-	"music.title": {"path": "", "kind": "music"},
-	"music.gameplay": {"path": "", "kind": "music"},
-	"ui.confirm": {"path": "", "bus": "UI"},
-	"ui.cancel": {"path": "", "bus": "UI"},
-	"player.action": {"path": "", "bus": "SFX"},
-	"enemy.impact": {"path": "", "bus": "SFX"},
-	"score.reward": {"path": "", "bus": "SFX"},
-	"game.pause": {"path": "", "bus": "UI"},
-	"game.victory": {"path": "", "bus": "SFX"},
-	"game.defeat": {"path": "", "bus": "SFX"},
+	"music.title": {"path": "res://assets/audio/title.ogg", "kind": "music"},
+	"music.daily": {"path": "res://assets/audio/daily.ogg", "kind": "music"},
+	"music.practice": {"path": "res://assets/audio/practice.ogg", "kind": "music"},
+	"music.intimate": {"path": "res://assets/audio/intimate.ogg", "kind": "music"},
+	"music.match": {"path": "res://assets/audio/match.ogg", "kind": "music"},
+	"music.match_close": {"path": "res://assets/audio/match_close.ogg", "kind": "music"},
+	"se.confirm": {"path": "res://assets/audio/se_confirm.ogg", "bus": "UI"},
+	"se.cancel": {"path": "res://assets/audio/se_cancel.ogg", "bus": "UI"},
+	"se.notify": {"path": "res://assets/audio/se_notify.ogg", "bus": "SFX"},
+	"se.invalid": {"path": "res://assets/audio/se_invalid.ogg", "bus": "UI"},
+	"se.hit": {"path": "res://assets/audio/se_hit.ogg", "bus": "SFX"},
+	"se.point": {"path": "res://assets/audio/se_point.ogg", "bus": "SFX"},
+	"se.game": {"path": "res://assets/audio/se_game.ogg", "bus": "SFX"},
+	"se.team": {"path": "res://assets/audio/se_team.ogg", "bus": "SFX"},
+	"se.skill": {"path": "res://assets/audio/se_skill.ogg", "bus": "SFX"},
+	"se.day": {"path": "res://assets/audio/se_day.ogg", "bus": "SFX"},
 }
 
 var _streams: Dictionary = {}
@@ -190,7 +196,7 @@ func register_button(button: Button, cancel_cue: bool = false) -> void:
 	button.set_meta("audio_registered", true)
 	button.pressed.connect(func() -> void:
 		unlock_audio()
-		play_cue("ui.cancel" if cancel_cue else "ui.confirm")
+		play_cue("se.cancel" if cancel_cue else "se.confirm")
 	)
 
 
@@ -200,7 +206,7 @@ func set_game_paused(paused: bool) -> void:
 	_paused = paused
 	_apply_bus_settings()
 	if paused:
-		play_cue("game.pause")
+		pass
 
 
 func get_cue_ids() -> Array:

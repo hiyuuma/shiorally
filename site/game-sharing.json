@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "publicationOrigin": "https://shiorally-9snkor25.manus.game",
+  "title": "汐風ラリー",
+  "description": "女子卓球部の育成SLG＋恋愛ADV。一年間の指導と、3人との関係を描く。",
+  "defaultCaptions": {},
+  "assets": {
+    "favicon": {
+      "digest": "sha256:11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046",
+      "path": "share/11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046.png",
+      "mime": "image/png",
+      "width": 256,
+      "height": 256,
+      "sizeBytes": 100347
+    }
+  }
+}

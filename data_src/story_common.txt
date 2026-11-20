@@ -1,0 +1,815 @@
+@event com_01
+title: 4月1日　台の向こうの一年
+bgm daily
+bg gym_day
+outfit sakura sport
+outfit fuko sport
+show makoto normal center
+narr: 体育館の扉を開くと、白い球が視界を横切る。
+narr: 一毅は反射的に追いかけ、入口の白線で足を止める。
+narr: 打つ側から見るより、卓球台の数が多く感じる。
+makoto: 高瀬。今日から女子部の学生コーチを頼む。
+makoto: 技術の相談はお前に任せる。登録と引率は私が担う。
+you: はい。でも、まだ全力では打てません。
+makoto: 実演できることだけが、指導の材料じゃない。
+makoto: 高瀬、決めるのはあの子たちだ。お前は材料を渡せ。
+narr: 真琴先生は名簿ではなく、使い込んだ台を指す。
+mio: 主将の御影澪です。球だけでなく人も見てくれそうで、推薦しました。
+you: そう見えていたんですか。
+narr: 問い返した声が、球の弾む音に少し重なる。
+hide makoto
+show megumi normal left
+show sakura normal center
+show suzu normal right
+megumi: 三年の芦屋めぐみ。まず、一本見てもらえる？
+narr: めぐみは短い下回転サーブを出し、三球目に構える。
+narr: 返球がミドルへ来ると、打点がわずかに詰まる。
+you: そこ、もっと自然に体を開けば。
+megumi: 自然に、ってどれくらい？
+you: 球が来る前に、こう……。
+narr: 一毅の言葉が、動かしかけた右手の先で止まる。
+megumi: 感覚で言われても分からない。言葉にして。
+megumi: 分かる人だけに分かる説明なら、練習にならない。
+sakura: 一毅。めぐみ先輩が聞いてるの、速さじゃなくて順番。
+narr: 桜はラケットを左手で持ち、台の横から一毅を見る。
+you: 青木桜。二年で、俺とは……。
+sakura: 幼なじみ。紹介はそこまででいいよ。
+sakura: 今の打ち方は、今の私を見て判断して。
+suzu: 久寿川すずです。一年でも、実力で見てください。
+suzu: 桜先輩にも、遠慮はしません。
+sakura(focus): うん。私も先輩だからって譲らない。
+megumi: 私が現役の間は、二人とも追う側だけどね。
+narr: 三人の目線が、同じ台の向こうへ向く。
+narr: 名前を覚えるだけでは足りない、と一毅は思う。
+hide megumi
+hide suzu
+show fuko normal left
+show tsumugi normal right
+fuko: 二年の黒柳楓子です。分析と記録を担当します。
+narr: 楓子が、色付きの付箋を並べた記録帳を差し出す。
+fuko: 今日の欄は空白です。初日の印象も残せます。
+you: 練習の結果だけじゃないんだ。
+fuko: 結果の前に、何を試したか分からないと困るので。
+tsumugi: 魚崎つむぎです。サーブと配球を考えるのが好きです。
+tsumugi: 今のミドル、足を引くか、横にずれるか、三球目を……。
+fuko: 一度に全部変えると、原因が見えなくなりますね。
+tsumugi: あ、そうだ。最初は一つに絞ればいいんだ。
+narr: つむぎは自分のメモに、小さく四角を描く。
+choice
+> 「桜、今の一本をどう見た？」 => trust sakura +2; goto PLAYER_VIEW
+> 「楓子、最初の記録は一緒に」 => bond fuko +2; goto FIRST_NOTE
+:PLAYER_VIEW
+sakura(focus): 私なら、返球を見る前に動きすぎてるって考える。
+sakura: でも、めぐみ先輩が窮屈だった場所も聞きたい。
+you: 先に答えを決めてたな。聞いてから試そう。
+sakura(smile): そういうコーチなら、ちゃんと意見を言うよ。
+goto FIRST_JOIN
+:FIRST_NOTE
+fuko: では、見えた動きと本人の感覚を、別の欄に。
+you: 俺の印象は仮説、と書いておいて。
+fuko(smile): 初日から訂正できる欄が必要ですね。
+you: 多めに空けてほしい。たぶん、何度も使う。
+goto FIRST_JOIN
+:FIRST_JOIN
+hide tsumugi
+show honoka normal right
+honoka: 一年の白石ほのかです。連絡や準備はわたしに！
+honoka: 名札と練習予定、あと飲み物の場所もまとめました！
+fuko: お願いしたいことは、順番に相談します。
+honoka: はい。全部いっぺんに、じゃないんですね。
+hiyori: 二年の千船ひよりです。球拾いの順番、あとで一緒に確認しますね。
+kotoko: 三年の香枦園琴子。球は切るけど、話の腰は切らないつもり。
+narr: 台の奥から笑い声が返る。一毅もようやく息を吐く。
+hideall
+show megumi normal left
+show makoto normal right
+narr: めぐみが、先ほどの三球目をもう一度待つ。
+you: ミドルへ来たら、まず右足を少し引いてみませんか。
+you: ラケットの通る場所を作れるか、一本だけ確認したい。
+megumi: それなら試せる。合わなかったら、合わないって言う。
+se hit
+narr: めぐみの打球が台に弾む。一毅は頷く前に顔を見る。
+megumi: さっきより窮屈じゃない。でも戻りは遅くなるね。
+you: 次は戻り方です。今の感覚、教えてください。
+makoto: その順番でいい。
+narr: ホワイトボードの上には、夏の全国、と書かれている。
+narr: その下の練習計画は、まだ一行も埋まっていない。
+you: 夏の全国を目指す。そのための練習を、一緒に考えます。
+you: 夏が終わった後も、次の目標を見つけられる部にしたい。
+narr: 桜が左手のラケットを上げ、楓子が今日の日付を書く。
+narr: 一年分の空白を前に、一毅はコーチ用の椅子を引く。
+team +3
+
+@event com_02
+title: 4月19日　隣の体育館の音
+bgm practice
+bg yunagi_gym
+outfit sakura sport
+outfit akane sport
+outfit fuko sport
+show akane smile left
+show yui normal right
+narr: 夕凪の体育館では、台を囲む白線の位置も違う。
+narr: 汐風の部員が荷物を置く間に、赤茶の髪が近づく。
+akane: 汐風のみんな、ようこそ！　主将の桐谷茜です。
+akane: 高瀬くんやんな。学生コーチ、聞いてるで。
+you: 高瀬一毅です。今日はよろしく。
+akane: こちらこそ。挨拶したら、練習試合いこか！
+narr: 茜は袖をまくり、澪たちにも手を振る。
+yui: 雨宮結衣です。先に、台の使い分けを確認しますね。
+yui: 茜先輩。球出しの台まで試合に使うつもりですか？
+akane: あ、そこ残しとこ。危ないな。
+narr: 結衣は選手名のノートを閉じ、通路の荷物を寄せる。
+hide akane
+hide yui
+show honoka normal left
+show fuko normal right
+honoka: 汐風の荷物はこっち！　忘れ物の確認もわたしが……。
+fuko: 台の記録は私が。ほのかさんは移動の案内を。
+honoka: はい。今なら、どこで待つか聞かれそうです。
+narr: 役割が分かれると、入口の混雑がほどける。
+you: 慣れない場所だと、準備の差も球に出そうだな。
+fuko: 床の滑り方も見ておきます。比較はそれからですね。
+hide honoka
+show sakura focus left
+show tsumugi normal center
+narr: 試合前の打ち合いで、結衣の球が低く伸びる。
+narr: 桜は左足で距離を合わせ、バックハンドで返す。
+sakura: 同じ左利きでも、回転の乗り方は違うんだ。
+tsumugi: 短く見えたサーブが、二回目のバウンドで出そう。
+you: 長さを決めつけないで、一球目の跳ね方を見よう。
+narr: 一毅は返球を急がせず、台の端に立つ。
+narr: フォア前で止める練習では、つむぎの手が一度止まる。
+tsumugi: 下回転か横回転か、見分けるまで待つと遅くて。
+sakura: 私が横から見る。先に、何が違って見えたか聞かせて。
+narr: 相手校の打球音に、汐風の相談する声が交じる。
+hideall
+show akane normal left
+show yui normal right
+narr: 主将と記録係が集まり、練習試合の約束を確認する。
+yui: 試合の後に、サーブで迷ったところも聞けますか。
+mio: うん。点数だけで終わらないようにしたいね。
+akane: 本気でやって、終わったら質問。そうしよ。
+choice
+> 「両校で質問の時間を取ろう」 => trust akane +2; goto ASK_TIME
+> 「いい誘い方だな。始めよう」 => bond akane +2; goto START_GAME
+:ASK_TIME
+akane(smile): ほな、最後の片付け前に集まろか。
+yui: 分からない回転は、ノートに印をつけます。
+you: 汐風も質問を持ち帰れるようにしておきます。
+mio: 聞くのも練習、って最初に伝えておくね。
+goto PRACTICE_JOIN
+:START_GAME
+akane(smile): 来てもらったからには、遠慮なしやで。
+yui: 遠慮はなくても、待つ位置は守ってくださいね。
+you: 球が通るところ、先に空けよう。
+narr: 両校の部員が笑いながら、台の間を広くする。
+goto PRACTICE_JOIN
+:PRACTICE_JOIN
+hide akane
+hide yui
+show makoto normal left
+show suzu normal right
+makoto: 練習試合の進行は顧問同士で確認した。始めていい。
+suzu: 知らないサーブを受けられるなら、早く台に立ちたいです。
+narr: すずがタオルを畳み、相手へ一礼する。
+narr: 一毅は記録用紙の勝敗欄ではなく、最初の一本を見る。
+you: 相手が替わると、いつもの説明じゃ足りないな。
+narr: 隣の体育館の音が、少しずつ聞き分けられるようになる。
+se hit
+narr: サーブの音が響き、合同練習の次の時間が始まる。
+team +3
+
+@event com_03
+title: 6月5日　同じベンチの約束
+bgm practice
+bg clubroom
+outfit sakura sport
+outfit fuko sport
+show makoto normal left
+show fuko normal right
+narr: 県予選前夜。発表されたオーダーの紙が机に伏せてある。
+narr: 一毅はその脇へ、明日の持ち物を一枚置く。
+makoto: 登録は確認した。明日の移動も、今ここで確かめよう。
+fuko: 試合前の確認資料は、一人につき一枚にしました。
+fuko: 相手の観測済みの特徴と、最初に確かめる点だけです。
+you: あれもこれも、って増やしたくなるけど。
+fuko: 不明なところは不明のままです。推測とは分けています。
+narr: 楓子が余白を指す。そこには小さく、本人の言葉、とある。
+hide makoto
+show megumi normal left
+show sakura worried center
+megumi: 名前を呼ばれた人も、呼ばれなかった人もいる。
+megumi: 納得できない気持ちまで、今すぐ消せとは言わない。
+sakura: ……でも、明日は同じベンチなんですよね。
+narr: 桜は伏せた紙を見ず、指で膝の上のタオルを整える。
+you: 今日の選考への質問は、先生と俺で受ける。
+you: それと、明日どう助け合うかは、みんなで決めたい。
+hide megumi
+show suzu normal left
+suzu: 私は、出たい気持ちは持ったままにします。
+suzu: そのうえで、相手のサーブの長さなら見られます。
+sakura(focus): 私も。短いと思い込んで浮かせそうなら、声をかけて。
+narr: すずは短く頷き、白紙の端に見る場所を書く。
+hide suzu
+show tsumugi normal left
+tsumugi: タイムアウトで、一度に三つ言われたら困るかも。
+you: ベンチコーチが言うのは、次の一本に使える一つにしよう。
+tsumugi: 選手から、何を聞きたいか言ってもいい？
+you: もちろん。こっちが話し終わるのを待たなくていい。
+narr: 一毅は説明を続けかけ、桜が口を開くのを待つ。
+sakura: デュースで怖くなった時、気合いだけは言わないで。
+sakura: サーブを短くするか、ミドルへ長く出すか。
+sakura: 自分で選べるように、相手の位置を教えてほしい。
+choice
+> 「選ぶための一言にする」 => trust sakura +2; goto ONE_WORD
+> 「迷ったら、聞きに来ていい」 => bond sakura +2; goto ASK_BENCH
+:ONE_WORD
+sakura(focus): うん。決めるところは、私たちが引き受ける。
+you: 見えたことと、俺の案は分けて伝える。
+sakura: 案が違ったら、台で見えたことも言うね。
+narr: 桜は資料の余白に、最初に見るものを書き足す。
+goto MEETING_JOIN
+:ASK_BENCH
+sakura(normal): それなら、分かったふりはしない。
+you: 聞き直されても、焦って同じ説明を繰り返さないよ。
+sakura(smile): 一毅も、分からない時は分からないって言って。
+narr: 卓球台のない部室で、小さな笑いが生まれる。
+goto MEETING_JOIN
+:MEETING_JOIN
+hideall
+bg gym_evening
+show honoka normal left
+show makoto normal right
+narr: 忘れ物の確認を終え、みんなで体育館の戸締まりに向かう。
+honoka: タオルの予備と連絡先、別の袋にしてあります。
+honoka: 明日は、迷子が出たら先生へ連絡ですね。
+makoto: そうだ。体調のことも、隠さず私に言うこと。
+mio: 誰が出ても、出なくても、チームで戦う。
+narr: 澪の声に、球拾い用のかごを持つ手が止まる。
+you: 応援も記録も、その人にしか見えない一本がある。
+narr: すずがかごを受け取り、桜が向こう側を支える。
+narr: 台のネットを外す音が、いつもより静かに聞こえる。
+you: 明日はここに戻って、また話そう。
+narr: 一毅は最後の照明を消す。扉の外に、みんなが待っている。
+team +4
+
+@event com_04
+title: 7月27日　海風と、二本の線
+bgm practice
+bg camp
+outfit sakura sport
+outfit fuko sport
+show honoka normal left
+show tsumugi normal center
+show fuko normal right
+narr: 合宿所の窓の向こうで、海が白く光る。
+narr: 荷物を置く前に、ほのかが水分補給の札を壁へ貼る。
+honoka: 初日です！　部屋割りと練習時間、両方見てください！
+fuko: 休憩の記録も取ります。暑さで数字が変わるので。
+tsumugi: 午後は、短いサーブから三球目の練習だよね。
+you: うん。ただ、ここは球の弾み方を先に確かめよう。
+narr: つむぎのサーブが台を二度弾み、端からこぼれる。
+tsumugi: いつもの力なのに、長くなった。
+narr: もう一球はネットに触れる。つむぎの眉が寄る。
+tsumugi: トスか、擦る位置か、足の向きか……。
+fuko: 今は、長さだけ確かめませんか。
+narr: 楓子が紙に二本の線を引き、狙う範囲を示す。
+you: 回転量はそのままで、台のどこに落ちたか見よう。
+tsumugi: 一つだけなら、外れても理由を探せる。
+hide honoka
+show sakura focus left
+narr: 桜が左手でストップし、返球の高さをつむぎへ伝える。
+sakura: 今のは低い。でも二球目が台から出そう。
+tsumugi: じゃあ、最初のバウンドをもう少し手前へ。
+se hit
+narr: ボールが線の内側へ弾む。二人の呼吸が揃う。
+you: 今の一本、何を変えた？
+tsumugi: 強さじゃなくて、落とす場所。自分で分かった。
+fuko(smile): それなら、その言葉を残します。
+narr: 昼の終わりには、線の横に小さな丸が並ぶ。
+hideall
+bg camp_night
+bgm daily
+show fuko normal left
+show honoka normal right
+narr: 夜の食堂に、濡れたタオルを干す場所の相談が響く。
+honoka: 明日は夕凪も来ます。案内の紙、今夜もう一枚作ります！
+fuko: その前に座ってください。食事が冷めています。
+honoka: でも、初めて来る人が困ったら。
+you: 案内は手分けしよう。俺は台の配置を書く。
+fuko: 私は練習の組み合わせを確認します。
+narr: ほのかが手帳を机へ置くと、紙の山が低くなる。
+fuko: 今日の記録も、全部を今夜清書する必要はありません。
+you: それ、楓子自身にも言ってないか？
+fuko(worried): ……少し。抜けたところが気になって。
+choice
+> 「試せたことを先に囲もう」 => trust fuko +2; goto CIRCLE_NOTE
+> 「今日は食べてから考えよう」 => bond fuko +2; goto SUPPER
+:CIRCLE_NOTE
+fuko: 二本の線を引いた理由ですね。そこなら説明できます。
+you: 明日は線がなくても、つむぎが選べるか見よう。
+fuko(focus): 覚えた、と決めつけずに確かめるんですね。
+narr: 楓子は丸を一つ囲み、明日の確認欄を空ける。
+goto CAMP_JOIN
+:SUPPER
+fuko(shy): 気づいていましたか。お箸、全然進んでいません。
+honoka: 楓子先輩も、休憩札を見てください！
+you: 今日いちばん届いてほしい連絡だな。
+narr: 楓子が眼鏡を直し、温かい汁物に手を伸ばす。
+goto CAMP_JOIN
+:CAMP_JOIN
+hide honoka
+show tsumugi normal right
+narr: 窓の遠くで花火が開く。つむぎが鉛筆を止める。
+tsumugi: 明日、違うレシーブでも同じ狙いを試したい。
+you: まず相手に何を試したいか伝えて、相談しよう。
+fuko: 私たちの計画を、夕凪に押しつけないようにですね。
+tsumugi: うん。長く返してもらうのも、聞いてからにする。
+narr: 一毅は明日の欄へ、合同で相談、とだけ書く。
+narr: 予定を埋め尽くさない夜が、明日の一本を待っている。
+stat tsumugi serve +1
+stat sakura receive +1
+team +3
+
+@event com_05
+title: 8月31日　夏を閉じる余白
+bgm title
+bg clubroom
+outfit sakura sport
+outfit fuko sport
+show megumi normal left
+show fuko normal right
+narr: 八月最後の日。机に夏の記録と空のファイルが並ぶ。
+narr: 楓子は成績の紙と、練習のメモを別々に置く。
+fuko: まず部全体の結果を確認して、それから残したいことを。
+if flag t3 goto T3
+if flag t2 goto T2
+if flag t1 goto T1
+if flag t0 goto T0
+narr: 一毅は記録を閉じ、各自が夏に持ち帰ったものを尋ねる。
+goto SUMMER_JOIN
+:T3
+megumi: 全国優勝。口にすると、また手が震えそう。
+narr: めぐみは結果の紙に触れず、両手を膝に置く。
+megumi: 嬉しい。何度言っても足りない。みんなで取ったんだね。
+you: その喜びも、次の人に残せるように言葉にしましょう。
+goto SUMMER_JOIN
+:T2
+megumi: 全国には立った。でも、優勝には届かなかった。
+megumi: あの場所で見えた差を、遠い話にしたくない。
+narr: めぐみは全国の記録と練習メモを、隣り合わせに置く。
+you: どこから埋めるか、次の部にも渡しましょう。
+goto SUMMER_JOIN
+:T1
+megumi: 県で届かなかった。全国への一枠は、遠かったね。
+megumi: 近かったことにして、悔しさを小さくしたくはない。
+narr: めぐみは結果の紙を折らずに、ファイルへ差し込む。
+you: 悔しかった理由まで残せば、次に問い直せます。
+goto SUMMER_JOIN
+:T0
+megumi: 県のベスト八にも届かなかった。そこは、受け止めよう。
+megumi: 練習の形から立て直す必要があるんだと思う。
+narr: 一毅は最初の週の計画を、机の中央へ戻す。
+you: 急いで量を増やす前に、何を確かめたか見直します。
+goto SUMMER_JOIN
+:SUMMER_JOIN
+hide fuko
+show sakura normal right
+narr: めぐみがラケットケースの留め具を、ゆっくり閉じる。
+megumi: 私たち三年の、最後の夏はこれで区切り。
+megumi: 後輩に渡すからって、自分の夏をなかったことにしない。
+mio: 私も。主将としての記録に、選手として迷ったことも残したい。
+sakura(worried): 先輩たちのやり方を、全部残すべきですか。
+megumi: 残す理由があるものだけ。使えないなら、変えていい。
+sakura: 変えたら、忘れたことになりそうで。
+megumi: 相談した言葉まで忘れなければ、それでいいよ。
+narr: 一毅は春のメモを開く。自然に、という一語がある。
+you: 俺の最初の説明、これでした。
+megumi: ひどいね。今なら、どこを直す？
+you: まず本人に、どこで窮屈になったか聞きます。
+megumi: よし。まだ即答できないなら、もっと聞けばいい。
+hide megumi
+show fuko normal left
+narr: 楓子が空のファイルに、次の部へ、と見出しを書く。
+fuko: 残す項目を増やすと、読む人が迷うかもしれません。
+sakura: 私は、迷った時に何を見たかを知りたい。
+choice
+> 「桜、次に試したいことを」 => trust sakura +2; goto NEXT_TRY
+> 「楓子、読み手の質問も残そう」 => trust fuko +2; goto READER
+:NEXT_TRY
+sakura(focus): まず、自分のサーブの後に戻る場所を確かめたい。
+sakura: 先輩の形をなぞるんじゃなく、左利きの私の形で。
+you: その問いを先頭にしよう。試してから、また書き直せる。
+narr: 桜は先輩のメモの下に、自分の一行を足す。
+goto FILE_JOIN
+:READER
+fuko: 説明を終えたか、ではなく、何を聞かれたかですね。
+you: 次の人も、同じところで止まるかもしれない。
+fuko(focus): 未解決の質問を消さずに渡します。訂正した理由も。
+narr: 楓子は見出しを一つ減らし、余白を広げる。
+goto FILE_JOIN
+:FILE_JOIN
+hideall
+show megumi normal left
+show honoka normal right
+honoka: 最後に写真、撮っていいですか。記録の紙は机の上で。
+megumi: いいよ。ラケットも、いつもの位置に置いて。
+narr: 澪の声でみんなが寄る。ケースの間に新しいファイルが立つ。
+you: 引き継いで終わり、にはしません。読んで、試します。
+megumi: 分からないところだけ、聞きに来て。答えは保証しないけど。
+narr: 撮影の合図が響く。誰も、夏の記録を裏返さない。
+team +4
+
+@event com_06
+title: 9月2日　新しい声で始める
+bgm daily
+bg gym_day
+outfit sakura sport
+outfit fuko sport
+show megumi normal left
+show makoto normal right
+narr: 壁の当番表から、三年生の名前の札が外される。
+narr: 一毅は新しい札を並べる場所だけ空ける。
+makoto: 昨日から新体制だ。今日は引き継ぎの確認をする。
+makoto: 主将は千船ひより。副主将は魚崎つむぎ。
+hiyori: はい。自分の意見も言う主将になります。
+narr: ひよりの声が、途中で少し細くなる。
+hiyori: みんなの希望を聞いて、全部同じにはできない時も。
+hiyori: 黙って決めないで、理由を話します。
+mio: その言い方なら、聞き返す人も話しやすいね。
+hide makoto
+show tsumugi normal right
+tsumugi: 副主将の仕事、作戦を考えるだけじゃないよね。
+tsumugi: 考えすぎた時は、ひよりに途中まででも伝えます。
+hiyori: 私も。つむぎが答えを探してる間に、準備を進めるね。
+narr: 一毅が説明を添えかけると、二人が先に頷き合う。
+you: 今の役割分担、予定表に入れようか。
+tsumugi: うん。練習したあとで、無理がないか見直したい。
+megumi: 私は引退。今日から、現役の席に戻るつもりはない。
+megumi: 相談には乗る。でも、決めた練習を毎回採点はしないよ。
+mio: 困った時は連絡してね。主将の答え合わせじゃなくて。
+kotoko: 私はカットの練習メモを置いていく。解読できなければ聞いて。
+narr: 三人が渡した紙は、すぐには片付けられない。
+hide megumi
+show sakura worried left
+show suzu normal center
+sakura: エースの番号も、引き継ぐことになるんですよね。
+suzu: 自動で桜先輩に決まるとは、思っていません。
+sakura(focus): 私も。受け取れるように、練習で見せる。
+you: 学年でも、誰かとの距離でも決めない。
+you: 実力と状態を見て、真琴先生と選考する。
+suzu: なら、同じ課題で比較できるようにしてください。
+sakura: 得意な形も違うから、一本だけでは決めないでね。
+narr: 二人は同じ練習台へ行き、互いにサーブを確かめる。
+hideall
+show fuko normal left
+show honoka normal right
+narr: 楓子の記録帳にも、新体制のページが開く。
+honoka: 新しい連絡係の一覧、わたしが作り直します。
+fuko: その前に、誰が確認するかも分けましょう。
+honoka: 送ったかどうか、だけじゃ足りないんですね。
+fuko: 私の練習資料も同じです。読んだかより、使えたか。
+choice
+> 「最初の一週間は試行にしよう」 => trust fuko +2; goto TRIAL_WEEK
+> 「聞き直せる窓口を作ろう」 => bond fuko +2; goto OPEN_QUESTION
+:TRIAL_WEEK
+fuko(focus): 当番も連絡も、固定する前に確かめられますね。
+you: うまく回らなかったところを、誰かの失敗にしない。
+honoka: 変更した場所は色をつけます。見落とさないように！
+fuko: では、週の終わりに二人で確認しましょう。
+goto NEW_JOIN
+:OPEN_QUESTION
+fuko: 練習の後、質問を受ける時間を短く取りますか。
+you: 来られなかった人は、紙で残してもいいように。
+honoka: 連絡の質問はわたしへ。戦術は楓子先輩へですね。
+fuko(smile): 分からないことを、誰へ渡すかも書いておきます。
+goto NEW_JOIN
+:NEW_JOIN
+hide honoka
+show tsumugi normal right
+narr: ひよりが集合を呼ぶ。部員の足音が、その声へ集まる。
+hiyori: 今日は最初に、やってみたい練習を一つずつ。
+tsumugi: サーブの長短から。理由は台で確かめながら話すね。
+narr: 一毅は新しい当番表に日付を書き、ペンを返す。
+narr: 違う声で始まる部活を、三年生が入口で見守っている。
+team +3
+
+@event com_07
+title: 10月18日　スマッシュより大きな笑い
+bgm daily
+bg gym_day
+outfit sakura sport
+outfit akane sport
+outfit fuko sport
+show honoka normal center
+show fuko normal right
+narr: 体育館の入口に、スマッシュ体験、と手書きの看板が立つ。
+narr: ほのかが貼った矢印の先で、楓子が測定器を確かめる。
+honoka: 速さを競うだけじゃありません！　当たったら拍手です！
+fuko: 測定は参考値です。条件が違えば、数字も変わります。
+honoka: その注意書き、入口ではなく測る場所に貼りましょう。
+fuko: そうですね。今、知りたい人に届く場所へ。
+narr: ほのかは自分の担当表にも、測定の休憩時間を書き足す。
+you: 一人で全部案内する予定じゃなくなったんだ。
+honoka: お客さん役で試したら、受付が空っぽになったので！
+hide honoka
+show sakura smile left
+show suzu normal center
+narr: 桜は左手でゆっくり球を送り、体験用の目印を指す。
+sakura: 強く振らなくていいよ。まずは、丸いところに当てて。
+suzu: ネットを越えました。今の、ちゃんと一本です。
+narr: 見学の生徒が笑う。すずは得点札を一枚めくる。
+sakura: すずの採点、公式戦より優しいね。
+suzu: 今日のルールは、今日のルールです。
+narr: 一毅は笑いながら、次の人に立つ場所を示す。
+you: ラケットを持つ手と反対の足を、少しだけ前へ。
+narr: 空振りした生徒が位置を直し、今度は球に当てる。
+narr: 説明が届いた瞬間の顔を、一毅は台の横で見届ける。
+hideall
+show akane smile left
+show yui normal right
+narr: 午後の入口に、夕凪の二人が現れる。
+akane: 文化祭、来たで！　体験のあと、ミニ大会もあるん？
+yui: 茜先輩。先に受付です。飛び入りにも順番があります。
+akane: 分かってるって。今日は看板の通りに進みます。
+you: 二人ともありがとう。体験はここ、受付はあっち。
+narr: 茜は列の最後尾へ行き、回ってきたラケットを見る。
+akane: これ、いつものより軽いな。今日の速さ記録、狙おかな。
+yui: 初めての人の前で、全力で打つつもりですか？
+narr: 茜の腕まくりが、途中で止まる。
+choice
+> 「速さより、狙った場所勝負」 => trust akane +2; goto TARGET_GAME
+> 「まず体験のお手本を頼む」 => bond akane +2; goto EASY_DEMO
+:TARGET_GAME
+akane(focus): ほな、端の丸を狙うわ。力だけじゃ届かん勝負やね。
+yui: 外したら私も挑戦します。狙いは先に宣言してください。
+you: 見てる人にも分かる。丸をもう少し大きくしよう。
+narr: 茜が構え直すと、列の生徒も目印へ顔を向ける。
+goto FESTIVAL_JOIN
+:EASY_DEMO
+akane(smile): ええで。一本目は、ゆっくり当てるところからやな。
+yui: 私が受けます。続いたら、隣の人と交代しましょう。
+you: 途中で止まってもいい。何を変えたか教えてあげて。
+narr: 二人の小さなラリーに、次の参加者が拍手を送る。
+goto FESTIVAL_JOIN
+:FESTIVAL_JOIN
+hideall
+show honoka normal left
+show fuko smile right
+narr: ミニ大会の呼び出しが始まり、ほのかが係へ合図を送る。
+honoka: 受付をお願いします！　わたし、会場の説明に行きます！
+fuko: 交代まで五分です。測定の用紙も、その間に補充します。
+you: 楓子、今日いちばん速かった球より、面白いことがある。
+fuko: 空振りから当たるまでに変えたこと、ですか。
+you: それ。最初の一本だけじゃ、人の顔は分からない。
+fuko(smile): 数字の横に一言、残しておきます。
+narr: 閉場の札を用意するころ、看板の下に小さな付箋が増える。
+narr: またやりたい、と丸い字がある。ほのかがそっと押さえる。
+honoka: 来年も使えるように、取っておいていいですか。
+narr: 一毅は頷き、笑い声の残る台の脚を畳む。
+team +4
+
+@event com_08
+title: 1月25日　冬の記録を温める
+bgm practice
+bg clubroom
+outfit sakura sport
+outfit akane sport
+outfit fuko sport
+show fuko normal left
+show tsumugi normal right
+narr: 冬季交流大会の翌日。紙コップの湯気が机の上で揺れる。
+narr: 秋と冬の記録が、夏のファイルとは別に並ぶ。
+fuko: 昨日の振り返りと、秋からの練習の変化を確かめます。
+if flag winter_win goto WINTER
+if flag fall_win goto FALL_WIN
+if flag fall_best4 goto FALL_FOUR
+narr: 順位だけで区切らず、ひよりが次に確かめたい点を尋ねる。
+hiyori: できたことも、困ったことも、同じ机に出そう。
+goto WINTER_JOIN
+:WINTER
+hiyori: 冬の優勝は嬉しいです。みんなにも、もう一度ありがとう。
+tsumugi: でも、昨日の結果だけで作戦全部を正解にしないよね。
+you: うん。次にも使える理由があるか、ここで確かめよう。
+goto WINTER_JOIN
+:FALL_WIN
+hiyori: 秋に県で優勝したことは、私たちの力にしたい。
+tsumugi: その時のやり方が、冬にも同じように通じるとは限らない。
+you: 昨日の感触と分けて見よう。変えた判断も残せるように。
+goto WINTER_JOIN
+:FALL_FOUR
+hiyori: 秋のベスト四以上という結果は、ここに残っています。
+tsumugi: その先を目指すために、何を試したかも並べたい。
+you: 冬は冬で確かめよう。順位の紙を重ねて終わりにしない。
+goto WINTER_JOIN
+:WINTER_JOIN
+narr: つむぎが練習の図へ、二本の矢印を描き足す。
+tsumugi: 相手が短く返した時、次の球を迷う練習が必要かも。
+fuko: 予想通りの返球だけで繰り返すと、判断が隠れますね。
+hiyori: ブロックも、当てる場所だけ決めずに見直したい。
+you: 今日の球出しでは、相手の位置を一度見てから打とう。
+narr: 真琴先生が、到着した来客を部室へ案内する。
+hide tsumugi
+show akane normal center
+show yui normal right
+narr: 夕凪の茜と結衣が、合同練習の相談用紙を机に置く。
+akane: 顧問の先生同士で時間、確認してもらったで。
+akane: 次は、返球を決めすぎへん練習、どうやろ。
+yui: お互いに、返す前に相手を見る時間を確かめたいです。
+fuko: 汐風でも、今その話をしていました。
+you: 各校で何を変えたいか、先に聞いておこう。
+akane: うちはうちで相談してきた。全部同じにせんでも組めるかな。
+choice
+> 「両校の狙いを並べて考えよう」 => trust akane +2; goto BOTH_AIMS
+> 「確かめる相手がいて助かる」 => bond akane +2; goto SHARE_COURT
+:BOTH_AIMS
+akane(focus): ほな、うちは返球の合図から。汐風は位置を見るんやね。
+yui: 混ぜる前に、一つずつ試す時間を取りたいです。
+you: 練習を決めるのは、それぞれのチームで。
+fuko: 合同の部分だけ、用紙の中央へ書きましょう。
+goto TRAIN_JOIN
+:SHARE_COURT
+akane(smile): 自分らだけやと、知ってる球ばっかりになるしな。
+yui: 私も、いつもの癖で返したところは言います。
+you: 汐風も、聞いたことに答える時間を取るよ。
+narr: 茜は自校の欄を指し、結衣と次の確認を相談する。
+goto TRAIN_JOIN
+:TRAIN_JOIN
+hideall
+bg gym_day
+show suzu normal left
+show tsumugi normal right
+narr: 午後は汐風の練習へ戻る。ボードに今日の問いが並ぶ。
+suzu: 返球は途中で変えてもいいんですか。
+you: うん。どこを見て変えたか、終わってから聞かせて。
+tsumugi: 私も、一つの作戦を握ったまま固まらない練習にする。
+narr: ひよりのブロックが、相手のいない場所へ低く返る。
+hiyori: 今は、強く当てる前に位置が見えました。
+suzu: 私も次、短く見えて長かった時の足を確かめます。
+narr: 一毅は成功の丸だけでなく、見えたものを隣へ書く。
+narr: 冬の紙を温める湯気が消えても、次の問いは消えない。
+stat hiyori block +1
+stat suzu adapt +1
+team +3
+
+@event com_09
+title: 3月20日　送り出す言葉
+bgm title
+bg clubroom
+show megumi normal left
+show honoka normal right
+narr: 卒業式の週。部室の机に三つの封筒が置かれる。
+narr: ほのかが、御影澪、芦屋めぐみ、香枦園琴子と確かめる。
+honoka: 写真は入れました。寄せ書き、封をする前に読めます！
+megumi: いま目の前で読むの？　そっちの方が緊張するね。
+kotoko: 文字で残るなら、言い逃れできないし。
+mio: 琴子、その冗談で後輩が固まってるよ。
+narr: 笑いがほどけ、椅子を動かす音が続く。
+you: 三人へ、みんなからの言葉を。最初はひよりが。
+hiyori: 澪先輩。聞くことと、全部引き受けることは違うって。
+hiyori: 新しい主将になってから、何度もメモを読みました。
+mio: 私も、全部抱えたままになった日があったよ。
+mio: 次はあなたが、自分の言い方でみんなに聞いてね。
+narr: 澪へ渡す封筒に、当番表を小さく写した紙が入る。
+hide honoka
+show sakura normal right
+sakura: めぐみ先輩には、追いかける場所をもらいました。
+sakura: でも、先輩と同じ打ち方をするのが答えじゃなくて。
+megumi: そう。左手まで右手に持ち替えられたら困る。
+sakura(smile): そこは変えません。自分の狙いで挑みます。
+megumi: なら、また練習の話を聞かせて。今度は外から。
+narr: 桜は封筒を渡す前に、書いた言葉を見返す。
+sakura(worried): 一毅。これ、短すぎるかな。
+narr: そこには、分からないと言えたのが嬉しかった、とある。
+choice
+> 「短くても、桜の声で伝わる」 => bond sakura +2; goto YOUR_VOICE
+> 「言ってから、その紙を渡そう」 => trust sakura +2; goto SAY_FIRST
+:YOUR_VOICE
+sakura(normal): 飾ると、私が言ってる感じじゃなくなるよね。
+you: 説明を足すより、その一行を残したいと思ったんだろ。
+sakura(smile): うん。このままで渡す。続きは、また話せばいいし。
+narr: 桜は消しゴムを置き、封筒の名前を指でなぞる。
+goto SEND_JOIN
+:SAY_FIRST
+sakura(focus): じゃあ、聞いてください。先輩が言い直してくれた時。
+sakura: 分からない私が悪い、って思わなくて済んだんです。
+megumi: それは私も同じ。教える側になったら、忘れないよ。
+narr: 桜は頷き、まだ閉じていない封筒をめぐみに渡す。
+goto SEND_JOIN
+:SEND_JOIN
+hide sakura
+show fuko normal right
+fuko: 琴子先輩には、記録の線の引き方で相談しました。
+fuko: ラリーの長さだけでは、待っていた理由を表せなくて。
+kotoko: あの時、質問を変えてくれたね。何球目、じゃなくて。
+fuko: どの球なら動けると思ったか、です。
+hinata: 私は、思いつきを先に言えって。急に動くなって。
+kotoko: 次に思いついたら、相手が戻れる場所も考えてみて。
+narr: 琴子へ渡す封筒には、ひなたの小さな台の図も入る。
+you: 澪先輩。推薦してもらった時、人を見ているつもりでした。
+you: 実際は、球を見た答えを先に言ってばかりでした。
+mio: でも、言い終わるまで待ってくれる日が増えたね。
+you: めぐみ先輩の釘も、琴子先輩への質問も、残っています。
+megumi: なら、次の後輩にも使って。言葉は丸ごとじゃなくていい。
+hideall
+show makoto normal center
+narr: 真琴先生が、封筒を受け取る三人へ静かに頷く。
+makoto: 卒業おめでとう。ここへ来る時は、来客用の札を忘れるな。
+kotoko: 卒業して最初に覚えること、それなんですね。
+narr: 入口へ向かう三人の足音を、部員たちが追いかける。
+narr: さよならの代わりに、また話しましょう、と声が重なる。
+team +4
+
+@event end_normal
+title: 3月下旬　まだ書かれていない一行
+bgm title
+bg clubroom
+show fuko normal left
+show honoka normal right
+narr: 年度末の部室に、来年度の予定表が一枚置かれる。
+narr: 一毅は古いファイルの背に、一年目、と書き加える。
+narr: 誰か一人と結びきる約束は、この一年ではできなかった。
+narr: 書きかけの返信や、言いそびれた言葉もある。
+fuko: 夏の結果の紙は、この見出しの次でいいですか。
+if flag t3 goto T3
+if flag t2 goto T2
+if flag t1 goto T1
+if flag t0 goto T0
+narr: 夏に問い直したことが、次のページへ続いている。
+goto YEAR_JOIN
+:T3
+narr: 全国優勝の紙がある。喜びを言葉にした日のメモもある。
+goto YEAR_JOIN
+:T2
+narr: 全国へ立ち、届かなかった先を考えたメモがある。
+goto YEAR_JOIN
+:T1
+narr: 県で全国へ届かなかった悔しさが、折られずに残っている。
+goto YEAR_JOIN
+:T0
+narr: 県のベスト八へ届かず、練習から見直したページがある。
+goto YEAR_JOIN
+:YEAR_JOIN
+honoka: 来年の見学案内は、今いるみんなで相談しますね。
+fuko: 最初から完成版にはしません。使ってみてから直します。
+narr: ほのかがファイルを棚へ入れ、楓子が余白の付箋を残す。
+you: 春は、空白があるとすぐ埋めたくなってた。
+fuko: 今も、埋めたいところはありますか。
+you: ある。でも誰かの答えが来る場所も、空けておきたい。
+narr: 一毅はペンの先を止め、初日の自分の文字を見る。
+you: 自然に打て、としか書いてない。これじゃ伝わらないな。
+fuko: その下には、右足を引いた時の感想が書いてあります。
+fuko: 言い直した跡も、一緒に取っておきましょう。
+hideall
+bg gym_evening
+outfit sakura sport
+show sakura normal left
+show tsumugi normal right
+narr: 体育館では、つむぎがサーブの球を二つだけ持つ。
+tsumugi: 新入生に見せるなら、短いのと長いの、一つずつかな。
+sakura: 違いが見えたかも、聞いてみようよ。
+you: 俺が説明して、伝わらなければ言い換えるよ。
+sakura(smile): 最初から全部分かった顔をしないでね、一毅も。
+narr: 桜は左手のラケットで、球を軽く受け止める。
+hideall
+bg road_sunset
+outfit sakura uniform
+outfit akane uniform
+outfit fuko uniform
+show sakura normal left
+show fuko normal center
+show akane smile right
+narr: 帰り道で、夕凪の茜と結衣に会う。二駅先も年度末だ。
+akane: 次の合同練習、まだ日にち空いてるな。
+yui: 先に両校で確認ですよ。茜先輩、もう誘っていますけど。
+akane: 誘うだけやん。決めるのは、返事を聞いてから。
+narr: 一毅の手帳にも、次の練習の欄が空いている。
+choice
+> 「桜、来年も狙いを聞かせて」 => trust sakura +1; goto SAKURA_NEXT
+> 「楓子、次も一緒に確かめよう」 => trust fuko +1; goto FUKO_NEXT
+> 「茜、両校で予定を持ち寄ろう」 => trust akane +1; goto AKANE_NEXT
+:SAKURA_NEXT
+sakura(focus): うん。私の打ち方で、何を取りにいくか話す。
+you: 分かったつもりになったら、聞き直すよ。
+sakura(smile): じゃあ、こっちも遠慮しない。それで続けよう。
+goto NEXT_JOIN
+:FUKO_NEXT
+fuko(focus): 見立てが違ったところから、相談を始めたいです。
+you: 結論を急いで揃えないで、理由を聞こう。
+fuko(smile): はい。訂正できるページを、次も空けておきます。
+goto NEXT_JOIN
+:AKANE_NEXT
+akane(smile): ほな、うちの希望も持ってくる。返事、待ってるで。
+you: 汐風の希望を聞いてから連絡する。
+akane: うん。その方が、台に立ってからも話しやすいわ。
+goto NEXT_JOIN
+:NEXT_JOIN
+narr: 海沿いの道で、帰る方向が少しずつ分かれる。
+narr: 一毅はまだ、競技へ戻る時期も形も決めていない。
+narr: 急ぐ気持ちがなくなったわけではない。
+you: （待つのは、何もしないことじゃなかった）
+you: （相手が選べるように、伝わる言葉を探せる）
+narr: 一毅は次の予定を空白のまま、手帳を閉じる。
+narr: 春の風がページの端を揺らす。明日、その続きを開く。
+team +3

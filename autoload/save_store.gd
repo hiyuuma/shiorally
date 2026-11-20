@@ -1,27 +1,19 @@
 extends Node
+## セーブデータ: 自動セーブ1 + 手動6スロット、既読イベント、CG・エンディング記録、プレイヤー設定。
 
-const SAVE_PATH := "user://game_generic_save.json"
-const TEMP_PATH := "user://game_generic_save.tmp"
-const SAVE_VERSION := 2
-const TUTORIAL_VERSION := 1
-const MAX_LEADERBOARD_ROWS := 10
+const SAVE_PATH := "user://shiorally_save.json"
+const TEMP_PATH := "user://shiorally_save.tmp"
+const SAVE_VERSION := 1
+const SLOT_IDS: Array[String] = ["auto", "1", "2", "3", "4", "5", "6"]
 
 var _data: Dictionary = {}
-
 
 func _ready() -> void:
 	_load()
 
-
 func _default_data() -> Dictionary:
-	return {
-		"version": SAVE_VERSION,
-		"locale": "",
-		"tutorial_version": 0,
-		"player_name": "PLAYER",
-		"leaderboard": [],
-	}
-
+	return {"version": SAVE_VERSION, "slots": {}, "endings": {}, "cgs": {}, "read": {}, "best_rank": "",
+		"settings": {"text_speed": 1.0, "auto_wait": 1.0, "skip_unread": false, "window_alpha": 0.86}}
 
 func _load() -> void:
 	_data = _default_data()
@@ -32,137 +24,106 @@ func _load() -> void:
 		return
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
-	if not parsed is Dictionary:
+	if not parsed is Dictionary or int((parsed as Dictionary).get("version", 0)) != SAVE_VERSION:
 		return
-	var candidate: Dictionary = parsed
-	var version := int(candidate.get("version", 0))
-	if version not in [1, SAVE_VERSION]:
-		return
-	var locale := str(candidate.get("locale", ""))
-	_data.locale = locale if locale in ["en", "zh-CN"] else ""
-	_data.tutorial_version = (
-		TUTORIAL_VERSION if version == 1 and bool(candidate.get("tutorial_completed", false))
-		else clampi(int(candidate.get("tutorial_version", 0)), 0, TUTORIAL_VERSION)
-	)
-	_data.player_name = _sanitize_name(str(candidate.get("player_name", "PLAYER")))
-	var clean_rows: Array = []
-	var rows: Variant = candidate.get("leaderboard", [])
-	if rows is Array:
-		for row: Variant in rows:
-			if row is Dictionary:
-				var clean := _sanitize_score_row(row)
-				if not clean.is_empty():
-					clean_rows.append(clean)
-	_data.leaderboard = clean_rows
-	_sort_and_trim()
-
+	var d: Dictionary = parsed
+	for k: String in ["slots", "endings", "cgs", "read"]:
+		if d.get(k) is Dictionary:
+			_data[k] = (d[k] as Dictionary).duplicate(true)
+	if d.get("settings") is Dictionary:
+		(_data.settings as Dictionary).merge(d.settings, true)
+	_data.best_rank = str(d.get("best_rank", ""))
 
 func save() -> bool:
 	var file := FileAccess.open(TEMP_PATH, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(_data, "  "))
+	file.store_string(JSON.stringify(_data))
 	file.close()
 	var temporary := ProjectSettings.globalize_path(TEMP_PATH)
 	var destination := ProjectSettings.globalize_path(SAVE_PATH)
 	if FileAccess.file_exists(SAVE_PATH):
-		var remove_error := DirAccess.remove_absolute(destination)
-		if remove_error != OK:
+		if DirAccess.remove_absolute(destination) != OK:
 			return false
 	return DirAccess.rename_absolute(temporary, destination) == OK
 
-
-## Returns the player's saved language, or "" if none was chosen yet (I18n then auto-detects).
-func get_locale() -> String:
-	return str(_data.get("locale", ""))
-
-
-func set_locale(locale: String) -> void:
-	if locale not in ["en", "zh-CN"]:
-		return
-	_data.locale = locale
-	save()
-
-
-func is_tutorial_completed(version: int = TUTORIAL_VERSION) -> bool:
-	return int(_data.get("tutorial_version", 0)) >= version
-
-
-func set_tutorial_completed(completed: bool, version: int = TUTORIAL_VERSION) -> void:
-	_data.tutorial_version = clampi(version, 0, TUTORIAL_VERSION) if completed else 0
-	save()
-
-
-func get_player_name() -> String:
-	return str(_data.get("player_name", "PLAYER"))
-
-
-func record_result(player_name: String, result: Dictionary) -> bool:
-	if not result.has("score") or not result.has("outcome"):
+func write_slot(slot_id: String, game_dict: Dictionary, summary: Dictionary) -> bool:
+	if slot_id not in SLOT_IDS:
 		return false
-	var clean_name := _sanitize_name(player_name)
-	_data.player_name = clean_name
-	var rows: Array = _data.get("leaderboard", [])
-	rows.append({
-		"name": clean_name,
-		"score": clampi(int(result.get("score", 0)), 0, 999999999),
-		"stage": clampi(int(result.get("stage", 1)), 1, StageCatalog.count()),
-		"time": clampf(float(result.get("duration", 0.0)), 0.0, 99999.0),
-		"outcome": str(result.get("outcome", "defeat")),
-		"configuration_marker": str(result.get("configuration_marker", "cfg-unknown")).left(32),
-		"ranked_eligible": bool(result.get("ranked_eligible", false)),
-		"created_at": int(result.get("finalized_at", Time.get_unix_time_from_system())),
-	})
-	_data.leaderboard = rows
-	_sort_and_trim()
+	_data.slots[slot_id] = {"game": game_dict, "summary": summary, "saved_at": int(Time.get_unix_time_from_system())}
 	return save()
 
+func read_slot(slot_id: String) -> Dictionary:
+	var s: Variant = (_data.slots as Dictionary).get(slot_id)
+	if s is Dictionary and (s as Dictionary).get("game") is Dictionary:
+		return (s as Dictionary).duplicate(true)
+	return {}
 
-func get_leaderboard() -> Array:
-	return (_data.get("leaderboard", []) as Array).duplicate(true)
+func delete_slot(slot_id: String) -> void:
+	(_data.slots as Dictionary).erase(slot_id)
+	save()
 
-
-func _sort_and_trim() -> void:
-	var rows: Array = _data.get("leaderboard", [])
-	rows.sort_custom(_score_before)
-	if rows.size() > MAX_LEADERBOARD_ROWS:
-		rows.resize(MAX_LEADERBOARD_ROWS)
-	_data.leaderboard = rows
-
-
-func _score_before(a: Dictionary, b: Dictionary) -> bool:
-	var a_score := int(a.get("score", 0))
-	var b_score := int(b.get("score", 0))
-	if a_score != b_score:
-		return a_score > b_score
-	var a_time := float(a.get("time", 0.0))
-	var b_time := float(b.get("time", 0.0))
-	if not is_equal_approx(a_time, b_time):
-		return a_time < b_time
-	return int(a.get("created_at", 0)) < int(b.get("created_at", 0))
-
-
-func _sanitize_name(value: String) -> String:
-	var result := value.replace("\n", " ").replace("\r", " ").strip_edges()
-	if result.is_empty():
-		result = "PLAYER"
-	return result.left(18)
-
-
-func _sanitize_score_row(row: Dictionary) -> Dictionary:
-	if not row.has("score") or not (row.score is int or row.score is float):
+func slot_summary(slot_id: String) -> Dictionary:
+	var s := read_slot(slot_id)
+	if s.is_empty():
 		return {}
-	var legacy_completed := bool(row.get("completed", false))
-	var outcome := str(row.get("outcome", "victory" if legacy_completed else "defeat"))
-	if outcome not in ["victory", "defeat"]:
-		outcome = "defeat"
-	return {
-		"name": _sanitize_name(str(row.get("name", "PLAYER"))),
-		"score": clampi(int(row.get("score", 0)), 0, 999999999),
-		"stage": clampi(int(row.get("stage", 1)), 1, StageCatalog.count()),
-		"time": clampf(float(row.get("time", 0.0)), 0.0, 99999.0),
-		"outcome": outcome,
-		"configuration_marker": str(row.get("configuration_marker", "cfg-legacy")).left(32),
-		"ranked_eligible": bool(row.get("ranked_eligible", false)),
-		"created_at": maxi(0, int(row.get("created_at", 0))),
-	}
+	var summary: Dictionary = (s.get("summary", {}) as Dictionary).duplicate()
+	summary["saved_at"] = int(s.get("saved_at", 0))
+	return summary
+
+func has_any_save() -> bool:
+	return latest_slot() != ""
+
+func latest_slot() -> String:
+	var best := ""
+	var best_t := -1
+	for sid: String in SLOT_IDS:
+		var s := read_slot(sid)
+		if not s.is_empty() and int(s.get("saved_at", 0)) > best_t:
+			best_t = int(s.get("saved_at", 0))
+			best = sid
+	return best
+
+func record_ending(ending_id: String, rank: String) -> void:
+	_data.endings[ending_id] = int((_data.endings as Dictionary).get(ending_id, 0)) + 1
+	var order := ["", "D", "C", "B", "A", "S"]
+	if order.find(rank) > order.find(str(_data.best_rank)):
+		_data.best_rank = rank
+	save()
+
+func ending_seen(ending_id: String) -> bool:
+	return int((_data.endings as Dictionary).get(ending_id, 0)) > 0
+
+func best_rank() -> String:
+	return str(_data.get("best_rank", ""))
+
+func unlock_cg(cg_id: String) -> void:
+	if not bool((_data.cgs as Dictionary).get(cg_id, false)):
+		_data.cgs[cg_id] = true
+		save()
+
+func cg_unlocked(cg_id: String) -> bool:
+	return bool((_data.cgs as Dictionary).get(cg_id, false))
+
+## 既読管理（イベントID:命令番号）
+func mark_read(event_id: String, pc: int) -> void:
+	var r: Dictionary = _data.read
+	var cur := int(r.get(event_id, -1))
+	if pc > cur:
+		r[event_id] = pc
+
+func is_read(event_id: String, pc: int) -> bool:
+	return pc <= int((_data.read as Dictionary).get(event_id, -1))
+
+func flush_read() -> void:
+	save()
+
+func read_events() -> Array:
+	return (_data.read as Dictionary).keys()
+
+func setting(key: String, fallback: Variant = null) -> Variant:
+	return (_data.settings as Dictionary).get(key, fallback)
+
+func set_setting(key: String, value: Variant) -> void:
+	_data.settings[key] = value
+	save()
