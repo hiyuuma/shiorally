@@ -2295,9 +2295,9 @@
         "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:42fa94870b45fa02a288adce4eb8177138a036768881003ec6b13262dae3e7bd",
+    "pckSha256": "sha256:26fc66dfb7607c18d17ac215c9a272c742d8296e4d257878828605b934b5f3fd",
     "profile": "release",
-    "sourceFingerprint": "sha256:02db697a681756bf429f288c3eea4fab953ef69e4eb7fe8b143d0dfd559e0b0d"
+    "sourceFingerprint": "sha256:0f5b809a0942ea4a0f1a5e8b5c9ea6821ea56bcf2fae5f67038d1499cfe84951"
   },
   "procedures": {},
   "summary": {
@@ -2590,7 +2590,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
+              "sha256": "sha256:9bcfde889ecaff2136382381547327337b3bcf1b4ab2f7471ea6c4f2d107c5a0"
             }
           ]
         }
@@ -2685,7 +2685,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
+              "sha256": "sha256:9bcfde889ecaff2136382381547327337b3bcf1b4ab2f7471ea6c4f2d107c5a0"
             }
           ]
         }
@@ -2780,7 +2780,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
+              "sha256": "sha256:9bcfde889ecaff2136382381547327337b3bcf1b4ab2f7471ea6c4f2d107c5a0"
             }
           ]
         }
@@ -2840,7 +2840,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
+              "sha256": "sha256:9bcfde889ecaff2136382381547327337b3bcf1b4ab2f7471ea6c4f2d107c5a0"
             }
           ]
         }
@@ -2868,7 +2868,7 @@
           "inputs": [
             {
               "path": "scripts/main.gd",
-              "sha256": "sha256:0444b2e59eb74ff9b9906a6770a089138adf098859d1346949648b47ff7d3ecd"
+              "sha256": "sha256:1e9b23f2deb16397bcef5405a0ef34cebdcf33f592ff64d5b29ed5a436c54b8f"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -3012,7 +3012,7 @@
           "inputs": [
             {
               "path": "scripts/ui/hub_screen.gd",
-              "sha256": "sha256:20c271e0e596f596a2a24bec094f14a0ae4b26db3db2c30da82843fc76a18ab1"
+              "sha256": "sha256:3e660d06599d55ed63896003f313c4b6b4355f274fd441bf92e2ee3cd3ed2b46"
             },
             {
               "path": "scripts/data/asset_manifest.gd",

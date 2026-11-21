@@ -178,8 +178,8 @@ func _build_portrait() -> void:
 	top.add_child(_relation_cards(true))
 	var sheet := PanelContainer.new()
 	sheet.add_theme_stylebox_override("panel", UI.glass(28, Vector4(22, 18, 22, 16), 0.95))
-	# 480x854 の縦画面では 0.4 だと吹き出しに重なるため、少し低くする。
-	var sh := vs.y * (0.4 if vs.y > 1000 else 0.36)
+	# 縦画面は 0.36 に固定し、端末の高さが変わっても吹き出しと重ならないようにする。
+	var sh := vs.y * 0.36
 	sheet.position = Vector2(14, vs.y - sh - 150)
 	sheet.size = Vector2(vs.x - 28, sh)
 	sheet.custom_minimum_size = Vector2(vs.x - 28, sh)
