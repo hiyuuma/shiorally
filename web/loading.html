@@ -62,6 +62,47 @@
     <noscript>このゲームのプレイにはJavaScriptが必要です。</noscript>
   </section>
   <script>
+    // Published builds remap index.wasm/index.pck to /manus-storage/ URLs.
+    // Some browsers fail to follow that cross-origin redirect with fetch,
+    // while XMLHttpRequest handles it correctly.
+    (() => {
+      const nativeFetch = window.fetch.bind(window);
+      const isStorageUrl = (value) => {
+        try {
+          const url = new URL(typeof value === 'string' ? value : value.url, location.href);
+          return url.origin === location.origin && url.pathname.startsWith('/manus-storage/');
+        } catch (error) {
+          return false;
+        }
+      };
+      window.fetch = (input, init) => {
+        if (!isStorageUrl(input)) return nativeFetch(input, init);
+        const url = typeof input === 'string' ? input : input.url;
+        return new Promise((resolve, reject) => {
+          const request = new XMLHttpRequest();
+          request.open('GET', url, true);
+          request.responseType = 'blob';
+          request.onload = () => {
+            if (request.status < 200 || request.status >= 300) {
+              reject(new TypeError(`Storage request failed: HTTP ${request.status}`));
+              return;
+            }
+            const headers = new Headers();
+            const type = request.getResponseHeader('Content-Type')
+              || (url.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream');
+            headers.set('Content-Type', type);
+            const length = request.getResponseHeader('Content-Length');
+            if (length) headers.set('Content-Length', length);
+            resolve(new Response(request.response, { status: 200, statusText: 'OK', headers }));
+          };
+          request.onerror = () => reject(new TypeError('Storage request failed'));
+          request.ontimeout = () => reject(new TypeError('Storage request timed out'));
+          request.send();
+        });
+      };
+    })();
+  </script>
+  <script>
     (() => {
       const config = $GODOT_CONFIG;
       const threads = $GODOT_THREADS_ENABLED;

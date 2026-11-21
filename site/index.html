@@ -76,8 +76,49 @@
     <button id="loading-retry" type="button" hidden>再試行</button>
     <noscript>このゲームのプレイにはJavaScriptが必要です。</noscript>
   </section>
-  <script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/98942a5cc295d564fdaae1ac52201cc91675ca5b43a2a149a3800e20ee912604.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
+  <script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/7e22b809b5ae331c2923662fe6a3afaa335f6c30fce25923864f3f10d0088827.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
 <script>
+    // Published builds remap index.wasm/index.pck to /manus-storage/ URLs.
+    // Some browsers fail to follow that cross-origin redirect with fetch,
+    // while XMLHttpRequest handles it correctly.
+    (() => {
+      const nativeFetch = window.fetch.bind(window);
+      const isStorageUrl = (value) => {
+        try {
+          const url = new URL(typeof value === 'string' ? value : value.url, location.href);
+          return url.origin === location.origin && url.pathname.startsWith('/manus-storage/');
+        } catch (error) {
+          return false;
+        }
+      };
+      window.fetch = (input, init) => {
+        if (!isStorageUrl(input)) return nativeFetch(input, init);
+        const url = typeof input === 'string' ? input : input.url;
+        return new Promise((resolve, reject) => {
+          const request = new XMLHttpRequest();
+          request.open('GET', url, true);
+          request.responseType = 'blob';
+          request.onload = () => {
+            if (request.status < 200 || request.status >= 300) {
+              reject(new TypeError(`Storage request failed: HTTP ${request.status}`));
+              return;
+            }
+            const headers = new Headers();
+            const type = request.getResponseHeader('Content-Type')
+              || (url.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream');
+            headers.set('Content-Type', type);
+            const length = request.getResponseHeader('Content-Length');
+            if (length) headers.set('Content-Length', length);
+            resolve(new Response(request.response, { status: 200, statusText: 'OK', headers }));
+          };
+          request.onerror = () => reject(new TypeError('Storage request failed'));
+          request.ontimeout = () => reject(new TypeError('Storage request timed out'));
+          request.send();
+        });
+      };
+    })();
+  </script>
+  <script>
     (() => {
       const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":60013464,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       const threads = false;
