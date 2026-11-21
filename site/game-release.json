@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "a08a3bb6b21863a8a46b17425a8ece9f693f0789",
+    "tree": "24f699731dd2c1a2af7f8ec42a41f727c5d11335",
     "entries": [
       {
         "path": ".gitignore",
@@ -2145,12 +2145,12 @@
         "path": "web/loading.html",
         "type": "file",
         "mode": "100644",
-        "object": "c58d332beafda2ed097cfcae40a3e8f741b2664a"
+        "object": "3b4d9bf4c63ad91ecbae93fd6b5c31fd558dd828"
       }
     ]
   },
   "build": {
-    "snapshotId": "sha256:3f0b2c22e0b011099ae4f562b5dda3252e11b1d41fc6fa17f588b3f9995d2246",
+    "snapshotId": "sha256:5b1f1084e5abacfd7822dca77fac058e42c3e5e0c44fa241be831b81d4eb67bd",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -2163,21 +2163,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:3f0b2c22e0b011099ae4f562b5dda3252e11b1d41fc6fa17f588b3f9995d2246",
+      "snapshotId": "sha256:5b1f1084e5abacfd7822dca77fac058e42c3e5e0c44fa241be831b81d4eb67bd",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:eabf76554aa55a7d85a665f8d080d06da4116f1ced0c0c2d24a7a1b46a18af13",
         "index.apple-touch-icon.png": "sha256:e454715d6f4c4657631ad9e02fd35b6f667bd68789bc1eb6e7adc7720f1e268b",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:83e8b555a77e57ea2d872cc4ce201e6886e13e15954aac0c118a88af27bca34d",
+        "index.html": "sha256:e54fe55ceae1aec47816e1e80bec084098a5524968958165c610d1a37b8f6fb5",
         "index.icon.png": "sha256:11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:7e22b809b5ae331c2923662fe6a3afaa335f6c30fce25923864f3f10d0088827",
+        "index.pck": "sha256:53c993534f63fd5e46faf980d727c6020f80703c3cb502db35301541e4fdeab3",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:e154a713ffea16cc3c77228620b4d06a66ec3117c2b5467c2efab47d19091f5a"
       },
-      "digest": "sha256:4e67f71b29e0c13a03b94eacaf122637d0bde3f7dad1a4f4a8f7b5623ef2994b"
+      "digest": "sha256:832997b3df307536fb76577a1ead305a42e499c112dc9fbf503d48f9b497c350"
     }
   },
   "artifacts": {
@@ -2186,8 +2186,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/7e22b809b5ae331c2923662fe6a3afaa335f6c30fce25923864f3f10d0088827.pck",
-      "sha256": "sha256:7e22b809b5ae331c2923662fe6a3afaa335f6c30fce25923864f3f10d0088827"
+      "path": "/manus-storage/game/sha256/53c993534f63fd5e46faf980d727c6020f80703c3cb502db35301541e4fdeab3.pck",
+      "sha256": "sha256:53c993534f63fd5e46faf980d727c6020f80703c3cb502db35301541e4fdeab3"
     }
   },
   "files": {
@@ -2196,7 +2196,7 @@
     "index.apple-touch-icon.png": "sha256:e454715d6f4c4657631ad9e02fd35b6f667bd68789bc1eb6e7adc7720f1e268b",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:95b06d39be751332d37bc2d7ba022b7c55a5cdb49d0e0c7ac27275470ec298bd",
+    "index.html": "sha256:1c2a85008221bea263a731fa2f796f72666e47a833da8bdfe5536bf92df78a37",
     "index.icon.png": "sha256:11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

@@ -63,42 +63,135 @@
   </section>
   <script>
     // Published builds remap index.wasm/index.pck to /manus-storage/ URLs.
-    // Some browsers fail to follow that cross-origin redirect with fetch,
-    // while XMLHttpRequest handles it correctly.
+    // The pack redirect is not readable with fetch/XHR in every browser, so
+    // stream it through a sandboxed opaque-origin iframe (Origin: null).
     (() => {
       const nativeFetch = window.fetch.bind(window);
-      const isStorageUrl = (value) => {
+      const storageUrl = (value) => {
         try {
           const url = new URL(typeof value === 'string' ? value : value.url, location.href);
-          return url.origin === location.origin && url.pathname.startsWith('/manus-storage/');
+          return url.origin === location.origin && url.pathname.startsWith('/manus-storage/')
+            ? url.href
+            : null;
         } catch (error) {
-          return false;
+          return null;
         }
       };
-      window.fetch = (input, init) => {
-        if (!isStorageUrl(input)) return nativeFetch(input, init);
-        const url = typeof input === 'string' ? input : input.url;
-        return new Promise((resolve, reject) => {
-          const request = new XMLHttpRequest();
-          request.open('GET', url, true);
-          request.responseType = 'blob';
-          request.onload = () => {
-            if (request.status < 200 || request.status >= 300) {
-              reject(new TypeError(`Storage request failed: HTTP ${request.status}`));
+      const contentType = (url) => url.split('?')[0].endsWith('.wasm')
+        ? 'application/wasm'
+        : 'application/octet-stream';
+      const xhrFetch = (url) => new Promise((resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.open('GET', url, true);
+        request.responseType = 'blob';
+        request.onload = () => {
+          if (request.status < 200 || request.status >= 300) {
+            reject(new TypeError(`Storage request failed: HTTP ${request.status}`));
+            return;
+          }
+          const headers = new Headers();
+          headers.set('Content-Type', request.getResponseHeader('Content-Type') || contentType(url));
+          const length = request.getResponseHeader('Content-Length');
+          if (length) headers.set('Content-Length', length);
+          resolve(new Response(request.response, { status: 200, statusText: 'OK', headers }));
+        };
+        request.onerror = () => reject(new TypeError('Storage request failed'));
+        request.ontimeout = () => reject(new TypeError('Storage request timed out'));
+        request.send();
+      });
+      const sandboxFetch = (url) => new Promise((resolve, reject) => {
+        const frame = document.createElement('iframe');
+        frame.style.display = 'none';
+        frame.sandbox = 'allow-scripts';
+        let controller;
+        let waiting = false;
+        let pending = null;
+        let settled = false;
+        let closed = false;
+        const cleanup = () => {
+          window.removeEventListener('message', onMessage);
+          frame.remove();
+        };
+        const ack = () => frame.contentWindow.postMessage({ type: 'ack' }, '*');
+        const stream = new ReadableStream({
+          start(value) { controller = value; },
+          pull() {
+            waiting = true;
+            if (pending) {
+              const chunk = pending;
+              pending = null;
+              controller.enqueue(chunk);
+              waiting = false;
+              ack();
+            }
+          },
+          cancel() { closed = true; cleanup(); }
+        });
+        const onMessage = (event) => {
+          if (event.source !== frame.contentWindow) return;
+          const message = event.data || {};
+          if (message.type === 'meta') {
+            if (settled) return;
+            settled = true;
+            const headers = new Headers({ 'Content-Type': contentType(url) });
+            if (message.total) headers.set('Content-Length', String(message.total));
+            resolve(new Response(stream, { status: 200, statusText: 'OK', headers }));
+          } else if (message.type === 'chunk') {
+            if (closed) return;
+            const chunk = new Uint8Array(message.data);
+            if (waiting) {
+              controller.enqueue(chunk);
+              waiting = false;
+              ack();
+            } else {
+              pending = chunk;
+            }
+          } else if (message.type === 'done') {
+            closed = true;
+            try { controller.close(); } catch (error) {}
+            cleanup();
+          } else if (message.type === 'error') {
+            closed = true;
+            try { controller.error(new Error(message.message)); } catch (error) {}
+            if (!settled) reject(new Error(message.message));
+            cleanup();
+          }
+        };
+        window.addEventListener('message', onMessage);
+        frame.srcdoc = `<script>
+          let acknowledge = null;
+          addEventListener('message', async (event) => {
+            const message = event.data || {};
+            if (message.type === 'ack') {
+              if (acknowledge) { acknowledge(); acknowledge = null; }
               return;
             }
-            const headers = new Headers();
-            const type = request.getResponseHeader('Content-Type')
-              || (url.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream');
-            headers.set('Content-Type', type);
-            const length = request.getResponseHeader('Content-Length');
-            if (length) headers.set('Content-Length', length);
-            resolve(new Response(request.response, { status: 200, statusText: 'OK', headers }));
-          };
-          request.onerror = () => reject(new TypeError('Storage request failed'));
-          request.ontimeout = () => reject(new TypeError('Storage request timed out'));
-          request.send();
-        });
+            if (message.type !== 'start') return;
+            try {
+              const response = await fetch(message.url, { mode: 'cors' });
+              if (!response.ok) throw new Error('HTTP ' + response.status);
+              const total = Number(response.headers.get('content-length')) || 0;
+              parent.postMessage({ type: 'meta', total }, '*');
+              const reader = response.body.getReader();
+              for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                parent.postMessage({ type: 'chunk', data: value }, '*', [value.buffer]);
+                await new Promise((done) => { acknowledge = done; });
+              }
+              parent.postMessage({ type: 'done' }, '*');
+            } catch (error) {
+              parent.postMessage({ type: 'error', message: String(error && error.message || error) }, '*');
+            }
+          });
+        <\/script>`;
+        frame.onload = () => frame.contentWindow.postMessage({ type: 'start', url }, '*');
+        document.documentElement.appendChild(frame);
+      });
+      window.fetch = (input, init) => {
+        const url = storageUrl(input);
+        if (!url) return nativeFetch(input, init);
+        return url.split('?')[0].endsWith('.pck') ? sandboxFetch(url) : xhrFetch(url);
       };
     })();
   </script>
