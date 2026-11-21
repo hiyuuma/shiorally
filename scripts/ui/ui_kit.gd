@@ -20,6 +20,10 @@ static var _display_font: Font
 static var _bold_font: Font
 static var _medium_font: Font
 
+## タッチ端末（スマートフォン・タブレット）では、指で押しやすい最小44pxを確保する。
+static func touch_mode() -> bool:
+	return DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+
 static func tex(path: String) -> Texture2D:
 	if path == "":
 		return null
@@ -169,6 +173,9 @@ static func soft_button(text: String, size: int = 20, min_size: Vector2 = Vector
 
 ## 暗い背景上の半透明ボタン（会話画面のメニューなど）
 static func ghost_button(text: String, size: int = 16, min_size: Vector2 = Vector2(0, 36)) -> Button:
+	if touch_mode():
+		min_size.y = maxf(min_size.y, 44.0)
+		size = maxi(size, 17)
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = min_size

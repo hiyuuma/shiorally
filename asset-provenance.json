@@ -2269,15 +2269,15 @@
       {
         "contentMatches": [],
         "path": "index.apple-touch-icon.png",
-        "sha256": "sha256:e454715d6f4c4657631ad9e02fd35b6f667bd68789bc1eb6e7adc7720f1e268b",
-        "size": 55125,
+        "sha256": "sha256:72aef2899ce40e246f15373758206ebcc81774b9e438c65801be7969348a25ab",
+        "size": 57509,
         "sourcePaths": []
       },
       {
         "contentMatches": [],
         "path": "index.icon.png",
-        "sha256": "sha256:11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046",
-        "size": 100347,
+        "sha256": "sha256:883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce",
+        "size": 107903,
         "sourcePaths": []
       },
       {
@@ -2289,15 +2289,15 @@
       },
       {
         "contentMatches": [],
-        "path": "share/11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046.png",
-        "sha256": "sha256:11df99291128017e679be2e70f783014e7ec5daf1bc2abbaac30cc8283dd6046",
-        "size": 100347,
+        "path": "share/883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce.png",
+        "sha256": "sha256:883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce",
+        "size": 107903,
         "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:44569515105bedb1ffa240c6d4887b5136bf3ae3740129e0d9f23afbdec6e804",
+    "pckSha256": "sha256:42fa94870b45fa02a288adce4eb8177138a036768881003ec6b13262dae3e7bd",
     "profile": "release",
-    "sourceFingerprint": "sha256:36f9b9ef71a9c9ce25415c169fef8fb52787b0031e68ad655a77cc079b97cb59"
+    "sourceFingerprint": "sha256:02db697a681756bf429f288c3eea4fab953ef69e4eb7fe8b143d0dfd559e0b0d"
   },
   "procedures": {},
   "summary": {
@@ -2524,7 +2524,7 @@
           "inputs": [
             {
               "path": "scripts/ui/story_screen.gd",
-              "sha256": "sha256:de1601aefc4bcda63c3bd2f28752c5e2538012798a24b881121de5878ba87e78"
+              "sha256": "sha256:6a9fa3a3f25519ddf10a174da7dc3895e4570a4dc515a08762a142d9298e0e35"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -2590,7 +2590,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:07b04e21b4863fb70b14fc36f814ae0f6e8d082fa8329cf32329c177714c95bb"
+              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
             }
           ]
         }
@@ -2619,7 +2619,7 @@
           "inputs": [
             {
               "path": "scripts/ui/story_screen.gd",
-              "sha256": "sha256:de1601aefc4bcda63c3bd2f28752c5e2538012798a24b881121de5878ba87e78"
+              "sha256": "sha256:6a9fa3a3f25519ddf10a174da7dc3895e4570a4dc515a08762a142d9298e0e35"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -2685,7 +2685,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:07b04e21b4863fb70b14fc36f814ae0f6e8d082fa8329cf32329c177714c95bb"
+              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
             }
           ]
         }
@@ -2714,7 +2714,7 @@
           "inputs": [
             {
               "path": "scripts/ui/story_screen.gd",
-              "sha256": "sha256:de1601aefc4bcda63c3bd2f28752c5e2538012798a24b881121de5878ba87e78"
+              "sha256": "sha256:6a9fa3a3f25519ddf10a174da7dc3895e4570a4dc515a08762a142d9298e0e35"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -2780,7 +2780,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:07b04e21b4863fb70b14fc36f814ae0f6e8d082fa8329cf32329c177714c95bb"
+              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
             }
           ]
         }
@@ -2802,7 +2802,7 @@
           "inputs": [
             {
               "path": "scripts/ui/story_screen.gd",
-              "sha256": "sha256:de1601aefc4bcda63c3bd2f28752c5e2538012798a24b881121de5878ba87e78"
+              "sha256": "sha256:6a9fa3a3f25519ddf10a174da7dc3895e4570a4dc515a08762a142d9298e0e35"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -2840,7 +2840,7 @@
           "paths": [
             {
               "path": "docs/evidence/story.png",
-              "sha256": "sha256:07b04e21b4863fb70b14fc36f814ae0f6e8d082fa8329cf32329c177714c95bb"
+              "sha256": "sha256:0097be8d4fdc4013945cf477e0aa19089795e117f4b5d012f3266d23858a879f"
             }
           ]
         }
@@ -2868,7 +2868,7 @@
           "inputs": [
             {
               "path": "scripts/main.gd",
-              "sha256": "sha256:c7b5ac50f491e111bd2e20fd5482330d121625c91d677f6c86e7c50eedfa4f3d"
+              "sha256": "sha256:0444b2e59eb74ff9b9906a6770a089138adf098859d1346949648b47ff7d3ecd"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -2930,7 +2930,7 @@
           "paths": [
             {
               "path": "docs/evidence/hub.png",
-              "sha256": "sha256:e797d8853fdbf39fdfe6bc1ac5ff0326d312a5e355f29ba3ff123e9927b29f23"
+              "sha256": "sha256:b652712aac1124397b0300d2e5849358be688acc2ef34d7346ba706ec1dbbef8"
             }
           ]
         }
@@ -3012,7 +3012,7 @@
           "inputs": [
             {
               "path": "scripts/ui/hub_screen.gd",
-              "sha256": "sha256:6c8fcfdb628ebe6a3f26ec82da8acc974833c744d7a3d40994db6aabdc798944"
+              "sha256": "sha256:20c271e0e596f596a2a24bec094f14a0ae4b26db3db2c30da82843fc76a18ab1"
             },
             {
               "path": "scripts/data/asset_manifest.gd",
@@ -3050,7 +3050,7 @@
           "paths": [
             {
               "path": "docs/evidence/hub.png",
-              "sha256": "sha256:e797d8853fdbf39fdfe6bc1ac5ff0326d312a5e355f29ba3ff123e9927b29f23"
+              "sha256": "sha256:b652712aac1124397b0300d2e5849358be688acc2ef34d7346ba706ec1dbbef8"
             }
           ]
         }

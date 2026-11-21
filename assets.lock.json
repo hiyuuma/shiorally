@@ -762,7 +762,7 @@
       "size": 23660,
       "assetType": "font",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/fonts/NotoSansSC-VF.subset.woff2": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/25/game-template/game-generic/2026.09.25-typography-v1/38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412/assets/template/fonts/NotoSansSC-VF.subset.woff2",
@@ -770,7 +770,7 @@
       "size": 1869368,
       "assetType": "font",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/fonts/display/Sora-VF.subset.woff2": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/25/game-template/game-generic/2026.09.25-typography-v1/438fbf4582548e76b266a738f2c11bcbd5137978f2d2e2f3aaabd49df69186f2/assets/template/fonts/display/Sora-VF.subset.woff2",
@@ -778,7 +778,7 @@
       "size": 41696,
       "assetType": "font",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/powerups/energy.png": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/06/game-template/game-generic/2026.09.07-minimalist-v1/ffd7906f240f928e785d7c19a9e7a7b5dfab0d7483be5205dda3e4ba17ebe06a/assets/powerups/energy.png",

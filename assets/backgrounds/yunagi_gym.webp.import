@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/yunagi_gym.webp-9c555e7c58e33cb06ea94d8b7b290
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.82
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

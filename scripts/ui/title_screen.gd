@@ -5,6 +5,7 @@ const UI = preload("res://scripts/ui/ui_kit.gd")
 const Cast = preload("res://scripts/data/cast.gd")
 
 var host: Node
+var _audio_hint: Label
 
 func setup(h: Node, _a: Dictionary) -> void:
 	host = h
@@ -14,6 +15,7 @@ func _ready() -> void:
 	rebuild()
 
 func rebuild() -> void:
+	_audio_hint = null
 	for c in get_children():
 		c.queue_free()
 	var portrait := UI.portrait(self)
@@ -95,13 +97,16 @@ func rebuild() -> void:
 		menu.position = Vector2(60, vs.y - 60 - (items.size() * 64))
 	else:
 		menu.position = Vector2(80, vs.y - 60 - (items.size() * 64))
-	var foot := UI.label("© 汐風ラリー 制作版 v0.1（3人版）　画像・音楽はAI生成によるオリジナル素材", 13, Color(1, 1, 1, 0.55), "medium")
+	var foot_text := "© 汐風ラリー 制作版 v0.1（3人版）　画像・音楽はAI生成によるオリジナル素材"
+	if portrait:
+		foot_text = "© 汐風ラリー 制作版 v0.1（3人版）／AI生成素材"
+	var foot := UI.label(foot_text, 13 if not portrait else 12, Color(1, 1, 1, 0.55), "medium")
 	foot.anchor_top = 1.0
 	foot.anchor_bottom = 1.0
 	foot.anchor_left = 1.0
 	foot.anchor_right = 1.0
 	foot.offset_top = -30
-	foot.offset_left = -620 if not portrait else -700
+	foot.offset_left = -620 if not portrait else -(vs.x - 20)
 	foot.offset_right = -20
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(foot)
@@ -114,6 +119,20 @@ func rebuild() -> void:
 		c.offset_right = -24
 		c.offset_top = 22
 		add_child(c)
+	# ブラウザは最初のタップまで音声を再生できないため、短く案内する。
+	_audio_hint = UI.label("♪ タップで音声ON", 14, Color(1, 1, 1, 0.78), "medium")
+	_audio_hint.anchor_left = 1.0
+	_audio_hint.anchor_right = 1.0
+	_audio_hint.offset_left = -220
+	_audio_hint.offset_right = -24
+	_audio_hint.offset_top = 58 if rank != "" else 26
+	_audio_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_audio_hint)
+
+func _process(_delta: float) -> void:
+	if _audio_hint != null and is_instance_valid(_audio_hint) and AudioDirector.is_unlocked():
+		_audio_hint.queue_free()
+		_audio_hint = null
 
 func _act(a: String) -> void:
 	host.sfx("confirm")

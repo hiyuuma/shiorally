@@ -128,7 +128,7 @@ func _build_bg() -> void:
 	if not _portrait:
 		bub.position = Vector2(cx - 60, vs.y * 0.44)
 	else:
-		bub.position = Vector2(vs.x * 0.5 - 160, vs.y * 0.36)
+		bub.position = Vector2(vs.x * 0.5 - 160, vs.y * 0.34)
 	bub.custom_minimum_size = Vector2(320, 0)
 	bub.reset_size.call_deferred()
 	UI.fade_in(bub, 0.35, 0.3)
@@ -178,7 +178,8 @@ func _build_portrait() -> void:
 	top.add_child(_relation_cards(true))
 	var sheet := PanelContainer.new()
 	sheet.add_theme_stylebox_override("panel", UI.glass(28, Vector4(22, 18, 22, 16), 0.95))
-	var sh := vs.y * 0.4
+	# 480x854 の縦画面では 0.4 だと吹き出しに重なるため、少し低くする。
+	var sh := vs.y * (0.4 if vs.y > 1000 else 0.36)
 	sheet.position = Vector2(14, vs.y - sh - 150)
 	sheet.size = Vector2(vs.x - 28, sh)
 	sheet.custom_minimum_size = Vector2(vs.x - 28, sh)
@@ -188,7 +189,7 @@ func _build_portrait() -> void:
 	sscroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sscroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sheet.add_child(sscroll)
-	cmd_box = UI.vbox(10)
+	cmd_box = UI.vbox(4 if _portrait else 10)
 	cmd_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sscroll.add_child(cmd_box)
 	var bar := _menu_bar(true)
@@ -345,7 +346,7 @@ func _cmd_header(title: String, sub: String, back: bool) -> void:
 
 func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enabled: bool = true, badge: String = "", face_id: String = "") -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(0, 62 if desc != "" else 52)
+	b.custom_minimum_size = Vector2(0, (46 if _portrait else 62) if desc != "" else (44 if _portrait else 52))
 	b.disabled = not enabled
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var pad := Vector4(16, 6, 16, 6)

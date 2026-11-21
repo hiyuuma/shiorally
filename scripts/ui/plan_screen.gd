@@ -28,7 +28,10 @@ func _init() -> void:
 func _build_content(b: VBoxContainer) -> void:
 	if lu.is_empty():
 		lu = (game.lineup as Dictionary).duplicate(true) if not game.lineup.is_empty() else Tour.auto_lineup(game, "shiokaze")
-	b.add_child(tabs(["練習メニュー", "休養と強度", "団体戦オーダー"], tab, func(i: int) -> void:
+	var tab_names := ["練習メニュー", "休養と強度", "団体戦オーダー"]
+	if portrait:
+		tab_names = ["練習", "強度", "オーダー"]
+	b.add_child(tabs(tab_names, tab, func(i: int) -> void:
 		tab = i
 		refresh_content(), accent))
 	match tab:

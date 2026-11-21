@@ -64,14 +64,16 @@ func _ready() -> void:
 	add_child(flow)
 	show_title()
 
-## 縦持ちでは基準解像度を 720x1280 に切り替え、各画面を縦向けに組み直す
+## 縦持ちでは基準解像度を 480x854 に切り替え、各画面を縦向けに組み直す。
+## 720x1280 のままだと iPhone の CSS 幅 390px では文字が約55%に縮み、
+## 本文が読みにくくタップ領域も小さくなるため、モバイル基準の解像度にする。
 func _apply_orientation() -> void:
 	var win := get_window()
 	if win == null:
 		return
 	var s: Vector2 = Vector2(win.size)
 	var p := s.x < s.y * 0.95
-	var want := Vector2i(720, 1280) if p else Vector2i(1280, 720)
+	var want := Vector2i(480, 854) if p else Vector2i(1280, 720)
 	if win.content_scale_size != want:
 		win.content_scale_size = want
 	if p != _portrait:

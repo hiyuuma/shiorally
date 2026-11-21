@@ -86,8 +86,13 @@ func _unhandled_key_input(e: InputEvent) -> void:
 ## タブ行
 func tabs(names: Array, current: int, cb: Callable, col: Color = UI.SEA) -> HBoxContainer:
 	var h := UI.hbox(8)
+	var p := UI.portrait(self)
 	for i in names.size():
-		var b := UI.button(str(names[i]), col, 17, Vector2(0, 42), 21) if i == current else UI.soft_button(str(names[i]), 17, Vector2(0, 42), col, 21)
+		var fs := 15 if p else 17
+		var bh := 40 if p else 42
+		var b := UI.button(str(names[i]), col, fs, Vector2(0, bh), 21) if i == current else UI.soft_button(str(names[i]), fs, Vector2(0, bh), col, 21)
+		if p:
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var idx := i
 		b.pressed.connect(func() -> void:
 			host.sfx("confirm")

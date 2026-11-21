@@ -72,3 +72,39 @@
 ### 次工程
 - `npm run check` → リリース保存 → `npm run check -- --pack` → canonical main へ push → checkpoint readback。
 - auto_publish=false のため、公開はユーザー確認後。
+
+## 2026-11-21 段階②-A モバイル/タッチ・読み込み改善（作業中）
+- 公開URLの読み込みシム修正は完了済み（version 53f89ea37628efd3dc9d94f176136a12a0b5d05a、公開URL https://shiorally-9snkor25.manus.game）。
+- 読み込み画面 `web/loading.html`:
+  - `#canvas` に `touch-action:none`、`user-select:none`、`-webkit-tap-highlight-color:transparent`。
+  - `body` に `overscroll-behavior:none`、`box-sizing:border-box`、`padding:env(safe-area-inset-*)` を追加し、iPhoneのノッチ/セーフエリア内にキャンバスを収める。
+  - 初回読み込み案内「初回は約60MB（ゲームデータ約30MB）を読み込みます。Wi-Fi環境を推奨します。」を追加。
+  - `#loading-hint` 12px、`#loading` のボタンは min-height 44px。
+- タッチ操作:
+  - `ui_kit.gd` に `touch_mode()`（`DisplayServer.is_touchscreen_available()` または `OS.has_feature("mobile")`）を追加。
+  - `ghost_button` はタッチ時に最小高さ44px・フォント17pxへ自動拡大。会話のログ/オート/スキップ/非表示、試合の速度/結果まで進めるが対象。
+  - タイトルに「♪ タップで音声ON」を表示。`AudioDirector.is_unlocked()` で最初のタップ後に消える。`main.gd` の `_input` が `unlock_audio()`→`play_music()` を再実行。
+- 縦持ちの基準解像度を 720x1280 → **480x854** に変更（`main.gd`）。iPhone CSS幅390pxで文字が約55%に縮む問題を緩和。
+  - 480x854で全16画面をXvfb撮影し、タイトル/ホーム/会話/試合/設定/部員/予定表/ギャラリー/セーブ/確認を確認。
+  - タイトルのフッターは縦画面で短縮し、はみ出しを解消。
+  - ホームの吹き出しと行動パネルの重なりを解消（パネル高さ 0.36、吹き出し 0.34、カード50px、間隔6px）。4項目が見える。
+  - 会話文は縦23px、ウィンドウ余白30pxに調整し、「」だけの折り返しを解消。
+  - 練習計画の縦タブを「練習/強度/オーダー」に短縮し、`overlay_base.tabs()` を縦画面で均等幅・15pxに。← 次のビルドで要確認。
+- 読み込み容量:
+  - 背景12・CG6・立ち絵51の `.import` を `compress/mode=1`（Lossy WebP）へ変更。品質は背景0.82、CG0.84、立ち絵0.86。
+  - `.godot/imported` は約60MB→約30MB。PCKは **60,013,584 → 28,285,248 bytes**（約53%削減）。
+  - 解像度は変更せず、画質はタイトル/会話/試合のXvfb描画で目視確認済み。
+- テンプレート素材:
+  - `manus_font_theme.gd` を `assets/template/fonts/ui_*.tres` から `assets/fonts/jp_regular/medium/bold.tres` へ変更。
+  - `export_presets.cfg` の include_filter を `assets/fonts/*-OFL.txt` に更新。
+  - `assets/template` を一度退避したが、プラットフォームがバイナリを復元したため削除は未完了。PCKへの影響は約16KBのみで、優先度低。
+- 視覚証跡:
+  - `docs/evidence/hub.png` と `story.png` を最新横画面に更新。
+  - `asset-provenance.mjs record` で6役割を再記録し、8役割すべて `evidence_recorded` に復帰。
+  - `asset-provenance.json` は preview ビルドで profile=preview / pckSha が更新される。リリース保存時に再生成する。
+- 次の手順:
+  1. `npm run preview:build` → 480x854で `06_plan.png` を再確認（タブはみ出し解消）。
+  2. `npm run check` / `npm run check -- --pack`。
+  3. 1280x720 と 480x854 の主要画面を最終確認。
+  4. `save-release`（platform dev-command）→ canonical main へ push → `webdev.config POST publish` → 公開URLでタイトル/プロローグ/選択肢/ホームを確認。
+  5. 実機iPhoneのタッチ・音声・セーフエリアは未確認として報告。

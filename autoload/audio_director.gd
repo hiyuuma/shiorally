@@ -114,6 +114,10 @@ func unlock_audio() -> void:
 	_unlocked = true
 
 
+func is_unlocked() -> bool:
+	return _unlocked
+
+
 func play_music(cue_id: String, crossfade_seconds: float = 0.35) -> bool:
 	var stream: AudioStream = _streams.get(cue_id)
 	if stream == null or CUES.get(cue_id, {}).get("kind", "") != "music":

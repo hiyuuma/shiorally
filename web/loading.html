@@ -9,8 +9,14 @@
   <style>
     :root { --ink:#f7f9ff; --sea:#6cb7ee; --coral:#ff8a9a; --navy:#070b16; }
     html, body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--navy); color:var(--ink);
+      overscroll-behavior:none; -webkit-text-size-adjust:100%;
       font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif; }
-    #canvas { display:block; width:100%; height:100%; outline:none; }
+    body { box-sizing:border-box; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #canvas { display:block; width:100%; height:100%; outline:none; touch-action:none;
+      user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+    #loading { touch-action:manipulation; }
+    #loading button { min-height:44px; min-width:120px; touch-action:manipulation; }
+    #loading-hint { margin:0; font-size:12px; line-height:1.6; color:rgba(247,249,255,.62); }
     #loading[hidden] { display:none !important; }
     #loading { position:fixed; inset:0; box-sizing:border-box; overflow:auto; display:grid; place-content:end center;
       gap:10px; padding:24px max(22px, env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
@@ -57,6 +63,7 @@
     <p class="sub">女子卓球部と、きみと過ごす一年。</p>
     <p id="loading-status">読み込み中…</p>
     <progress id="loading-progress" aria-label="ダウンロード進捗"></progress>
+    <p id="loading-hint">初回は約60MB（ゲームデータ約30MB）を読み込みます。Wi-Fi環境を推奨します。</p>
     <p id="loading-notice" hidden></p>
     <button id="loading-retry" type="button" hidden>再試行</button>
     <noscript>このゲームのプレイにはJavaScriptが必要です。</noscript>

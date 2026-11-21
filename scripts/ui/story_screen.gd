@@ -232,7 +232,7 @@ func _layout_window() -> void:
 	var vs := UI.vsize(self)
 	var portrait := UI.portrait(self)
 	var alpha := float(host.save.setting("window_alpha", 0.86)) if host != null else 0.86
-	var fs := 25 if not portrait else 27
+	var fs := 25 if not portrait else 23
 	text_label.add_theme_font_size_override("normal_font_size", fs)
 	if portrait:
 		window.anchor_left = 0.0
@@ -253,7 +253,8 @@ func _layout_window() -> void:
 		window.offset_right = w / 2.0
 		window.offset_top = -214
 		window.offset_bottom = -18
-	var sb := UI.box(Color(0.05, 0.08, 0.17, alpha), 22, Color(1, 1, 1, 0.22), 1, true, Vector4(40, 34, 40, 10))
+	var pad := Vector4(30, 30, 30, 10) if portrait else Vector4(40, 34, 40, 10)
+	var sb := UI.box(Color(0.05, 0.08, 0.17, alpha), 22, Color(1, 1, 1, 0.22), 1, true, pad)
 	window.add_theme_stylebox_override("panel", sb)
 	name_plate.anchor_left = window.anchor_left
 	name_plate.anchor_right = window.anchor_left
