@@ -36,7 +36,7 @@ func _ready() -> void:
 	v.add_child(UI.label("一年間の記録", 15, UI.SEA, "bold"))
 	if _is_true_end():
 		v.add_child(UI.label("TRUE END", 13, UI.GOLD.darkened(0.15), "bold"))
-	v.add_child(UI.title_label("汐風ラリー　年度末", 34 if not portrait else 28, UI.INK))
+	v.add_child(UI.title_label("スマッシュ・ガールズ　年度末", 34 if not portrait else 28, UI.INK))
 	var head := UI.hbox(18)
 	var rv := UI.vbox(0)
 	rv.custom_minimum_size.x = 96 if not portrait else 108

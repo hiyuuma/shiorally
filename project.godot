@@ -16,7 +16,7 @@ boot_splash/bg_color=Color(0.027, 0.043, 0.086, 1)
 
 
 
-config/name="汐風ラリー"
+config/name="スマッシュ・ガールズ"
 config/description="女子卓球部の育成SLG＋恋愛ADV。一年間の指導と、16人の選手たちとの関係を描く。"
 config/version="1.0.0"
 run/main_scene="res://scenes/main.tscn"

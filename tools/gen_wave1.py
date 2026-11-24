@@ -22,7 +22,7 @@ MODEL = os.environ.get("WAVE1_MODEL", "gemini-3.8-flash")
 WAVE_TAG = os.environ.get("WAVE_TAG", "wave1")
 client = OpenAI()
 
-SYSTEM = """あなたは全年齢向け学園卓球ADV『汐風ラリー』のシナリオライターです。
+SYSTEM = """あなたは全年齢向け学園卓球ADV『スマッシュ・ガールズ』のシナリオライターです。
 日本語で、指定されたイベント1本だけを、指定のDSL形式で出力してください。
 出力は @event 行から始め、コードフェンス・説明・見出し・Markdownを一切付けないでください。
 恋愛は健全な高校生同士のものとして描き、キス・抱擁・性的描写・身体の対象化は禁止です。

@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 汐風ラリー Web書き出し（PCK）検証
+## スマッシュ・ガールズ Web書き出し（PCK）検証
 ## 実行: godot --headless --path . -s tools/verify_exported_pack.gd（パック内）
 
 var _failures: Array[String] = []
@@ -9,7 +9,7 @@ func _initialize() -> void:
 	call_deferred("_verify")
 
 func _verify() -> void:
-	_check(ProjectSettings.get_setting("application/config/name") == "汐風ラリー", "exported identity")
+	_check(ProjectSettings.get_setting("application/config/name") == "スマッシュ・ガールズ", "exported identity")
 	for path: String in [
 		"res://assets/chars/sakura_uniform_normal.webp",
 		"res://assets/chars/akane_sport_smile.webp",

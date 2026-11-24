@@ -2,7 +2,7 @@ extends Node
 
 const TourScript = preload("res://scripts/sim/tournament.gd")
 
-## 汐風ラリー スモークテスト
+## スマッシュ・ガールズ スモークテスト
 ## 実行: godot --headless --path . test/test_suite.tscn
 ## 出力: [game-generic-tests] PASS: N checks
 

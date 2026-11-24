@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="manus-game-loading-screen" content="1">
-  <title>汐風ラリー</title>
+  <title>スマッシュ・ガールズ</title>
   $GODOT_HEAD_INCLUDE
   <style>
     :root { --ink:#f7f9ff; --sea:#6cb7ee; --coral:#ff8a9a; --navy:#070b16; }
@@ -26,7 +26,7 @@
       background:linear-gradient(180deg, rgba(7,11,22,.15) 0%, rgba(7,11,22,.05) 32%, rgba(7,11,22,.72) 72%, #070b16 100%); }
     #loading > * { max-width:min(620px,100%); justify-self:center; }
     #loading .eyebrow { margin:0; font-size:12px; letter-spacing:.28em; font-weight:700; color:#bcd8f5; text-shadow:0 2px 12px #070b16; }
-    #loading h1 { margin:0; font-size:clamp(38px,7vw,64px); line-height:1.05; letter-spacing:.06em; font-weight:800;
+    #loading h1 { margin:0; font-size:clamp(32px,5.2vw,54px); line-height:1.05; letter-spacing:.06em; font-weight:800;
       text-shadow:0 4px 24px rgba(4,8,18,.8), 0 1px 0 rgba(255,255,255,.25); }
     #loading .sub { margin:0 0 6px; font-size:clamp(13px,1.8vw,16px); letter-spacing:.08em; color:#dbe9fb; text-shadow:0 2px 10px #070b16; }
     #loading-status { margin:0; font-size:14px; font-weight:600; color:#eaf4ff; }
@@ -43,13 +43,13 @@
     @media (max-aspect-ratio: 1/1) {
       #loading { place-content:end center; padding-bottom:max(46px, env(safe-area-inset-bottom)); }
       #loading::before { background-position:center 30%; }
-      #loading h1 { font-size:clamp(40px,10vw,58px); }
+      #loading h1 { font-size:clamp(28px,8.6vw,48px); }
     }
     @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
       #loading { place-content:center end; text-align:right; padding:18px 28px; }
       #loading > * { justify-self:end; }
       #loading::after { background:linear-gradient(90deg, rgba(7,11,22,.05) 0%, rgba(7,11,22,.55) 45%, rgba(7,11,22,.92) 100%); }
-      #loading h1 { font-size:clamp(30px,4vw,44px); }
+      #loading h1 { font-size:clamp(26px,3.8vw,40px); }
       #loading .sub { font-size:13px; }
       #loading progress { width:min(280px,42vw); }
     }
@@ -58,8 +58,8 @@
 <body>
   <canvas id="canvas" tabindex="0">お使いのブラウザはcanvasに対応していません。</canvas>
   <section id="loading" role="status">
-    <p class="eyebrow">SHIOKAZE RALLY</p>
-    <h1 id="game-title">汐風ラリー</h1>
+    <p class="eyebrow">SMASH GIRLS</p>
+    <h1 id="game-title">スマッシュ・ガールズ</h1>
     <p class="sub">女子卓球部と、きみと過ごす一年。</p>
     <p id="loading-status">読み込み中…</p>
     <progress id="loading-progress" aria-label="ダウンロード進捗"></progress>
@@ -229,7 +229,7 @@
       const progress = document.getElementById('loading-progress');
       const notice = document.getElementById('loading-notice');
       const retry = document.getElementById('loading-retry');
-      document.getElementById('game-title').textContent = '汐風ラリー';
+      document.getElementById('game-title').textContent = 'スマッシュ・ガールズ';
       // No saved game preference is visible here: follow the browser's preferred language.
       
       document.documentElement.lang = 'ja';

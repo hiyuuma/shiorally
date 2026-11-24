@@ -54,7 +54,7 @@ func rebuild() -> void:
 		var w := h * float(t.get_width()) / float(t.get_height())
 		var cx: float = vs.x * _slot_ratio(i, order.size(), portrait)
 		sp.size = Vector2(w, h)
-		var y := vs.y * (0.10 if not portrait else 0.2) - (vs.y * 0.02 if id == "sakura" else 0.0)
+		var y := vs.y * (0.10 if not portrait else 0.23) - (vs.y * 0.02 if id == "sakura" else 0.0)
 		sp.position = Vector2(cx - w / 2.0, y + 40)
 		add_child(sp)
 		if id != "sakura":
@@ -78,14 +78,15 @@ func rebuild() -> void:
 	# ロゴ
 	var logo := UI.vbox(0)
 	add_child(logo)
-	var en := UI.label("SHIOKAZE  RALLY", 22 if not portrait else 20, Color(1, 1, 1, 0.85), "bold")
+	var en := UI.label("SMASH  GIRLS", 22 if not portrait else 20, Color(1, 1, 1, 0.85), "bold")
 	logo.add_child(en)
-	var jp := UI.shadowed(UI.outline(UI.title_label("汐風ラリー", 84 if not portrait else 72, Color.WHITE), Color("1d4f8f"), 14), Color(0, 0, 0, 0.35), Vector2(0, 5))
+	var jp := UI.shadowed(UI.outline(UI.title_label("スマッシュ\nガールズ", 62 if not portrait else 48, Color.WHITE), Color("1d4f8f"), 12), Color(0, 0, 0, 0.35), Vector2(0, 5))
+	jp.add_theme_constant_override("line_spacing", -4)
 	logo.add_child(jp)
-	var sub := UI.label("卓球部と、きみと過ごす一年。", 24 if not portrait else 22, Color("ffe7b0"), "display")
+	var sub := UI.label("卓球部と、きみと過ごす一年。", 24 if not portrait else 21, Color("ffe7b0"), "display")
 	logo.add_child(UI.shadowed(sub))
 	if portrait:
-		logo.position = Vector2(32, 40)
+		logo.position = Vector2(32, 28)
 	else:
 		logo.position = Vector2(48, 48)
 	UI.fade_in(logo, 0.8, 0.3)
@@ -111,9 +112,9 @@ func rebuild() -> void:
 		menu.position = Vector2(60, vs.y - 60 - (items.size() * 64))
 	else:
 		menu.position = Vector2(80, vs.y - 60 - (items.size() * 64))
-	var foot_text := "© 汐風ラリー 完成版 v1.0（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
+	var foot_text := "© スマッシュ・ガールズ 完成版 v1.0（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
 	if portrait:
-		foot_text = "© 汐風ラリー 完成版 v1.0（%d人版）／AI生成素材" % Cast.HEROINES.size()
+		foot_text = "© スマッシュ・ガールズ v1.0（%d人版）／AI生成素材" % Cast.HEROINES.size()
 	var foot := UI.label(foot_text, 13 if not portrait else 12, Color(1, 1, 1, 0.55), "medium")
 	foot.anchor_top = 1.0
 	foot.anchor_bottom = 1.0

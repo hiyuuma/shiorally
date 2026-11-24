@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Story DSL linter for 汐風ラリー. Usage: lint_story.py FILE [FILE...]"""
+"""Story DSL linter for スマッシュ・ガールズ. Usage: lint_story.py FILE [FILE...]"""
 import re
 import sys
 
