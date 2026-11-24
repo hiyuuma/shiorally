@@ -34,7 +34,7 @@ func rebuild() -> void:
 	var g := UI.gradient_rect(Color(0.05, 0.1, 0.25, 0.05), Color(0.04, 0.07, 0.16, 0.7))
 	UI.full(g)
 	add_child(g)
-	# 実装済みが4人までは従来の4人配置を維持し、増えたら6グループを順に切り替える。
+	# 実装済みが4人までは従来の4人配置を維持し、増えたら実装済みグループを順に切り替える。
 	var order := _title_cast()
 	var exprs := {"sakura": "smile", "akane": "smile", "fuko": "shy", "yui": "smile"}
 	var outfits := {"sakura": "sport", "akane": "sport", "fuko": "uniform", "yui": "uniform"}
@@ -111,9 +111,9 @@ func rebuild() -> void:
 		menu.position = Vector2(60, vs.y - 60 - (items.size() * 64))
 	else:
 		menu.position = Vector2(80, vs.y - 60 - (items.size() * 64))
-	var foot_text := "© 汐風ラリー 制作版 v0.1（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
+	var foot_text := "© 汐風ラリー 完成版 v1.0（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
 	if portrait:
-		foot_text = "© 汐風ラリー 制作版 v0.1（%d人版）／AI生成素材" % Cast.HEROINES.size()
+		foot_text = "© 汐風ラリー 完成版 v1.0（%d人版）／AI生成素材" % Cast.HEROINES.size()
 	var foot := UI.label(foot_text, 13 if not portrait else 12, Color(1, 1, 1, 0.55), "medium")
 	foot.anchor_top = 1.0
 	foot.anchor_bottom = 1.0
@@ -147,7 +147,14 @@ func _title_cast() -> Array:
 	if Cast.HEROINES.size() <= 4:
 		var base := ["yui", "akane", "sakura", "fuko"]
 		return base.filter(func(x: String) -> bool: return Cast.HEROINES.has(x))
-	var group: Array = GROUPS[_group_index % GROUPS.size()]
+	# 完成版では、実装済みの人物を含むグループだけをローテーションする。
+	var usable: Array = []
+	for g: Array in GROUPS:
+		for id: String in g[1]:
+			if Cast.HEROINES.has(id):
+				usable.append(g)
+				break
+	var group: Array = usable[_group_index % usable.size()]
 	_group_index += 1
 	var out: Array = []
 	for id: String in group[1]:

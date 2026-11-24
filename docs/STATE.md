@@ -266,3 +266,16 @@
 - `npm run check` / `npm run build` / `npm run check -- --pack` はすべて exit 0（ok:true）。visualCoverage は従来どおり `stale_rendered_evidence` で `requires_agent_review`（既知の運用状態）。
 - プレビューを再ビルド。generation `2fee9869336ec9df…` / buildId `89255105d6894e42…` でready。公開はしていない。
 - GitHub `hiyuuma/shiorally` へ第3波完成状態をコミット・プッシュ予定。次は第4波（九葉・まひる・伊織・芽依）。
+## 2026-11-24 第4波 途中経過（九葉・まひる・伊織・芽依）
+- `tools/wave4_data.py` に4名の人物設定＋28枠アウトラインを作成。`tools/gen_wave4.py` は `gen_wave1.py` を再利用し `WAVE_TAG=wave4`。`tools/lint_story.py` を20人対応（HEROINES/PLAYERSに4名、CGS12追加）。
+- 台本: 九葉28本を生成中（c3付近、短尺リトライあり）。まひる・伊織・芽依は未着手。チェックポイントは `data_src/.wave4_<id>.json`。
+- 画像: 第4波8素体を生成。九葉は長い黒髪のローサイドポニーで再生成、芽依は明るい栗色ボブ＋三つ編みで再生成。花篝＝深緑ブレザー／クリーム配線／ワインネクタイ、翠嶺＝スレートブルー／ペールブルー配線／ティールリボン。ユニフォームも同色。
+- 表情差分: 九葉10枚完成。まひる10枚（sport worried/focusを再生成中）。伊織10枚・芽依10枚を生成中。レート制限が出たため5枚ずつに分割して実行。
+- 未着手: 第4波CG12枚（r/f/d×4）、`wave4_export.py`、マニフェスト64パス、Cast 20名、story.json 570イベント、F0 20名、bot40、UI撮影、check/build/preview、GitHub push。
+- 第4波のCG構図メモ: 九葉r=冬の花篝で手編み手袋、f=九葉・まひる・琴子の守備ノート、d=部室で最後のノート。まひるr=冬の街で手作りヘアピン、f=まひる・九葉・すずのノート、d=一年のノート。伊織r=部室で二人の記録ノート、f=伊織・芽依・つむぎの実験ノート、d=ホワイトボードの仮説。芽依r=冬の街で実験キット、f=芽依・伊織・ひなたの工夫ノート、d=失敗も残した実験ノート。
+## 2026-11-24 完成版 v1.0 として凍結（16人版）
+- ユーザー判断によりクレジット消費を抑えるため拡張を停止。第3波までの16人版を「汐風ラリー 完成版 v1.0」として仕上げる。
+- ゲームデータは `Cast.HEROINES` 16名、`config/story.json` 458イベント、`asset_manifest` 293パス、CG48枚。第4波の台本・画像・チェックポイントはゲームデータへ未統合。
+- タイトル画面のローテーションを実装済みグループのみに変更し、フッターを「完成版 v1.0（16人版）」へ更新。`project.godot` の version を 1.0.0、説明を16人版へ更新。
+- リリースノート `docs/RELEASE_v1.0.md` を追加。
+- 最終確認: `npm run check` / `npm run build` / `npm run check -- --pack` は ok:true。プレビューを再ビルドし ready を確認。公開はしていない。
