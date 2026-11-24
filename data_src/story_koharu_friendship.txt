@@ -1,0 +1,400 @@
+@event koharu_f1
+title: 7月13日 ほのかと初心者会
+bg clubroom
+bgm daily
+outfit koharu uniform
+outfit honoka uniform
+outfit suzu uniform
+narr: 放課後の部室で、丸テーブルの上に色鉛筆と画用紙が広げられていた。
+narr: こはるとほのかが並んで座り、身を寄せ合うようにして用紙を覗き込んでいる。
+show koharu smile center
+koharu: あ、えっと……ここの見出しは、若葉色で囲んだほうが目立ちますかね？
+hide koharu
+show honoka smile left
+show koharu smile right
+honoka: うん、いいと思う。緑色が入ると、優しくて入りやすい雰囲気が出るよ。
+narr: 覗き込むと、画用紙には『夏休み・汐風卓球部ミニ体験会』と書かれていた。
+you: オープンスクールの体験入部とは、また別なのか？
+expr koharu normal
+koharu(normal): あ、高瀬さん。……はい、これはもっと気軽に来てもらうためのものです。
+honoka(normal): 普通の見学会だと、経験者中心のラリーに圧倒されて帰っちゃう子が多いんです。
+honoka: だから、ラケットを握ったことがない子だけの時間を、少し作れたらなって。
+narr: こはるが丁寧に手書きした案内には、玉突きや的当てなど、遊びの工夫が並んでいた。
+narr: そこへ、荷物を取りに来たすずが部室の引き戸をがらりと開けた。
+hide honoka
+hide koharu
+show suzu normal center
+suzu: なにしてるの、ふたりとも。……体験会？ 初心者向け？
+narr: すずは机の上の画用紙を一瞥し、わずかに眉をひそめて息を吐いた。
+expr suzu worried
+suzu(worried): そんなの意味あるの。夏休みの練習、ただでさえ時間足りないのに。
+suzu: ラケット振ったこともない子の相手して、私たちの練習削る余裕なんてないでしょ。
+hide suzu
+show koharu worried left
+show suzu normal right
+koharu(worried): あ、えっと……それは、そうなんですけど……。
+narr: こはるは色鉛筆を握ったまま、すずの鋭い正論に小さく肩をすくめた。
+narr: すずの言うことも大会前の選手としては間違っていない。空気が少し重くなる。
+choice
+> 「こはるが春にどうやって入部したか、すずは覚えてるか？」 => bond koharu +5; trust koharu +4; goto CHOICE_A
+> 「時間をきっちり区切れば、普段の練習と両立できるはずだ」 => bond koharu +3; trust koharu +2; goto CHOICE_B
+> 「すずの言う通り、今は夏の大会前で余裕がないのも事実だな」 => bond koharu +1; trust koharu +1; goto CHOICE_C
+:CHOICE_A
+you: こはるが春にどうやって入部したか、すずは覚えてるか？
+expr suzu worried
+suzu(worried): ……別に、忘れてないけど。最初は球拾いすら怪しかったし。
+expr koharu normal
+koharu(normal): う……自分でも、ひどかったと思います。
+you: でも、あのとき最初の一歩を踏み出せたから、こはるは今ここにいる。
+goto MERGE
+:CHOICE_B
+you: 時間をきっちり区切れば、普段の練習と両立できるはずだ。
+expr suzu normal
+suzu(normal): コーチがそうやって庇うから、甘えが出るんじゃないですか。
+expr koharu normal
+koharu(normal): あ、あの、コーチは悪くないです……！ わたしが言い出したことですから。
+goto MERGE
+:CHOICE_C
+you: すずの言う通り、今は夏の大会前で余裕がないのも事実だな。
+expr koharu sad
+koharu(sad): う……ごめんなさい。わたし、時期のこともちゃんと考えてなくて……。
+expr suzu normal
+suzu(normal): 別に謝ってほしいわけじゃないけど。優先順位の話。
+goto MERGE
+:MERGE
+narr: こはるはぎゅっと画用紙の端を指先で押さえ、ゆっくりと顔を上げた。
+expr koharu focus
+koharu(focus): すずちゃんの言うこと、すごくよく分かります。わたしたち、もっと練習したいですし。
+suzu: 分かってるなら――
+koharu: でも……わたし、４月の実演会で、先輩たちの速いラリーを見て怖かったんです。
+koharu: すごいな、って思ったけど、わたしなんかが入ったら迷惑かもって、足が止まりました。
+narr: すずは何も言わず、こはるの丸い瞳を見つめ返す。
+koharu(normal): そのとき、ほのか先輩が声をかけてくれて、一本だけ打たせてくれたんです。
+koharu: 全然当たらなくて、明後日の方向に飛んでいって……でも、すごく楽しくて。
+koharu: あのときの『楽しい』がなかったら、わたし、絶対に卓球部に入れませんでした。
+hide suzu
+show honoka smile right
+honoka(smile): こはるちゃん……。
+expr koharu smile
+koharu(smile): 下手なままでも、ここに来ていいんだよって、誰かに伝えたいんです。
+koharu: 練習時間は絶対に削りません。朝練の準備前とか、昼休みとかでやりますから。
+narr: こはるの柔らかな声には、譲れない芯の強さが宿っていた。
+hide honoka
+show suzu normal right
+suzu: ……ふん。
+narr: すずは腕を組み、ぷいと顔を窓の外へ背けた。
+suzu: 昼休みにやるなら、勝手にすれば。私は付き合わないからね。
+hide suzu
+narr: すずはロッカーから自分のバッグを取り出すと、足早に部室を出て行った。
+narr: 引き戸が閉まる音が響いたあと、ほのかが小さく息を漏らして笑った。
+show honoka smile left
+honoka(smile): ふふ。すずちゃん、反対はしなかったね。
+expr koharu normal
+koharu(normal): あ、えっと……呆れられちゃっただけかもしれないです。
+you: いや、こはるの気持ちはちゃんと伝わってたよ。
+expr koharu smile
+koharu(smile): 高瀬さん……ありがとうございます。背中を押してもらえました。
+narr: こはるは緑色の色鉛筆を再び持ち、画用紙の見出しを丁寧に塗り始めた。
+narr: その横顔には、誰かの最初の一歩を支えようとする、確かな決意が灯っていた。
+
+@event koharu_f2
+title: 9月29日 すずに言われたこと
+bg clubroom
+bgm daily
+outfit koharu uniform
+outfit honoka uniform
+outfit suzu uniform
+narr: 放課後の部室には、窓から涼しい秋の風が吹き込んでいた。
+narr: こはるはスニーカーを履き替えることもせず、鞄を抱えたまま立ち尽くしている。
+show koharu worried center
+koharu(worried): うう……どうしよう。やっぱり、今日は帰ったほうがいいのかな……。
+show honoka normal left
+honoka(normal): こはるちゃん？ まだ着替えてないの？
+expr koharu sad
+koharu(sad): あ、ほのかちゃん……えっと、その、わたし……。
+narr: こはるは眉を八の字に下げ、唇を小さく噛み締めた。
+you: どうしたんだ、こはる。どこか体調でも悪いのか？
+koharu(sad): 高瀬さん……ううん、身体はどこも悪くないんです。
+koharu(sad): ただ、昨日の放課後……すずちゃんに言われたことが、頭から離れなくて。
+narr: 昨日の練習終わり、すずは片付けをするこはるに冷たく言い放っていた。
+narr: そんなに球が遅いなら、誰の練習相手にもなれない、と。
+honoka(worried): すずちゃん、悪気はないんだろうけど……言葉がきつすぎるよ。
+koharu(sad): すずちゃんの言う通りなんです。わたし、返球も追いつかないし……。
+koharu(sad): でも、そう言われたら、体育館に行く足がすごく重たくなっちゃって。
+narr: こはるの指先が、鞄の持ち手をぎゅっと握りしめている。
+narr: このまま休んでしまえば、きっとすずとの溝はさらに深くなってしまう。
+choice
+> こはるの気持ちは、すずに伝えていいんだよ => bond koharu +6; trust koharu +4; goto OPT_A
+> 逃げる前に、一度だけすずと話してみないか => bond koharu +4; trust koharu +2; goto OPT_B
+> すずの言葉が正しいとしても、傷つくよな => bond koharu +3; trust koharu +3; goto OPT_C
+:OPT_A
+expr koharu worried
+koharu(worried): え……伝えて、いいんでしょうか。そんなの、ただのわがままじゃ……。
+honoka(smile): わがままなんかじゃないよ。痛かったら痛いって言わないと伝わらないもん。
+expr koharu focus
+koharu(focus): 痛いって……言ってもいいのかな。
+goto MERGE
+:OPT_B
+expr koharu worried
+koharu(worried): 話すの、すごく怖いです……。でも、何も言わずに休むのは、もっと嫌です。
+honoka(smile): うん。こはるちゃんは、投げ出したいわけじゃないんだよね。
+expr koharu focus
+koharu(focus): はい……わたし、卓球をやめたくて悩んでるわけじゃないです。
+goto MERGE
+:OPT_C
+expr koharu sad
+koharu(sad): そうなんです……正論だって分かってるから、言い返せなくて余計に痛くて。
+honoka(worried): 正しいことなら何でも言っていいわけじゃないよ。傷つくものは傷つくよ。
+expr koharu focus
+koharu(focus): わたし、ちゃんと痛かったんだって、認めてもいいんですね……。
+goto MERGE
+:MERGE
+narr: ドアがガラリと開き、ラケットを手にしたすずが入ってきた。
+show suzu normal right
+suzu(normal): ちょっと、ふたりとも何してるの。もう練習始まる時間なんだけど。
+expr koharu worried
+narr: こはるの肩がびくりと跳ねる。すずは怪訝そうに眉をひそめた。
+suzu(normal): なに？ まだ着替えてもいないわけ？
+honoka(normal): すずちゃん、あのね――
+expr koharu focus
+koharu(focus): ううん、ほのかちゃん、わたしから言うね。
+narr: こはるは鞄を床に置き、すずの前にしっかりと歩み出た。
+koharu(focus): あ、えっと……すずちゃん。昨日のことなんだけど。
+suzu(normal): 昨日のこと？ 何かあったっけ。
+koharu(focus): わたしが下手なのも、球が遅いのも本当です。迷惑をかけてごめんなさい。
+suzu(normal): ……分かってるなら、もっと速く動く練習をしてよ。
+koharu(sad): はい。でも……相手にならないって言われたのは、すごく悲しかったです。
+expr suzu worried
+suzu(worried): え……。
+koharu(sad): 胸がぎゅって痛くなって、今日、部活に来るのが怖くなっちゃいました。
+koharu(focus): わたし、上手くなりたいです。だから……あんな言い方は、しないでほしいです。
+narr: 部室の中が一瞬、静まり返る。すずは驚いたように目を見張った。
+suzu(worried): べ、別に……あたしは、本当のことを言っただけで……。
+narr: すずは言い訳を口にしかけたが、こはるの真っ直ぐな瞳を見て言葉を呑み込んだ。
+expr suzu normal
+suzu(normal): ……わかったよ。言い過ぎたところは、謝るわ。
+suzu(normal): その代わり、今日もみっちり球拾いしてもらうから。早く着替えなさいよね！
+hide suzu
+narr: すずは早口でまくしたてると、背を向けて足早に体育館へ駆けていった。
+bgm intimate
+expr koharu smile
+koharu(smile): ふええ……足が震えちゃいました……。
+honoka(smile): こはるちゃん、すごかった！ ちゃんと目を見て言えたね！
+you: よく言ったな、こはる。自分の気持ちを伝えるのは勇気がいることだ。
+expr koharu shy
+koharu(shy): 高瀬さん……ほのかちゃん……背中を押してくれて、ありがとうございました。
+koharu(smile): わたし、まだ下手ですけど……逃げずに練習へ行ってきます！
+narr: こはるは若葉色のヘアクリップに触れ、晴れやかな笑顔でロッカーへ向かった。
+
+@event koharu_f3
+title: 11月17日 へたくそでも
+bg gym_evening
+bgm practice
+outfit koharu sport
+outfit suzu sport
+narr: 放課後の体育館に、靴底がきしむ鋭い音と乾いた打球音が響いていた。
+narr: 台を挟んで向かい合っているのは、すずとこはるだ。
+narr: 掲示板のスコアは九対二。すずの大量リードで、実力差は誰の目にも明らかだった。
+show suzu focus left
+show koharu focus right
+suzu: ふっ……！
+narr: すずのフォアドライブが、サイドを切る厳しいコースへ深く突き刺さる。
+narr: こはるは足を止めず、必死に腕を伸ばしてラケットの角で拾い上げた。
+koharu: くっ……まだ、です……！
+narr: ふわりと浮いた球を、すずが容赦なくスマッシュで叩き落とす。
+narr: こはるは床すれすれへ飛びついたが、球はラケットを弾いて壁際へ転がっていった。
+suzu(normal): ……マッチポイント。十対二よ。
+koharu(worried): はぁ、はぁ……あ、えっと、球、拾ってきます！
+narr: こはるは乱れた息のまま小走りで球を拾い、丁寧にすずへ手渡した。
+narr: その表情に、惨敗している悔しさはあっても、投げ出す気配は微塵もなかった。
+suzu(worried): ……ねえ。なんでそんなに必死なの。もう点差、追いつけないのに。
+expr koharu focus
+koharu: 追いつけなくても……球が台の上にあるなら、触りたいんです。
+koharu: わたし、へたくそだから。一球でも多く打たないと、覚えられないから……！
+suzu: ……ふん。そういうの、ほんと調子狂う。
+narr: すずは息を吐き出し、深く構え直した。鋭いサーブがバック深くへ沈む。
+narr: こはるは体ごと回り込み、詰まりながらも泥臭くラケットの面を合わせた。
+narr: ネットをかすめて白帯を越える。すずが前に踏み込み、クロスへ鋭く弾き返す。
+narr: 抜かれたと思った瞬間、こはるは滑り込むように右足を投げ出し、ラケットを差し出した。
+narr: ポコン、と高い弧を描いて返った球は、すずのコートのコーナーぎりぎりに落ちる。
+suzu(focus): ――っ！？
+narr: すずが慌てて飛びのいたが、振り抜いたラケットは空を切った。
+narr: 体育館に、ボールがぽつんと跳ねる音だけが落ちる。
+koharu(shy): あ……はい、入った……？
+suzu(worried): ……今のは、私のミス。十対三。
+narr: すずはネット際へ歩み寄り、ラケットを下ろした。試合終了の合図だった。
+narr: こはるは膝に手をつき、肩を大きく上下させながら汗を拭った。
+suzu: ……ねえ、深江さん。
+koharu(normal): は、はいっ……？
+suzu(sad): ……この前は、ごめん。きついことばっかり言って。
+suzu: 今日も……手加減しないで、めちゃくちゃに打ち込んじゃったし。
+narr: すずは視線を床に落とし、珍しく小さく縮こまるように肩をすぼめた。
+koharu(smile): ううん、手加減されたら……わたし、もっと悲しかったです。
+koharu: すずちゃんが本気で打ってくれたから、最後の一本、拾えたんだと思います。
+choice
+> 「こはるの足、最後まで止まらなかったな」 => bond koharu +5; trust koharu +4; goto CH1
+> 「二人とも、お互いに譲らない良い試合だった」 => bond koharu +3; trust koharu +2; goto CH2
+:CH1
+you: こはるの足、最後まで全然止まらなかったな。あの粘りは見事だった。
+expr koharu smile
+koharu: 高瀬さん……！ えへへ、転びそうでしたけど、必死でした。
+suzu(normal): ほんと、しぶとかったよ。どこ打っても追っかけてくるんだから。
+narr: すずは呆れたように息を吐いたが、その口元にはかすかな笑みが混ざっていた。
+goto MERGE
+:CH2
+you: 二人とも、お互いに譲らない良い試合だった。真剣さが伝わってきたよ。
+koharu(shy): コーチにそう言ってもらえると、すごく嬉しいです……！
+suzu(normal): 譲らないっていうか……深江さんが全然諦めてくれないから。
+narr: すずは額の汗を拭いながら、どこか照れくさそうに視線を泳がせた。
+goto MERGE
+:MERGE
+bgm intimate
+expr koharu normal
+narr: こはるは一歩、すずの前へと踏み出した。若葉色のクリップが夕日に揺れる。
+koharu: あのね、すずちゃん。
+suzu(worried): な、なに……？
+koharu(focus): わたし、やっぱりまだまだ下手です。追いつくなんて、言えません。
+koharu: でも……下手なままで終わりたくないんです。
+koharu(smile): だから……これからも、わたしと一緒に練習してくれませんか？
+narr: こはるは胸の前で両手をぎゅっと握り、まっすぐにすずの目を見つめた。
+narr: 飾らない、ありのままの願いが、夕暮れのフロアに静かに響く。
+suzu(shy): ……バカ言わないでよ。追いつく気がない相手と打っても、私の練習にならない。
+suzu: 『追いつくつもりで練習してください』って言い直しなさい。
+koharu(shy): あ、えっと……！ 追いつくつもりで、一緒に練習してください……！
+expr suzu smile
+suzu: よし。……しょうがないから、付き合ってあげるよ。
+narr: すずが差し出した右手に、こはるは満面の笑みで自分の手を重ねた。
+narr: パチン、と小さなハイタッチの音が鳴り、二人の間に確かな温もりが落ちる。
+you: （教わるだけじゃない。こはるが自分の足で、仲間と並び始めたんだな）
+narr: 夕暮れの光が差し込む体育館で、二つの影が並んで笑い合っていた。
+
+@event koharu_f4
+title: 1月19日 来年の新入生へ
+bg clubroom
+bgm daily
+outfit koharu uniform
+outfit suzu uniform
+outfit nagisa uniform
+narr: 放課後の部室で、一年生三人が机を囲んでノートを広げていた。
+narr: ストーブの上のやかんが低く鳴り、白い湯気を揺らしている。
+show nagisa normal left
+show koharu normal center
+show suzu normal right
+nagisa: 春の新入生体験会、メニューどうする？ いきなり打たせたら怖いかな。
+suzu(worried): でも、ただ見てるだけじゃ退屈でしょ。卓球の面白さが伝わらないよ。
+koharu(worried): あ、えっと……わたし、入部した日のこと、すごく覚えてます。
+you: 最初の日のことか。
+koharu(shy): はい。ラケットの握り方も分からなくて、ボールが全部天井にいっちゃって。
+koharu: 迷惑をかけてるって思ったら、恥ずかしくて縮こまっちゃったんです。
+suzu(normal): こはる、最初のころ確かにめちゃくちゃ緊張してたよね。
+nagisa(smile): ボール拾うだけで『すみません！』って何度も頭下げてたっけ。
+koharu(smile): えへへ……。だから、最初は玉突きから始めるといいんじゃないかなって。
+koharu: ラケットの真ん中に当てるだけで、ポーンっていい音がするじゃないですか。
+koharu: それだけでも、あ、卓球って楽しいかもって思える気がするんです。
+suzu(smile): なるほどね。小さなできた、を最初に作ってあげるわけだ。
+nagisa: いいね！ こはるちゃんの失敗メモ、めちゃくちゃ役に立つよ。
+cg cg_koharu_f
+narr: こはるが広げたスケッチブックには、丸っこい文字とイラストが並んでいた。
+narr: 『空振りしても笑おう』『まずは一回当たれば大成功』と大きく書かれている。
+koharu: 上手な先輩に囲まれると、できない自分が嫌になっちゃうから……。
+koharu: 下手でもここにいていいんだよって、最初に伝えてあげたいんです。
+suzu: ほんと、こはるらしいね。……うん、あたしもその案に大賛成。
+nagisa: 私も！ 一年生トリオで、最高の体験会にしようよ。高瀬さんはどう思う？
+choice
+> 「こはるの経験が、一番の強みだな」 => bond koharu +7; trust koharu +5; goto CHOICE_A
+> 「すごく温かいメニューだと思う」 => bond koharu +4; trust koharu +3; goto CHOICE_B
+> 「当日の進行役は三人に任せるよ」 => bond koharu +2; trust koharu +2; goto CHOICE_C
+:CHOICE_A
+you: こはるが転びながら覚えたことが、全部新入生の道しるべになるよ。
+koharu: 高瀬さん……。はい！ 遠回りしたぶん、気持ちが分かりますから。
+goto JOIN
+:CHOICE_B
+you: 誰も置いていかない、すごく汐風らしい温かいメニューだよ。
+koharu: ありがとうございます。すずちゃんなぎさちゃんと、いっぱい考えました。
+goto JOIN
+:CHOICE_C
+you: このメニューなら安心だ。当日の仕切りも三人に任せるよ。
+koharu: お任せください！ 三人でしっかり迎える準備をしておきますね。
+goto JOIN
+:JOIN
+cgoff
+show nagisa smile left
+show koharu smile center
+show suzu smile right
+suzu: よーし、じゃあプリントの清書はあたしがやる。字は得意だからね。
+nagisa: 私は用具の準備リスト作るね。ボールもきれいなやつ選んどこ！
+koharu: わたしは、案内ポスター描きますね。カラフルにして目立たせます！
+narr: 三人は顔を見合わせ、楽しそうに笑い声を弾ませた。
+narr: 誰かに教わるばかりだった少女たちが、次の誰かを迎えるために手を伸ばす。
+narr: 外は真冬の冷たい風が吹いているが、部室の中には確かな春の足音が満ちていた。
+flag friend_pact
+
+@event koharu_end_f
+title: 3月24日 みんなの初心者
+bg community
+outfit koharu uniform
+outfit suzu uniform
+outfit nagisa uniform
+bgm daily
+narr: 潮風がやわらかく吹き込む地域交流センターのホールに、高い打球音が響いていた。
+narr: 春休みを利用して開かれた、汐風高校女子卓球部の初心者向け体験会。
+narr: ホールの入口には、色画用紙に丁寧に書かれた手作りの案内が貼られている。
+show koharu smile center
+koharu: あ、いらっしゃい！ 靴を履き替えたら、あちらの台へどうぞ！
+narr: こはるが受付で中学生たちにスリッパを渡し、笑顔で手を振る。
+narr: ぎこちなく入ってきた参加者たちも、その柔らかな声に肩の力を抜いていく。
+show suzu normal left
+suzu: ほら、ラケットはこっち。シェークとペン、両方あるから持ってみて。
+show nagisa smile right
+nagisa: ボールは新品いっぱい出しておいたよ！ どんどん転がしていいからね！
+narr: すずが少し照れくさそうに用具を並べ、なぎさが弾む声で台の周りを案内する。
+narr: 去年の今頃、道具の名前すらあやふやだった少女たちが、今は堂々と場を仕切っていた。
+you: 大盛況だな。思っていたよりずっとたくさんの子が来てくれた。
+koharu: はい！ あ、えっと……チラシ配り、すずちゃんとなぎさちゃんが手伝ってくれて。
+suzu(shy): べ、別に。どうせ暇だったし、誰も来なかったら格好つかないでしょ。
+nagisa(smile): すずちゃん、昨日まで『緊張して眠れない』って言ってたのにねー。
+suzu(worried): 余計なこと言わなくていいの！ ほら、あっちの台の球拾い行くよ！
+hide suzu
+hide nagisa
+narr: なぎさに背中を押されながら、すずは小走りにフロアへ戻っていった。
+narr: その背中を見送りながら、こはるは嬉しそうに目を細める。
+cg cg_koharu_f
+narr: 真冬の部室で、三人で机を囲んで頭を寄せ合っていた夜のことが思い出される。
+narr: できない悔しさを知っているからこそ、誰でも来られる場所を作りたいと話していた。
+narr: その小さな約束が、いま目の前で確かな形になって芽吹いている。
+cgoff
+show koharu normal center
+koharu: 高瀬さん。わたし、今日ここに来てくれた子たちの気持ち、すごく分かるんです。
+koharu: ラケットを握るのも怖くて、迷惑かけちゃうんじゃないかって、ドキドキして。
+you: こはるも最初はそうだったな。
+koharu(smile): はい。空振りばかりで、ボールを二回続けるのすら奇跡みたいで。
+koharu: でも、あの時コーチが『もう一球』って言ってくれたから、続けられました。
+narr: こはるは台の端に手を置き、遠くでピン球を追う新入生たちの姿を見つめる。
+koharu: わたし、強くないし、教えるのもうまくないですけど……。
+koharu: ここなら、失敗しても笑って『もう一回』って言えるよって、伝えたくて。
+narr: ホールの中央で、一人の少女が打ったボールがネットにかかり、床を転がった。
+narr: 申し訳なさそうに小さくなるその子のもとへ、こはるが駆け寄っていく。
+koharu: あ、えっと、大丈夫ですよ！ 最初は力が入っちゃいますよね。
+koharu: わたしなんて、最初の頃は天井までボールを飛ばしちゃったんです。
+narr: こはるが自分の失敗談をおどけて話すと、中学生の顔にふっと笑みが戻る。
+koharu: ラケットの面を、ほんの少しだけ下に向けて……そう、その角度です。
+koharu: もう一回、やってみましょうか。ゆっくりで大丈夫ですからね。
+narr: こはるの手からふわりと放たれた球を、少女がおそるおそる打ち返す。
+narr: 白い球は弧を描き、綺麗な音を立てて相手側のコートに収まった。
+narr: 少女が顔を輝かせ、こはるも自分のことのうに両手を叩いて喜んでいる。
+bgm intimate
+narr: 誰かに支えられて立ち上がった者が、次は別の誰かの手を取る。
+narr: 特別な才能がなくても、その温もりはラリーのうに確かに続いていくのだ。
+narr: 体験会が終わり、夕暮れの風がホールの窓を静かに揺らす頃。
+narr: 片付けを終えたこはるが、満足そうな汗を拭いながら歩み寄ってきた。
+koharu(smile): 高瀬さん。わたし、やっぱり卓球が好きです。
+you: いい笑顔だな。すごく頼もしかったよ。
+koharu(shy): えへへ……ありがとうございます。でも、教えるだけじゃ満足しませんよ？
+koharu(focus): わたし、来年度はもっと練習して、公式戦でちゃんと一勝したいんです。
+koharu: すずちゃんとなぎさちゃんと、新しく入ってくる後輩たちと一緒に。
+narr: 控えめだった少女の瞳の奥に、揺るぎない春の光が宿っていた。
+you: ああ。また明日から、練習メニューを考えていこう。
+show koharu smile center
+koharu: はい！ コーチ、これからもよろしくお願いします！
+narr: 弾むような返事とともに、こはるは満開の笑顔を咲かせた。
+narr: 潮風が運ぶ新しい季節の予感の中、少女たちの確かな歩みが続いていく。

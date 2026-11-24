@@ -249,3 +249,10 @@
 - UI撮影 390×844 / 390×763 / 1280×720。タイトルは「12人版」、汐風10名・夕凪2名のプロフィール、ホームの関係カード、ギャラリー36CGを確認。1280×720でも関係カード4枚目が見える。
 - `npm run check` / `npm run build` / `npm run check -- --pack` はすべて exit 0（ok:true）。プレビューは旧サーバー（旧runtime）が原因で1回失敗したため、`sha-286e4c1ee793b25d` でサーバーを再起動し、再ビルド成功。generation `3b6af5b1…` / buildId `889b3d29…` でready。公開はしていない。
 - 次: 第3波（すず・こはる・ひなた・なぎさ）。第2波と同じ順序（設定→立ち絵/CG→台本→データ統合→bot→UI→検証）で進める。
+## 2026-11-24 第3波 途中経過（GitHub保存開始）
+- GitHub: `https://github.com/hiyuuma/shiorally`（private）を新規作成し、初回プッシュ済み。コミット `7c7613a`。以降は段階ごとに `git add -A && git commit && git push github main` を行う。
+- 第3波データ: `tools/wave3_data.py` に4名の人物設定＋28枠。`tools/gen_wave3.py` は `gen_wave1.py` を再利用し `WAVE_TAG=wave3`。`tools/lint_story.py` を16人対応（HEROINESに4名、CGS12追加、VOICE_ONLYから4名削除）。
+- 台本: すず28本（lint 0/0）、こはる28本（lint 0/0）完成。ひなた生成中、なぎさ未着手。
+- 画像: 第3波4名の制服・ユニフォーム素体8枚を生成。すず12枚（制服6＋ユニフォーム6）完成、こはる12枚完成、ひなた制服5枚を生成中、なぎさ未着手。背景ノイズが出たすず2枚は再生成済み。
+- 画像仕様: `art_src/chars/<id>_{uniform,sport}_{normal,smile,sad,worried,shy,focus}.png`（1536×2304、透過）。第2波の `tsumugi_uniform_normal.png` / `tsumugi_sport_normal.png` を画風参照。表情は `generate_image_variation` で素体から作成。
+- 次: ひなた/なぎさの台本・画像→第3波書き出し（wave3_export.py）→asset_manifest追記→Cast.HEROINES 16名→story.json 458イベント→bot32→UI撮影→check/build/preview→GitHub push。
