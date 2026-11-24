@@ -96,13 +96,14 @@ func _cg_tab(b: VBoxContainer) -> void:
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.clip_contents = true
 		if on:
-			var img := UI.image("res://assets/cg/%s.webp" % id)
+			# 一覧ではサムネイルだけを読み、フルCGは _view() で1枚だけ読む。
+			var img := UI.image("res://assets/cg/thumbs/%s.webp" % id)
 			p.add_child(img)
 			p.mouse_filter = Control.MOUSE_FILTER_STOP
 			p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			var cid := id
 			p.gui_input.connect(func(e: InputEvent) -> void:
-				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+				if UI.is_primary_tap(e):
 					_view(cid))
 		else:
 			var l := UI.label("？　未解放", 18, UI.INK_FAINT, "bold")
@@ -128,7 +129,7 @@ func _view(id: String) -> void:
 	add_child(layer)
 	UI.fade_in(layer, 0.25)
 	layer.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed:
+		if UI.is_primary_tap(e):
 			layer.queue_free())
 
 func _end_tab(b: VBoxContainer) -> void:

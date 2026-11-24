@@ -58,7 +58,7 @@ func _menu_tab(b: VBoxContainer) -> void:
 		p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var kk := k
 		p.gui_input.connect(func(e: InputEvent) -> void:
-			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			if UI.is_primary_tap(e):
 				picking = kk
 				host.sfx("confirm")
 				refresh_content())
@@ -146,7 +146,7 @@ func _rest_tab(b: VBoxContainer) -> void:
 		p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var pp := pid
 		p.gui_input.connect(func(e: InputEvent) -> void:
-			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			if UI.is_primary_tap(e):
 				host.sfx("confirm")
 				var r: Array = game.plan.rest
 				if r.has(pp):

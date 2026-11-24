@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/koharu_face.webp-17ba0d11d09c0ee4b4382bb0babb
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.86
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

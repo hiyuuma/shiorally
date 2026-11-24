@@ -67,6 +67,7 @@ var _choice_buttons: Array = []
 var _expr_overlays: Dictionary = {}
 var _expr_tweens: Dictionary = {}
 var _cg_active := false
+var _last_touch_msec := -10000
 
 signal _advanced
 signal _chosen(idx: int)
@@ -245,24 +246,32 @@ func _build_title_layer() -> void:
 	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	# タイトルカードは表示専用。透明になった後も入力を受けると、
+	# 真下の選択肢ボタンを遮ってしまうため、VBox と子要素をすべて IGNORE にする。
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_layer.add_child(v)
 	var cap := UI.label("EPISODE", 16, Color(1, 1, 1, 0.6), "bold")
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(cap)
 	title_sub = UI.label("", 18, Color(1, 1, 1, 0.72), "bold")
 	title_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(title_sub)
 	title_main = UI.shadowed(UI.title_label("", 40, Color.WHITE))
 	title_main.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_main.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	title_main.custom_minimum_size = Vector2(minf(UI.vsize(self).x - 48.0, 720.0), 0)
+	title_main.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(title_main)
 	title_line = ColorRect.new()
 	title_line.color = UI.GOLD
 	title_line.custom_minimum_size = Vector2(0, 3)
 	title_line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	title_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(title_line)
 	root.add_child(title_layer)
+	title_layer.visible = false
 
 func _make_full_rect() -> TextureRect:
 	var t := TextureRect.new()
@@ -375,14 +384,23 @@ func _style_window(who: String) -> void:
 
 # ================================================================ 入力
 func _gui_input(event: InputEvent) -> void:
+	# スマートフォンでは InputEventScreenTouch が直接届く。
+	# マウス入力を待つと、端末やブラウザによっては文章送りが止まるため、
+	# タッチを第一級の入力として扱う。
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_last_touch_msec = Time.get_ticks_msec()
+			accept_event()
+			_primary_tap()
+		return
 	if event is InputEventMouseButton and event.pressed:
+		# タッチからの合成マウスイベントで二重に進めない。
+		if Time.get_ticks_msec() - _last_touch_msec < 250:
+			return
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				accept_event()
-				if _hidden:
-					_toggle_hide()
-				else:
-					_on_click()
+				_primary_tap()
 			MOUSE_BUTTON_RIGHT:
 				accept_event()
 				_toggle_hide()
@@ -392,6 +410,12 @@ func _gui_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_WHEEL_DOWN:
 				accept_event()
 				_on_click()
+
+func _primary_tap() -> void:
+	if _hidden:
+		_toggle_hide()
+	else:
+		_on_click()
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
@@ -646,6 +670,7 @@ func _show_title(text: String) -> void:
 	title_sub.text = sub
 	title_sub.visible = sub != ""
 	title_main.text = main
+	title_layer.visible = true
 	title_main.custom_minimum_size.x = minf(UI.vsize(self).x - 48.0, 720.0)
 	title_main.add_theme_font_size_override("font_size", 40 if main.length() <= 12 else 32)
 	window.visible = false
@@ -664,6 +689,7 @@ func _show_title(text: String) -> void:
 	var tw2 := create_tween()
 	tw2.tween_property(title_layer, "modulate:a", 0.0, 0.4)
 	await tw2.finished
+	title_layer.visible = false
 
 func _set_bg(id: String) -> void:
 	var t: Texture2D = null if id == "black" else UI.tex("res://assets/backgrounds/%s.webp" % id)
@@ -1112,7 +1138,8 @@ func _show_log() -> void:
 	log_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := UI.modal_dim(log_panel, 0.9)
 	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) \
+			or (e is InputEventScreenTouch and e.pressed):
 			_close_log())
 	var p := UI.dark_panel(22, Vector4(28, 20, 28, 20))
 	UI.full(p)

@@ -71,7 +71,7 @@ func _person_card(id: String) -> Control:
 	else:
 		v.add_child(UI.label("まだ出会っていない", 11, UI.INK_FAINT, "medium"))
 	p.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and met:
+		if UI.is_primary_tap(e) and met:
 			host.sfx("confirm")
 			hid = id
 			refresh_content())

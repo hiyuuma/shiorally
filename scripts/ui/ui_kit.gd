@@ -16,9 +16,30 @@ const GLASS_STRONG := Color(1, 1, 1, 0.92)
 const NIGHT := Color(0.06, 0.09, 0.17, 0.82)
 
 static var _tex_cache: Dictionary = {}
+static var _tex_order: Array[String] = []
 static var _display_font: Font
 static var _bold_font: Font
 static var _medium_font: Font
+static var _last_touch_tap_msec := -10000
+
+## 画像は画面遷移で入れ替わるため、無制限に保持するとスマホのメモリを圧迫する。
+## 表示中の TextureRect が参照している間は解放されないので、ここでは
+## キャッシュだけを LRU で切り、再読み込みの頻発を避ける。
+## 立ち絵1枚でも 443x1400x4 ≒ 2.5MB あるため、12枚（約30MB）を上限にする。
+const TEX_CACHE_LIMIT := 12
+
+## タップ（左クリックまたは指の接触）かどうか。
+## タッチ端末では同じ操作が合成マウスイベントとしても届くため、
+## 直後のマウスイベントは無視して二重実行を防ぐ。
+static func is_primary_tap(e: InputEvent) -> bool:
+	if e is InputEventScreenTouch:
+		if not e.pressed:
+			return false
+		_last_touch_tap_msec = Time.get_ticks_msec()
+		return true
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		return Time.get_ticks_msec() - _last_touch_tap_msec >= 300
+	return false
 
 ## タッチ端末（スマートフォン・タブレット）では、指で押しやすい最小44pxを確保する。
 static func touch_mode() -> bool:
@@ -27,12 +48,33 @@ static func touch_mode() -> bool:
 static func tex(path: String) -> Texture2D:
 	if path == "":
 		return null
+	# フルCGは1枚 1920x1080x4 ≒ 8.3MB。ギャラリーやストーリーで何枚も
+	# キャッシュに残るとスマホがOOMになるため、フルCGだけはキャッシュしない。
+	# 画面が参照している間だけ保持し、画面を閉じたら即座に解放する。
+	if path.begins_with("res://assets/cg/") and not path.begins_with("res://assets/cg/thumbs/"):
+		return _load_texture(path)
 	if _tex_cache.has(path):
+		var at := _tex_order.find(path)
+		if at >= 0:
+			_tex_order.remove_at(at)
+			_tex_order.append(path)
 		return _tex_cache[path]
-	var t: Texture2D = null
-	if ResourceLoader.exists(path):
-		t = load(path) as Texture2D
+	var t := _load_texture(path)
 	_tex_cache[path] = t
+	_tex_order.append(path)
+	while _tex_order.size() > TEX_CACHE_LIMIT:
+		var old: String = _tex_order.pop_front()
+		if old != path:
+			_tex_cache.erase(old)
+	return t
+
+static func _load_texture(path: String) -> Texture2D:
+	if not ResourceLoader.exists(path):
+		return null
+	# ResourceLoader の内部キャッシュにも残さない。UI側のLRUだけが参照を持つ。
+	var t := ResourceLoader.load(path, "Texture2D", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
+	if t == null:
+		t = load(path) as Texture2D
 	return t
 
 static func display_font() -> Font:

@@ -145,6 +145,15 @@ func show_overlay(node: Control) -> void:
 	UI.full(node)
 	overlay_layer.add_child(node)
 	overlay_layer.mouse_filter = Control.MOUSE_FILTER_PASS
+	# オーバーレイを個別に閉じたときも、全画面の overlay_layer が
+	# MOUSE_FILTER_PASS のまま残ると、下の画面が一切操作できなくなる。
+	# 最後の1枚が消えたら必ず入力を透過させる。
+	if not node.tree_exited.is_connected(_sync_overlay_layer):
+		node.tree_exited.connect(_sync_overlay_layer)
+
+func _sync_overlay_layer() -> void:
+	if overlay_layer.get_child_count() == 0:
+		overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func close_overlay(node: Control) -> void:
 	if is_instance_valid(node):

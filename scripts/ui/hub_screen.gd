@@ -6,7 +6,6 @@ const Cal = preload("res://scripts/data/calendar.gd")
 const Cast = preload("res://scripts/data/cast.gd")
 
 signal action_chosen(act: Dictionary)
-signal _chat_done
 
 var host: Node
 var game: Node
@@ -17,6 +16,7 @@ var partner := "sakura"
 var _mode := "top"
 var _portrait := false
 var _busy := false
+var _opening := false
 var _reduced := false
 var _short := false
 var _report_checked := false
@@ -377,7 +377,7 @@ func _relation_card(hid: String, compact: bool) -> Control:
 		ch.add_child(cm)
 		v.add_child(ch)
 		p.gui_input.connect(func(e: InputEvent) -> void:
-			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and met:
+			if UI.is_primary_tap(e) and met:
 				_open("res://scripts/ui/profile_screen.gd", {"id": hid}))
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
 		p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -418,7 +418,7 @@ func _relation_card(hid: String, compact: bool) -> Control:
 		p.custom_minimum_size = Vector2(300, 0)
 		p.tooltip_text = "タップしてプロフィール"
 	p.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and met:
+		if UI.is_primary_tap(e) and met:
 			_open("res://scripts/ui/profile_screen.gd", {"id": hid}))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -479,11 +479,15 @@ func _menu_action(target: String) -> void:
 			_open(target, {"id": partner})
 
 func _open(path: String, args: Dictionary) -> void:
+	if _opening:
+		return
+	_opening = true
 	var s: Control = host.open_screen(path, args)
 	if s.has_signal("closed"):
 		await s.closed
 		if is_inside_tree():
 			rebuild()
+	_opening = false
 
 # ================================================================ コマンド
 func _clear_cmd() -> void:
@@ -728,17 +732,21 @@ func show_chat(h: String, expr: String, line: String, gain: float) -> void:
 	var close := UI.ghost_button("閉じる")
 	close.size = Vector2(104, 40)
 	close.position = Vector2(vs.x - 136, 24)
-	close.pressed.connect(func() -> void: _chat_done.emit())
+	# 表示直後のタップを取りこぼすと、全画面レイヤーが残って操作不能になる。
+	# シグナル待ちではなくフラグを立て、表示アニメーション後も確実に閉じる。
+	var closed := [false]
+	close.pressed.connect(func() -> void: closed[0] = true)
 	layer.add_child(close)
 	layer.focus_mode = Control.FOCUS_ALL
 	layer.grab_focus()
 	layer.gui_input.connect(func(e: InputEvent) -> void:
-		if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
-			_chat_done.emit()
+		if UI.is_primary_tap(e):
+			closed[0] = true
 		if e is InputEventKey and e.pressed and (e.keycode == KEY_ENTER or e.keycode == KEY_SPACE or e.keycode == KEY_ESCAPE):
-			_chat_done.emit())
+			closed[0] = true)
 	await get_tree().create_timer(0.3).timeout
-	await _chat_done
+	while not closed[0]:
+		await get_tree().process_frame
 	host.sfx("confirm")
 	var tw := layer.create_tween()
 	tw.tween_property(layer, "modulate:a", 0.0, 0.2)
@@ -842,8 +850,12 @@ func show_day_transition(snapshot: Dictionary = {}) -> void:
 	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.custom_minimum_size = Vector2(minf(vs.x - 28, 680), 0)
+	# カード本体がタップを吸うと「タップでも閉じます」が効かない。
+	# 子の「次へ」ボタンはそのまま押せるよう、カードとVBoxだけ透過する。
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(card)
 	var v := UI.vbox(9)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(v)
 	var head := UI.hbox(12)
 	var dv := UI.vbox(-2)
@@ -906,7 +918,7 @@ func show_day_transition(snapshot: Dictionary = {}) -> void:
 	var closed := [false]
 	close.pressed.connect(func() -> void: closed[0] = true)
 	layer.gui_input.connect(func(e: InputEvent) -> void:
-		if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
+		if UI.is_primary_tap(e):
 			closed[0] = true)
 	var tw := layer.create_tween()
 	tw.tween_property(dim, "color:a", 0.86, 0.25)
