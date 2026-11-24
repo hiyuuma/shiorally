@@ -1,7 +1,7 @@
 extends RefCounted
 ## 人物の表示データ（名前・テーマ色・立ち絵パス）と、イベントのない日の雑談。
 
-const HEROINES: Array[String] = ["sakura", "akane", "fuko", "yui", "mio", "megumi", "kotoko", "honoka", "tsumugi", "rio", "hiyori", "chikane"]
+const HEROINES: Array[String] = ["sakura", "akane", "fuko", "yui", "mio", "megumi", "kotoko", "honoka", "tsumugi", "rio", "hiyori", "chikane", "suzu", "koharu", "hinata", "nagisa"]
 ## 正本の24対象。HEROINESは「実装済み」、ALL_TARGETSは「完全版の全対象」。
 const ALL_TARGETS: Array[String] = [
 	"sakura", "akane", "fuko", "yui",

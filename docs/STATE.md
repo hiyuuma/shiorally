@@ -256,3 +256,13 @@
 - 画像: 第3波4名の制服・ユニフォーム素体8枚を生成。すず12枚（制服6＋ユニフォーム6）完成、こはる12枚完成、ひなた制服5枚を生成中、なぎさ未着手。背景ノイズが出たすず2枚は再生成済み。
 - 画像仕様: `art_src/chars/<id>_{uniform,sport}_{normal,smile,sad,worried,shy,focus}.png`（1536×2304、透過）。第2波の `tsumugi_uniform_normal.png` / `tsumugi_sport_normal.png` を画風参照。表情は `generate_image_variation` で素体から作成。
 - 次: ひなた/なぎさの台本・画像→第3波書き出し（wave3_export.py）→asset_manifest追記→Cast.HEROINES 16名→story.json 458イベント→bot32→UI撮影→check/build/preview→GitHub push。
+## 2026-11-24 第3波 完了（16人版）
+- 台本: すず・こはる・ひなた・なぎさの各28本、計112本を完成。全40ファイル458イベントのlintが 0 errors / 0 warnings。`config/story.json` は458イベント（16人×28＋共通10）。
+- 画像: 第3波の立ち絵48枚（制服6＋ユニフォーム6）×4名、face 4枚、CG12枚（r/f/d）を生成。`art_src/wave3_export.py --export` でWebP化し、`wave3_export_manifest.json` 64件・欠損0。`assets/chars` / `assets/cg` へ配置し、`godot --import` 済み。表情はすず2枚・ひなた3枚を再生成して背景ノイズと迫真性を調整。
+- `scripts/data/asset_manifest.gd` に第3波64パスを追記（総293パス、欠損0）。`Cast.HEROINES` を16名へ更新（suzu, koharu, hinata, nagisa 追加）。
+- `tools/test_f0.gd` の期待値を16人版へ更新し、全項目PASS。`game_state.gd` の初期化・旧セーブ移行はHEROINESループのため16名でも自動対応。
+- `tests/bot_year.gd` に第3波8構成を追加し、32構成を通年実行。全員 day358 / guard0 / スクリプトエラー0。第3波は suzu r/f、koharu r/f、hinata r/f、nagisa r/f のすべてでD1→ENDへ到達。
+- UI撮影 390×844 / 390×763 / 1280×720。タイトルは「16人版」、汐風14名・夕凪2名のプロフィール、ホームの関係カード（汐風14）、ギャラリー48CG、すず個別プロフィールを確認。1280×720でも関係カードと立ち絵が破綻しない。
+- `npm run check` / `npm run build` / `npm run check -- --pack` はすべて exit 0（ok:true）。visualCoverage は従来どおり `stale_rendered_evidence` で `requires_agent_review`（既知の運用状態）。
+- プレビューを再ビルド。generation `2fee9869336ec9df…` / buildId `89255105d6894e42…` でready。公開はしていない。
+- GitHub `hiyuuma/shiorally` へ第3波完成状態をコミット・プッシュ予定。次は第4波（九葉・まひる・伊織・芽依）。

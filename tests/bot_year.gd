@@ -85,6 +85,14 @@ func _run() -> void:
 {"target": "hiyori", "mode": "f", "seed": 132346},
 {"target": "chikane", "mode": "r", "seed": 142345},
 {"target": "chikane", "mode": "f", "seed": 142346},
+	{"target": "suzu", "mode": "r", "seed": 152345},
+	{"target": "suzu", "mode": "f", "seed": 152346},
+	{"target": "koharu", "mode": "r", "seed": 162345},
+	{"target": "koharu", "mode": "f", "seed": 162346},
+	{"target": "hinata", "mode": "r", "seed": 172345},
+	{"target": "hinata", "mode": "f", "seed": 172346},
+	{"target": "nagisa", "mode": "r", "seed": 182345},
+	{"target": "nagisa", "mode": "f", "seed": 182346},
 	]
 	for c: Dictionary in configs:
 		await _one(c)

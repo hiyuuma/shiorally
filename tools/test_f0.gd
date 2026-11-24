@@ -39,7 +39,7 @@ func _run() -> void:
 func _cast_cases() -> void:
 	_check("all targets", Cast.ALL_TARGETS.size(), 24)
 	_check("rival targets", Cast.RIVAL_TARGETS.size(), 10)
-	_check("implemented", Cast.HEROINES.size(), 12)
+	_check("implemented", Cast.HEROINES.size(), 16)
 	_check("schools", Cast.SCHOOL_ORDER.size(), 6)
 	_check("sakura cid", Cast.cid_of("sakura"), "C05")
 	_check("id for C02", Cast.id_for_cid("C02"), "mio")
@@ -53,7 +53,7 @@ func _cast_cases() -> void:
 	_check("implemented kuyo", Cast.is_implemented("kuyo"), false)
 	_check("initial sakura bond", Cast.initial_bond("sakura"), 15.0)
 	_check("initial yui trust", Cast.initial_trust("yui"), 6.0)
-	_check("shiokaze targets", Cast.targets_for_school("shiokaze", true).size(), 10)
+	_check("shiokaze targets", Cast.targets_for_school("shiokaze", true).size(), 14)
 	_check("yunagi targets", Cast.targets_for_school("yunagi", true).size(), 2)
 	_check("all shiokaze targets", Cast.targets_for_school("shiokaze", false).size(), 14)
 	for id: String in Cast.ALL_TARGETS:
@@ -69,7 +69,7 @@ func _cast_cases() -> void:
 
 func _init_cases() -> void:
 	var g := _reset()
-	_check("new heroines", g.heroines.size(), 12)
+	_check("new heroines", g.heroines.size(), 16)
 	_check("new rivals", g.rivals.size(), 10)
 	_check("new sakura bond", g.bond("sakura"), 15.0)
 	_check("new sakura trust", g.trust("sakura"), 8.0)
@@ -81,7 +81,7 @@ func _init_cases() -> void:
 	var d: Dictionary = g.to_dict()
 	var g2: Node = root.get_node("/root/Game")
 	g2.from_dict(d)
-	_check("roundtrip heroines", g2.heroines.size(), 12)
+	_check("roundtrip heroines", g2.heroines.size(), 16)
 	_check("roundtrip rivals", g2.rivals.size(), 10)
 	_check("roundtrip bond", g2.bond("sakura"), 15.0)
 

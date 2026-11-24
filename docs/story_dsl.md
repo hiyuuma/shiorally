@@ -18,7 +18,7 @@ sakura(smile): ……じゃあ、最初の一本。ちゃんと見ててよ。
 ```
 
 - `@event ID` から次の `@event` までが1イベント。IDは担当表の通り（小文字英数字と `_`）。
-- セリフは `話者ID: 本文`。ヒロイン12名（sakura/akane/fuko/yui/mio/megumi/kotoko/honoka/tsumugi/rio/hiyori/chikane）だけ、話者の直後に `(表情)` を付けてその場で表情を変えられる。
+- セリフは `話者ID: 本文`。ヒロイン16名（sakura/akane/fuko/yui/mio/megumi/kotoko/honoka/tsumugi/rio/hiyori/chikane/suzu/koharu/hinata/nagisa）だけ、話者の直後に `(表情)` を付けてその場で表情を変えられる。
 - 1行＝画面1クリック。全角45字程度まで（60字超は警告）。長い時は複数行に分ける。
 - 本文中に `=>` `;` `|` を書かない。絵文字・半角カナ・丸数字（①など）・HTML・Markdown記法は禁止。
 - 地の文は `narr:`。主人公の台詞と心の声は `you:`（画面には「一毅」と表示）。心の声は `you: （……桜は、もう昔の桜じゃない）` のように（ ）で囲む。
@@ -29,9 +29,8 @@ sakura(smile): ……じゃあ、最初の一本。ちゃんと見ててよ。
 |---|---|---|
 | narr | なし | — |
 | you | 一毅 | — |
-| sakura / akane / fuko / yui / mio / megumi / kotoko / honoka / tsumugi / rio / hiyori / chikane | 桜 / 茜 / 楓子 / 結衣 / 澪 / めぐみ / 琴子 / ほのか / つむぎ / 莉緒 / ひより / 千歌音 | あり（表情6種・衣装2種） |
-| suzu / makoto | すず / 真琴先生 | あり（normal のみ） |
-| koharu hinata nagisa | こはる ひなた なぎさ | なし（声のみ） |
+| sakura / akane / fuko / yui / mio / megumi / kotoko / honoka / tsumugi / rio / hiyori / chikane / suzu / koharu / hinata / nagisa | 桜 / 茜 / 楓子 / 結衣 / 澪 / めぐみ / 琴子 / ほのか / つむぎ / 莉緒 / ひより / 千歌音 / すず / こはる / ひなた / なぎさ | あり（表情6種・衣装2種） |
+| makoto | 真琴先生 | あり（normal のみ） |
 | takumi yoshino shiho renka | 拓海 / 母さん / 志帆さん / 蓮花 | なし |
 | announcer / all / unknown | アナウンス / みんな / ??? | なし |
 
@@ -59,7 +58,7 @@ sakura(smile): ……じゃあ、最初の一本。ちゃんと見ててよ。
 
 背景ID: `gym_day`（汐風体育館・昼）`gym_evening`（同・夕）`clubroom`（分析室兼部室）`classroom`（教室・昼）`classroom_evening`（教室・放課後）`road`（海沿いの通学路・昼）`road_sunset`（同・夕焼け）`community`（海辺の公園と商店街の広場）`yunagi_gym`（夕凪高校の体育館）`camp`（夏合宿所・昼）`camp_night`（合宿所・夜、遠くに花火）`arena`（大会会場）`black`（暗転）。
 
-CG ID: `cg_sakura_r`（夕焼けの通学路で桜が手を差し出す）`cg_sakura_f`（夜の体育館で桜と拳を合わせる）`cg_akane_r`（夕方の防波堤に私服の茜と並んで座る）`cg_akane_f`（大会会場の通路で茜とハイタッチ）`cg_fuko_r`（夕暮れの分析室、眼鏡を外した楓子が微笑む）`cg_fuko_f`（大会ベンチ裏で楓子・つむぎと作戦会議）。②-Dで各ヒロインの卒業前エピローグ用に `cg_sakura_d`（桜並木で卒業後の約束）`cg_akane_d`（夕日の防波堤で二駅の距離を越える約束）`cg_fuko_d`（春の分析室で新しい観測ノートを開く）を追加した。Eで結衣用に `cg_yui_r`（夕凪の体育館で結衣とノートを交わす）`cg_yui_f`（海辺の公園で結衣とハイタッチ）`cg_yui_d`（春の夕凪体育館で次の一年を約束する）を追加。`_r4` / `_f4` は従来CG、`_d1` はD新CG、TRUE ENDは`_d1`のCGを回想として再利用する。
+CG ID: `cg_sakura_r`（夕焼けの通学路で桜が手を差し出す）`cg_sakura_f`（夜の体育館で桜と拳を合わせる）`cg_akane_r`（夕方の防波堤に私服の茜と並んで座る）`cg_akane_f`（大会会場の通路で茜とハイタッチ）`cg_fuko_r`（夕暮れの分析室、眼鏡を外した楓子が微笑む）`cg_fuko_f`（大会ベンチ裏で楓子・つむぎと作戦会議）。②-Dで各ヒロインの卒業前エピローグ用に `cg_sakura_d`（桜並木で卒業後の約束）`cg_akane_d`（夕日の防波堤で二駅の距離を越える約束）`cg_fuko_d`（春の分析室で新しい観測ノートを開く）を追加した。Eで結衣用に `cg_yui_r`（夕凪の体育館で結衣とノートを交わす）`cg_yui_f`（海辺の公園で結衣とハイタッチ）`cg_yui_d`（春の夕凪体育館で次の一年を約束する）を追加。第1〜3波の各ヒロインにも `cg_<ID>_r` / `_f` / `_d` を用意している。`_r4` / `_f4` は従来CG、`_d1` はD新CG、TRUE ENDは`_d1`のCGを回想として再利用する。
 
 ## 選択肢と分岐
 
@@ -83,7 +82,7 @@ narr: 夕日が床の白線を長く伸ばしていた。
 - 表示文は一毅が実際に言う台詞を「」付きで（全角30字以内）。行動の場合は「」なしで短く（例 `> 黙って隣に座る => ...`）。
 - ラベル `:NAME`（英大文字・数字・_、イベント内で一意）。`goto NAME` で無条件ジャンプ。
 - `if 条件 goto NAME` で条件ジャンプ。条件は
-  - `bond ID>=数値` / `trust ID>=数値`（ID は sakura akane fuko yui、0〜100）
+  - `bond ID>=数値` / `trust ID>=数値`（ID は実装済みヒロイン16名、0〜100）
   - `team>=数値`
   - `flag 名前` / `!flag 名前`
 - 分岐は必ず合流させ、どの経路でもイベントが最後まで到達できるようにする。

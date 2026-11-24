@@ -74,8 +74,15 @@ func _run() -> void:
 	main.close_all_overlays()
 	await _wait(0.2)
 
-	for id: String in ["cg_sakura_r", "cg_sakura_f", "cg_sakura_d", "cg_akane_r", "cg_akane_f", "cg_akane_d", "cg_fuko_r", "cg_fuko_f", "cg_fuko_d", "cg_yui_r", "cg_yui_f", "cg_yui_d"]:
-		main.save.unlock_cg(id)
+	main.open_screen("res://scripts/ui/profile_screen.gd", {"id": "suzu"})
+	await _wait(0.8)
+	await _shot("profile_suzu")
+	main.close_all_overlays()
+	await _wait(0.2)
+
+	for hid: String in Cast.HEROINES:
+		for suf: String in ["r", "f", "d"]:
+			main.save.unlock_cg("cg_%s_%s" % [hid, suf])
 	main.open_screen("res://scripts/ui/gallery_screen.gd", {})
 	await _wait(0.8)
 	await _shot("gallery_cg")

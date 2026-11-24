@@ -846,6 +846,72 @@
       "used": true,
       "usedBy": []
     },
+    "assets/cg/cg_hinata_d.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c31a2b61a203f05971fab690c04e3c099269cf7e7bad283b02938f7f0e158749",
+      "shipped": true,
+      "size": 243196,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_hinata_f.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:7a456f19ef46d8a91002428616e8f0d4e2beda654b5f9b327679b8568781a874",
+      "shipped": true,
+      "size": 424262,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_hinata_r.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f5dac8c79c4224466ce01c5d7f4b0cfa87d30f4d52c62af163d672206860b737",
+      "shipped": true,
+      "size": 409542,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/cg/cg_hiyori_d.webp": {
       "declaredUseEvidence": [],
       "generator": {},
@@ -969,6 +1035,72 @@
       "sha256": "sha256:9d6ebe0acc5e272b3cae09144181777bcfddc4d61237d59671e6a3f8e09f99fa",
       "shipped": true,
       "size": 145004,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_koharu_d.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:5bd362d88283f95464b30a81e11ec35eaa60b87d8e68fbd0205eb20b7db8c80b",
+      "shipped": true,
+      "size": 261044,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_koharu_f.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:75fc4cc9f55318041723ab1dccca719f36b2b25e74c0b9874bdd855b4e633549",
+      "shipped": true,
+      "size": 381046,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_koharu_r.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:7166320dca0996619d1f901c310ea90ae7430447fe7baabda39cd5b03d557fa4",
+      "shipped": true,
+      "size": 265336,
       "source": {},
       "status": "present",
       "transformations": [],
@@ -1176,6 +1308,72 @@
       "used": true,
       "usedBy": []
     },
+    "assets/cg/cg_nagisa_d.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e84896c0e492164d287406d51eb77e1026d2d8fed7be075a870b0589c6da3c01",
+      "shipped": true,
+      "size": 268498,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_nagisa_f.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:2729841bedecb1838f97e3516c1f8a8bc4581e8840dae3e6c5ea1cba3ce51de8",
+      "shipped": true,
+      "size": 466430,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_nagisa_r.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e34288c0d8f35d8f571c66689083e39d7e6ead1d901e9ead1b9d42f19ca9c7cb",
+      "shipped": true,
+      "size": 383996,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/cg/cg_rio_d.webp": {
       "declaredUseEvidence": [],
       "generator": {},
@@ -1299,6 +1497,72 @@
       "sha256": "sha256:f8ce9ebac4766806169e8c8fa38ea3419a0acb04d8fd8cca138b97f9cc6dff50",
       "shipped": true,
       "size": 237850,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_suzu_d.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:6bba070cc05e2e780ecc97339659815e2b187a209fd3eceb34c4e697faa15341",
+      "shipped": true,
+      "size": 240388,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_suzu_f.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:25c208d6acdbf58963b3be15a7d0ff6391a8af4c08ea60f20b5725e6902d65e9",
+      "shipped": true,
+      "size": 384730,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/cg/cg_suzu_r.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:b4c69de45932bcb00ea9f8f386cf473c9bc022a61b60d4f437c6c786984abc68",
+      "shipped": true,
+      "size": 291926,
       "source": {},
       "status": "present",
       "transformations": [],
@@ -2298,6 +2562,292 @@
       "used": true,
       "usedBy": []
     },
+    "assets/chars/hinata_face.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:4d52677e402d6f7b094d64aa15a39be29983f4dac8e7bff00dead407032ea073",
+      "shipped": true,
+      "size": 26634,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_sport_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c5a42737f0d95f5011c33873f8c7bbbc6c90dcede0071dac900eaea79417db39",
+      "shipped": true,
+      "size": 131098,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_sport_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:eaf7d117e3a24b3d97e5b637c18d6835fb07c6a6911039f3974b89c791d879d5",
+      "shipped": true,
+      "size": 128476,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_sport_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:33a051cf58d9c509e735ebf8c4c5a1b9da824e4e03ae028af4e8adfcafb608e9",
+      "shipped": true,
+      "size": 129494,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_sport_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:7ac4cbd66a9fe8fe2d385b3cdb34ec5e08901c4da6e12708c17dda017ce29367",
+      "shipped": true,
+      "size": 130056,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_sport_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:b26500810b563fa7cd216ae855ec293a8de3c31205a0fe988209d6948e796c66",
+      "shipped": true,
+      "size": 130086,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_sport_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9fc90ac5649b7a07960de8e29ab9e36b423230da554dbc6480d971abb456c876",
+      "shipped": true,
+      "size": 128868,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_uniform_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f2e8fa39eca329ce28218d4f659f1d13157c71f3c0bd7bd0e22671bda6e698c4",
+      "shipped": true,
+      "size": 135006,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_uniform_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:d39cd80ef80409792da4e4882f15be450a59c3256cce52570bc68f02529d1aa6",
+      "shipped": true,
+      "size": 131560,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_uniform_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:db9dcde497c1e71b243bea6251c43e84da9d563d7082d00bec5d26723364efef",
+      "shipped": true,
+      "size": 135742,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_uniform_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:509134beee0fa350ab53ccc4843b900ab378d07ba2cb29dc988127437688f388",
+      "shipped": true,
+      "size": 135086,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_uniform_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0543702f169ea134d064f903aab04a9139e5c4a8eda3502d64146d2fbd98380b",
+      "shipped": true,
+      "size": 137600,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/hinata_uniform_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0dffd97d96a4fc37da87cf1393b6de8efd957f0dab63918e238047eced12a656",
+      "shipped": true,
+      "size": 138206,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/chars/hiyori_face.webp": {
       "declaredUseEvidence": [],
       "generator": {},
@@ -2897,6 +3447,292 @@
       "sha256": "sha256:1c720d891623d52476652ad8cc059c53ef5ad9b75c75af0bb62bb24e73c9fa87",
       "shipped": true,
       "size": 121652,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_face.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:72c9e594f91fafc018f9e5823a20b39a42470dc84c762dce9c1c5e19546aabe1",
+      "shipped": true,
+      "size": 20020,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_sport_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:bf3755ab83e69a84513d8b230e502127c628e959e9aa90ca8929cd33b40c43bd",
+      "shipped": true,
+      "size": 119296,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_sport_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8ca6215d8b1fd07bd1df524f7940fa15e7562498befad7cd6147b372163988b8",
+      "shipped": true,
+      "size": 117168,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_sport_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a0f39199e52c4eefd82fa5d61e3283143a4ee354e1c40f911bd28b49bf1c8b56",
+      "shipped": true,
+      "size": 118770,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_sport_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9eeda34abf3cdb7664b600aad29047bedab13713da14de1e6f3cae797f476b1a",
+      "shipped": true,
+      "size": 120204,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_sport_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ad5c2d09bb8d432d24bc67bcb22b3f0560c7f49875510e4597863119d06cb3ab",
+      "shipped": true,
+      "size": 119890,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_sport_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:547f82cdf420ab6aece4afacbd7b4ab79a4bdda7f2749dbcdb1840ea4ca5d27a",
+      "shipped": true,
+      "size": 120176,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_uniform_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:2ff1a35540a36e86ee79a505275607ad0e7f2a7b8e1d9bab275c93648f386a10",
+      "shipped": true,
+      "size": 118928,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_uniform_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:36b3212227ce7c63bd7739bab65426c0070754500d487614d7d53647503a9c24",
+      "shipped": true,
+      "size": 117038,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_uniform_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:55b7e45b6c0dbebb58d578e3b0d2fdacb557541879b3213b43005118aa96553a",
+      "shipped": true,
+      "size": 119978,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_uniform_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e9828b0fb673ccb449edadde36c0569d420e799a7410a9b2341b5f5948d80d50",
+      "shipped": true,
+      "size": 119278,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_uniform_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:db0cbad462dd792e1cf4fcb9c8a12597647689e14256970201ac1663d7bca5b3",
+      "shipped": true,
+      "size": 119466,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/koharu_uniform_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:456b8d1b3f39c79b0fd042d29e001a9488a23476137beb7fe4e09e1ffac6b96a",
+      "shipped": true,
+      "size": 120342,
       "source": {},
       "status": "present",
       "transformations": [],
@@ -3844,6 +4680,292 @@
       "used": true,
       "usedBy": []
     },
+    "assets/chars/nagisa_face.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ffb97beaf072016293efdc078f516504efe15109575e4fec7986a6f4a383eadf",
+      "shipped": true,
+      "size": 21666,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_sport_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e7990a202ebbe403ba3efba7b0213f34b02a8e6b15428371961dafbc87d6a194",
+      "shipped": true,
+      "size": 134686,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_sport_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:cf1a68850b808019ab166b2bcf8f8cb27b8f0126ed0f2d22a334cdd1c5d3a682",
+      "shipped": true,
+      "size": 134320,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_sport_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:66637262cb0c9efaf5d8251db98991bcfe408f70ff5fc06461ad33252a4daa06",
+      "shipped": true,
+      "size": 133864,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_sport_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:4fd36edb4dcd0bfb8c9ded36e9129a39ed769450141707056faf4bffb7a2649e",
+      "shipped": true,
+      "size": 140350,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_sport_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e4d6dd32f7fa6a6d89cd682d67ff3e51e62eef8b841a70d004d6b725922fe060",
+      "shipped": true,
+      "size": 135678,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_sport_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a7b33305ea855bc87aaab9ac4b3fdd104bb7375962a6a7097cef123b4915a184",
+      "shipped": true,
+      "size": 136392,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_uniform_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:fe566e00df47c559faf9fe44ba6931a6c84cc2dbadb12a0fddbff5f660fc2213",
+      "shipped": true,
+      "size": 132398,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_uniform_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3d566929af9c8ede1accec03a81ecfcef34fe9f40050a3b869d075de996761d9",
+      "shipped": true,
+      "size": 132978,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_uniform_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:87726c71943dc8fa93ee6057ed8c0328761cfc417ec89c33d301a0932f4b717a",
+      "shipped": true,
+      "size": 129010,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_uniform_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:5cd18962cf23042e2e2fe8ced15deddf8abd62597b4f3301a3b289586ac0c744",
+      "shipped": true,
+      "size": 136960,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_uniform_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e2ce907e4291b9917bca8dd01c0ac36131e766b9a5d5770144c10c4de79bdeea",
+      "shipped": true,
+      "size": 130544,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/nagisa_uniform_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ffcc68686b5c13f1a670cc520b6446cd4c57395f8febeeef2ba31b6f4ef14f2e",
+      "shipped": true,
+      "size": 132200,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/chars/rio_face.webp": {
       "declaredUseEvidence": [],
       "generator": {},
@@ -4428,9 +5550,9 @@
         "scripts/data/asset_manifest.gd"
       ],
       "regions": [],
-      "sha256": "sha256:dfdc227444c005fa3fd2d254d94af4bc08c73ff6987d24de0cb95dd1de7f91bd",
+      "sha256": "sha256:09fb3398204b88e51c3a35a9bbc794e1c010425eedff5c5cbd02b320511d2f6e",
       "shipped": true,
-      "size": 26134,
+      "size": 20532,
       "source": {},
       "status": "present",
       "transformations": [],
@@ -4438,7 +5560,21 @@
         "scripts/data/asset_manifest.gd"
       ],
       "used": true,
-      "usedBy": []
+      "usedBy": [],
+      "versions": {
+        "sha256:dfdc227444c005fa3fd2d254d94af4bc08c73ff6987d24de0cb95dd1de7f91bd": {
+          "generator": {},
+          "inputs": [],
+          "license": {},
+          "origin": "unknown",
+          "regions": [],
+          "sha256": "sha256:dfdc227444c005fa3fd2d254d94af4bc08c73ff6987d24de0cb95dd1de7f91bd",
+          "size": 26134,
+          "source": {},
+          "transformations": [],
+          "usedBy": []
+        }
+      }
     },
     "assets/chars/suzu_normal.webp": {
       "declaredUseEvidence": [],
@@ -4453,6 +5589,270 @@
       "sha256": "sha256:1f3fc07a77d39c49a0c708bfe0bbe1f02933a528339166a6d0dd18a6b99f3d52",
       "shipped": true,
       "size": 160236,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_sport_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:b415bceb5e25250ef9c1bc4bb3172fc4ce95c638e2fe8f1402eb1e035712e373",
+      "shipped": true,
+      "size": 156448,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_sport_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:b5b71e3449f656b52e38b00c8f7dd26b9e6c6bc3b610c742499fca358aefa751",
+      "shipped": true,
+      "size": 127992,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_sport_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:aaabc3895d8785523751549d8c71e6e4f1be562fe297c28bf65690f7403dbf41",
+      "shipped": true,
+      "size": 150244,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_sport_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:440e35fb0ba0735aa4c1499f81e611b67b3ea10632bb34523b96ff08bb4b007d",
+      "shipped": true,
+      "size": 159402,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_sport_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:535595c73a43cbb92c9f360107466d13f08790ea2de34be7b1008e804d6e494d",
+      "shipped": true,
+      "size": 132782,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_sport_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:de8dbf30c963989b24c8b30f8771cec2ba8515e986213b4b34e63eeeccf273cc",
+      "shipped": true,
+      "size": 165684,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_uniform_focus.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8688cae1552a352055d02f37ec0afd49410e95e1e931ec408bddca16bb935c5d",
+      "shipped": true,
+      "size": 128104,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_uniform_normal.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:88b75e6e8c6bf38d590f52facd73127d9d9d3933c68e6e3ad4dae0b26f7be5bf",
+      "shipped": true,
+      "size": 122806,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_uniform_sad.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:775a48df3065f5ef5b990f03b32a37cbe45819fc05702204b851aa92c9a3e9a7",
+      "shipped": true,
+      "size": 124448,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_uniform_shy.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:35dcf5fad5d81d7cfab4590e9ed3b478d643977859692047a6de8747260a3f17",
+      "shipped": true,
+      "size": 137420,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_uniform_smile.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9c917c7078ad2eeb8b8b943a61afdebe4ab18f5cec8016dc227c356b83e76629",
+      "shipped": true,
+      "size": 131852,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/chars/suzu_uniform_worried.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/data/asset_manifest.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0bd2c9e41c4aebc7a35ca9f7b8dff13b95033b54f7c09eb9ec9c2d831fcdc2f1",
+      "shipped": true,
+      "size": 136916,
       "source": {},
       "status": "present",
       "transformations": [],
@@ -5490,9 +6890,9 @@
         "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:c145192d08159bf9b3576b749117f53695430cb8cc21298e25d451ae7dd2dad8",
+    "pckSha256": "sha256:c893a744c7fe741bf1ddfa9fb3cb471b298117dbd8f03f9764e871d2f09853e2",
     "profile": "release",
-    "sourceFingerprint": "sha256:ed10fdef7f53e4ea44ebf5a3e94dda1fba6c4417f73d721c2b4d94f20702204d"
+    "sourceFingerprint": "sha256:8d88cbc5a9b546c7d790ac13f212b6f002563e21903de4ae003214e75a8bff9c"
   },
   "procedures": {},
   "summary": {
@@ -5525,9 +6925,9 @@
     },
     "files": {
       "downloaded": 0,
-      "retained": 245,
-      "shipped": 245,
-      "used": 230
+      "retained": 308,
+      "shipped": 308,
+      "used": 293
     },
     "origins": {
       "ai": {
@@ -5561,9 +6961,9 @@
         "used": 0
       },
       "unknown": {
-        "retained": 230,
-        "shipped": 230,
-        "used": 230
+        "retained": 293,
+        "shipped": 293,
+        "used": 293
       }
     },
     "packs": {
