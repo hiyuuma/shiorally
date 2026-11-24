@@ -34,6 +34,8 @@ func _ready() -> void:
 	var v := UI.vbox(14)
 	p.add_child(v)
 	v.add_child(UI.label("一年間の記録", 15, UI.SEA, "bold"))
+	if _is_true_end():
+		v.add_child(UI.label("TRUE END", 13, UI.GOLD.darkened(0.15), "bold"))
 	v.add_child(UI.title_label("汐風ラリー　年度末", 34 if not portrait else 28, UI.INK))
 	var head := UI.hbox(18)
 	var rv := UI.vbox(0)
@@ -51,6 +53,7 @@ func _ready() -> void:
 	sv.add_child(UI.label("総合点 %d ／ 最高評価 %s" % [int(res.get("score", 0)), best], 15, UI.INK_SOFT, "bold"))
 	head.add_child(sv)
 	v.add_child(head)
+	v.add_child(UI.label("結末：%s" % _ending_name(), 18, UI.GOLD.darkened(0.15) if _is_true_end() else UI.INK_SOFT, "bold"))
 	v.add_child(UI.hsep())
 	var g := UI.grid(3, 10, 10)
 	for hid: String in Cast.HEROINES:
@@ -79,6 +82,23 @@ func _rank_color() -> Color:
 		"B": return Color("2f7fd0")
 		"C": return Color("37b6a6")
 	return UI.INK_SOFT
+
+func _is_true_end() -> bool:
+	return str(res.get("ending", "")).ends_with("_end_true")
+
+func _ending_name() -> String:
+	var eid := str(res.get("ending", ""))
+	var hid := eid.split("_")[0]
+	var who := Cast.display_name(hid) if Cast.is_heroine(hid) else ""
+	if eid.ends_with("_end_true"):
+		return "%s・TRUE END" % who
+	if eid.ends_with("_end_r"):
+		return "%s・恋愛エンド" % who
+	if eid.ends_with("_end_f"):
+		return "%s・友情エンド" % who
+	if eid.ends_with("_end_open"):
+		return "%s・未完のエンド" % who
+	return "ノーマルエンド"
 
 func _summary() -> String:
 	var t := str(res.get("T", "t0"))

@@ -77,10 +77,12 @@ func new_game(s: int = 0) -> void:
 		for k in KEYS:
 			attrs[k] = float(base[k])
 		players[pid] = {"attrs": attrs, "fatigue": 0.0, "active": true}
-	rivals = {"akane": 0.0, "yui": 0.0}
+	rivals.clear()
+	for r: String in Cast.RIVAL_TARGETS:
+		rivals[r] = 0.0
 	heroines.clear()
 	for h in Cast.HEROINES:
-		heroines[h] = {"bond": 5.0 if h != "sakura" else 15.0, "trust": 5.0 if h != "fuko" else 8.0, "last_day": -10, "chat_i": 0}
+		heroines[h] = {"bond": Cast.initial_bond(h), "trust": Cast.initial_trust(h), "last_day": -10, "chat_i": 0}
 	flags.clear()
 	seen.clear()
 	route = ""
@@ -97,7 +99,7 @@ func new_game(s: int = 0) -> void:
 	changed.emit()
 
 func to_dict() -> Dictionary:
-	return {"v": 1, "seed": seed_value, "day": day, "slot": slot, "players": players, "rivals": rivals, "heroines": heroines,
+	return {"v": 2, "seed": seed_value, "day": day, "slot": slot, "players": players, "rivals": rivals, "heroines": heroines,
 		"flags": flags, "seen": seen, "route": route, "coach_skill": coach_skill, "team": team, "scout": scout, "plan": plan,
 		"lineup": lineup, "results": results, "fuko_work": fuko_work, "log": action_log, "playtime": playtime, "meta": meta}
 
@@ -106,8 +108,26 @@ func from_dict(d: Dictionary) -> void:
 	day = int(d.get("day", 0))
 	slot = str(d.get("slot", "morning"))
 	players = d.get("players", {})
-	rivals = d.get("rivals", {"akane": 0.0, "yui": 0.0})
+	rivals = d.get("rivals", {})
+	# 旧セーブに無い他校選手も、今後追加されるイベント用に初期化しておく。
+	for r: String in Cast.RIVAL_TARGETS:
+		if not rivals.has(r):
+			rivals[r] = 0.0
 	heroines = d.get("heroines", {})
+	# 旧セーブ（3人版・4人版）に不足している対象を足す。既存の関係値は上書きしない。
+	for h in Cast.HEROINES:
+		if not heroines.has(h):
+			heroines[h] = {"bond": Cast.initial_bond(h), "trust": Cast.initial_trust(h), "last_day": -10, "chat_i": 0}
+		else:
+			var e: Dictionary = heroines[h]
+			if not e.has("bond"):
+				e["bond"] = Cast.initial_bond(h)
+			if not e.has("trust"):
+				e["trust"] = Cast.initial_trust(h)
+			if not e.has("last_day"):
+				e["last_day"] = -10
+			if not e.has("chat_i"):
+				e["chat_i"] = 0
 	flags = d.get("flags", {})
 	seen = d.get("seen", {})
 	route = str(d.get("route", ""))
@@ -235,7 +255,7 @@ func next_event(h: String) -> String:
 	var t := trust(h)
 	var s := seen
 	var start_m := 4
-	var start_d := 2 if h != "akane" else 20
+	var start_d := 20 if Cast.is_rival(h) else 2
 	if not s.has(h + "_c1"):
 		return h + "_c1" if _after(start_m, start_d) else ""
 	# 主ルートの物語を優先
@@ -256,11 +276,16 @@ func next_event(h: String) -> String:
 	if not s.has(h + "_c5") and _after(9, 3) and _gap(h):
 		return h + "_c5"
 	if s.has(h + "_c5") and not s.has(h + "_c6") and _after(10, 1) and b + t >= 90 and _gap(h):
-		return h + "_c6"
+		# 結衣のc6は秋季新人戦（11/14〜15）の後に置く。
+		if h != "yui" or _after(11, 15):
+			return h + "_c6"
 	return ""
 
 func _route_event(h: String, b: float, t: float) -> String:
 	var s := seen
+	# ②-D 卒業前エピローグ。r4/f4のどちらかを迎えた後に一度だけ発生する。
+	if (s.has(h + "_r4") or s.has(h + "_f4")) and not s.has(h + "_d1") and _after(2, 20) and _before(3, 19) and _gap(h, 2):
+		return h + "_d1"
 	if route_mode() == "r":
 		if not s.has(h + "_r1"):
 			return h + "_r1" if _after(7, 1) and _gap(h, 2) else ""
@@ -309,12 +334,12 @@ func availability(h: String) -> Dictionary:
 	var t := Cal.tournament(day)
 	if not t.is_empty() and str(t.kind) != "joint":
 		return {"ok": false, "why": "大会の日"}
-	if h == "akane":
+	if Cast.is_rival(h):
 		if Cal.is_camp(day) and not Cal.is_camp_joint(day):
 			return {"ok": false, "why": "合宿中（夕凪は合同日のみ）"}
 		if Cal.is_camp_joint(day) or Cal.is_holiday(day) or str(t.get("kind", "")) == "joint":
 			return {"ok": true, "why": ""}
-		return {"ok": false, "why": "平日は会えない（夜に連絡）"}
+		return {"ok": false, "why": "平日は会えない（%sは合同日のみ／夜に連絡）" % Cast.school_label_of(h)}
 	return {"ok": true, "why": ""}
 
 func event_story_exists(id: String) -> bool:
@@ -330,9 +355,11 @@ func mark_seen(id: String) -> void:
 	if id.ends_with("_r3"):
 		set_flag("confess_ok", false)
 
-## プロローグ（com_01）で3人とは顔を合わせている。個人イベント前でも名前は公開する。
+## 汐風の部員はプロローグ（com_01）、他校の対象は4/19の合同練習（com_02）で顔を合わせている。
 func has_met(h: String) -> bool:
-	return seen.has(h + "_c1") or seen.has("com_01")
+	if seen.has(h + "_c1"):
+		return true
+	return seen.has("com_02" if Cast.is_rival(h) else "com_01")
 
 # ================================================================ 練習・成長
 func menus() -> Array:
@@ -395,9 +422,9 @@ func apply_practice(camp: bool = false) -> Dictionary:
 		var fat := float(main.get("base_fatigue", 8)) * float(inten.fatigue) + float(sub.get("base_fatigue", 8)) * 0.3 * float(inten.fatigue)
 		p.fatigue = clampf(float(p.fatigue) + fat, 0, 100)
 		gains[pid] = g
-	# 他校の名前付き選手も少しずつ伸びる
-	rivals.akane = float(rivals.get("akane", 0.0)) + 0.045 * (1.0 + trust("akane") / 200.0)
-	rivals.yui = float(rivals.get("yui", 0.0)) + 0.045
+	# 他校の名前付き選手も少しずつ伸びる。関係値が高い相手ほど伸びが早い。
+	for r: String in Cast.RIVAL_TARGETS:
+		rivals[r] = float(rivals.get(r, 0.0)) + 0.045 * (1.0 + trust(r) / 200.0)
 	return {"gains": gains}
 
 func overnight() -> void:
@@ -503,6 +530,11 @@ func ending_event() -> String:
 	var h := route_heroine()
 	if h == "":
 		return "end_normal"
+	# ②-D TRUE END: 卒業前エピローグを見て、関係と夏の結果が高い場合だけ。
+	var true_ready := seen.has(h + "_d1") and bond(h) >= 82.0 and trust(h) >= 78.0 \
+		and str(results.get("T", "t0")) in ["t2", "t3"]
+	if true_ready:
+		return h + "_end_true"
 	if flag("couple_" + h):
 		return h + "_end_r"
 	if flag("friend_pact") and route_mode() == "f":

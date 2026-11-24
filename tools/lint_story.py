@@ -3,17 +3,25 @@
 import re
 import sys
 
-HEROINES = {"sakura", "akane", "fuko"}
-SUPPORT_SPRITES = {"megumi", "suzu", "yui", "tsumugi", "honoka", "makoto"}
+HEROINES = {"sakura", "akane", "fuko", "yui", "mio", "megumi", "kotoko", "honoka",
+            "tsumugi", "rio", "hiyori", "chikane", "suzu", "koharu", "hinata", "nagisa"}
+SUPPORT_SPRITES = {"makoto"}
 SPRITES = HEROINES | SUPPORT_SPRITES
-VOICE_ONLY = {"mio", "kotoko", "rio", "hiyori", "chikane", "koharu", "hinata", "nagisa", "takumi", "yoshino",
+VOICE_ONLY = {"takumi", "yoshino",
               "shiho", "renka", "announcer", "all", "unknown"}
 SPEAKERS = {"narr", "you"} | SPRITES | VOICE_ONLY
 EXPRS = {"normal", "smile", "sad", "worried", "shy", "focus"}
 OUTFITS = {"uniform", "sport"}
 BGS = {"gym_day", "gym_evening", "clubroom", "classroom", "classroom_evening", "road", "road_sunset", "community",
        "yunagi_gym", "camp", "camp_night", "arena", "black"}
-CGS = {"cg_sakura_r", "cg_sakura_f", "cg_akane_r", "cg_akane_f", "cg_fuko_r", "cg_fuko_f"}
+CGS = {"cg_sakura_r", "cg_sakura_f", "cg_akane_r", "cg_akane_f", "cg_fuko_r", "cg_fuko_f", "cg_yui_r", "cg_yui_f",
+       "cg_sakura_d", "cg_akane_d", "cg_fuko_d", "cg_yui_d",
+       "cg_mio_r", "cg_mio_f", "cg_mio_d", "cg_megumi_r", "cg_megumi_f", "cg_megumi_d",
+       "cg_kotoko_r", "cg_kotoko_f", "cg_kotoko_d", "cg_honoka_r", "cg_honoka_f", "cg_honoka_d",
+       "cg_tsumugi_r", "cg_tsumugi_f", "cg_tsumugi_d", "cg_rio_r", "cg_rio_f", "cg_rio_d",
+       "cg_hiyori_r", "cg_hiyori_f", "cg_hiyori_d", "cg_chikane_r", "cg_chikane_f", "cg_chikane_d",
+       "cg_suzu_r", "cg_suzu_f", "cg_suzu_d", "cg_koharu_r", "cg_koharu_f", "cg_koharu_d",
+       "cg_hinata_r", "cg_hinata_f", "cg_hinata_d", "cg_nagisa_r", "cg_nagisa_f", "cg_nagisa_d"}
 BGMS = {"title", "daily", "practice", "intimate", "match", "match_close", "none"}
 SES = {"confirm", "notify", "hit", "point", "game", "team", "skill", "day"}
 PLAYERS = {"sakura", "megumi", "suzu", "tsumugi", "mio", "kotoko", "rio", "hiyori", "chikane", "koharu", "hinata",
@@ -25,7 +33,7 @@ POS = {"left", "center", "right"}
 LINE_DIALOGUE = re.compile(r"^([a-z_]+)(?:\((\w+)\))?:\s*(.+)$")
 RE_LABEL = re.compile(r"^:([A-Z0-9_]+)$")
 RE_COND = [
-    re.compile(r"^(bond|trust) (sakura|akane|fuko)>=(\d+)$"),
+    re.compile(r"^(bond|trust) (sakura|akane|fuko|yui|mio|megumi|kotoko|honoka)>=(\d+)$"),
     re.compile(r"^team>=(\d+)$"),
     re.compile(r"^!?flag ([a-z0-9_]+)$"),
 ]
@@ -138,7 +146,7 @@ class Linter:
                 if ex and ex not in EXPRS:
                     self.err(i, f"bad expression {ex}")
                 if ex and who not in HEROINES:
-                    self.err(i, f"expression only for heroines (sakura/akane/fuko): {who}")
+                    self.err(i, f"expression only for heroines (sakura/akane/fuko/yui): {who}")
                 if "=>" in text or "|" in text or ";" in text:
                     self.err(i, "text contains reserved token (=> | ;)")
                 if len(text) > 60:

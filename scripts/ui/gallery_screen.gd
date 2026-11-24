@@ -1,15 +1,8 @@
 extends "res://scripts/ui/overlay_base.gd"
 ## ギャラリー：CG・エンディング・回想。
 
-const ENDINGS := [
-	["sakura_end_r", "桜・恋愛エンド"], ["sakura_end_f", "桜・友情エンド"], ["sakura_end_open", "桜・未完のエンド"],
-	["akane_end_r", "茜・恋愛エンド"], ["akane_end_f", "茜・友情エンド"], ["akane_end_open", "茜・未完のエンド"],
-	["fuko_end_r", "楓子・恋愛エンド"], ["fuko_end_f", "楓子・友情エンド"], ["fuko_end_open", "楓子・未完のエンド"],
-	["end_normal", "ノーマルエンド"],
-]
-const CGS := ["cg_sakura_r", "cg_sakura_f", "cg_akane_r", "cg_akane_f", "cg_fuko_r", "cg_fuko_f"]
-
 var tab := 0
+var filter := "all"
 
 func _init() -> void:
 	title_text = "ギャラリー"
@@ -28,14 +21,74 @@ func _build_content(b: VBoxContainer) -> void:
 		2:
 			_replay_tab(b)
 
+func _all_cgs() -> Array:
+	var out: Array = []
+	for hid: String in Cast.HEROINES:
+		for suffix: String in ["r", "f", "d"]:
+			out.append("cg_%s_%s" % [hid, suffix])
+	return out
+
+func _all_endings() -> Array:
+	var out: Array = []
+	for hid: String in Cast.HEROINES:
+		for suffix: String in ["true", "r", "f", "open"]:
+			var label := "TRUE END" if suffix == "true" else ("恋愛エンド" if suffix == "r" else ("友情エンド" if suffix == "f" else "未完のエンド"))
+			out.append(["%s_end_%s" % [hid, suffix], "%s・%s" % [Cast.display_name(hid), label]])
+	out.append(["end_normal", "ノーマルエンド"])
+	return out
+
+func _matches_filter(id: String) -> bool:
+	if filter == "all":
+		return true
+	if id == "end_normal":
+		return true
+	var hid := id.split("_")[1] if id.begins_with("cg_") else id.split("_")[0]
+	return Cast.school_id_of(hid) == filter
+
+func _filter_row() -> Control:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(0, 34)
+	var row := UI.hbox(6)
+	var opts: Array = [["all", "すべて"]]
+	for school: String in Cast.SCHOOL_ORDER:
+		if not Cast.targets_for_school(school, true).is_empty():
+			opts.append([school, str(Cast.SCHOOL_LABELS.get(school, school))])
+	for opt: Array in opts:
+		var key := str(opt[0])
+		var active := filter == key
+		var accent := UI.SEA if key == "all" else Cast.color_of(str(Cast.targets_for_school(key, true)[0]))
+		var b := UI.soft_button(str(opt[1]), 12, Vector2(0, 30), accent)
+		if active:
+			b.add_theme_stylebox_override("normal", UI.box(accent, 15, accent.lightened(0.25), 1, false, Vector4(12, 3, 12, 4)))
+			b.add_theme_color_override("font_color", Color.WHITE)
+		b.pressed.connect(func() -> void:
+			if filter == key:
+				return
+			host.sfx("confirm")
+			filter = key
+			refresh_content())
+		row.add_child(b)
+	sc.add_child(row)
+	return sc
+
 func _cg_tab(b: VBoxContainer) -> void:
+	b.add_child(_filter_row())
+	var cgs := _all_cgs()
 	var n := 0
-	for id: String in CGS:
-		if host.save.cg_unlocked(id):
+	for id: String in cgs:
+		if host.save.cg_unlocked(id) and _matches_filter(id):
 			n += 1
-	b.add_child(UI.label("解放 %d / %d" % [n, CGS.size()], 15, UI.INK_SOFT, "bold"))
+	var total := 0
+	for id2: String in cgs:
+		if _matches_filter(id2):
+			total += 1
+	b.add_child(UI.label("解放 %d / %d" % [n, total], 15, UI.INK_SOFT, "bold"))
 	var g := UI.grid(2 if portrait else 3, 14, 14)
-	for id: String in CGS:
+	for id: String in cgs:
+		if not _matches_filter(id):
+			continue
 		var on: bool = host.save.cg_unlocked(id)
 		var p := PanelContainer.new()
 		p.add_theme_stylebox_override("panel", UI.box(Color(0.9, 0.92, 0.96), 16, Color.WHITE, 3, true, Vector4(0, 0, 0, 0)))
@@ -79,8 +132,11 @@ func _view(id: String) -> void:
 			layer.queue_free())
 
 func _end_tab(b: VBoxContainer) -> void:
+	b.add_child(_filter_row())
 	var g := UI.grid(1 if portrait else 2, 12, 10)
-	for e: Array in ENDINGS:
+	for e: Array in _all_endings():
+		if not _matches_filter(str(e[0])):
+			continue
 		var seen: bool = host.save.ending_seen(str(e[0]))
 		var hid := str(e[0]).split("_")[0]
 		var col: Color = Cast.color_of(hid) if Cast.is_heroine(hid) else UI.SEA
@@ -118,7 +174,7 @@ func _replay_tab(b: VBoxContainer) -> void:
 		if items.is_empty():
 			continue
 		items.sort()
-		list.add_child(UI.label("共通" if hid == "com" else Cast.FULL_NAMES[hid], 17, Cast.color_of(hid) if hid != "com" else UI.SEA, "bold"))
+		list.add_child(UI.label("共通" if hid == "com" else Cast.full_name(hid), 17, Cast.color_of(hid) if hid != "com" else UI.SEA, "bold"))
 		var g := UI.grid(1 if portrait else 2, 8, 8)
 		for eid: String in items:
 			var bt := UI.soft_button(_ev_title(eid), 15, Vector2(0, 44), accent)

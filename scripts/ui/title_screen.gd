@@ -4,8 +4,18 @@ extends Control
 const UI = preload("res://scripts/ui/ui_kit.gd")
 const Cast = preload("res://scripts/data/cast.gd")
 
+const GROUPS := [
+	["汐風 3年", ["mio", "megumi", "kotoko"]],
+	["汐風 2年", ["sakura", "fuko", "tsumugi", "rio", "hiyori", "chikane"]],
+	["汐風 1年", ["honoka", "suzu", "koharu", "hinata", "nagisa"]],
+	["夕凪", ["akane", "yui"]],
+	["花篝・翠嶺", ["kuyo", "mahiru", "iori", "mei"]],
+	["筑海・星鳳", ["yuzuha", "naho", "aoi", "renka"]],
+]
+
 var host: Node
 var _audio_hint: Label
+var _group_index := 0
 
 func setup(h: Node, _a: Dictionary) -> void:
 	host = h
@@ -24,13 +34,15 @@ func rebuild() -> void:
 	var g := UI.gradient_rect(Color(0.05, 0.1, 0.25, 0.05), Color(0.04, 0.07, 0.16, 0.7))
 	UI.full(g)
 	add_child(g)
-	# 3人の立ち絵
-	var order := ["akane", "sakura", "fuko"]
-	var exprs := {"sakura": "smile", "akane": "smile", "fuko": "shy"}
-	var outfits := {"sakura": "sport", "akane": "sport", "fuko": "uniform"}
-	for i in 3:
+	# 実装済みが4人までは従来の4人配置を維持し、増えたら6グループを順に切り替える。
+	var order := _title_cast()
+	var exprs := {"sakura": "smile", "akane": "smile", "fuko": "shy", "yui": "smile"}
+	var outfits := {"sakura": "sport", "akane": "sport", "fuko": "uniform", "yui": "uniform"}
+	for i in order.size():
 		var id: String = order[i]
-		var t := UI.tex(Cast.sprite_path(id, exprs[id], outfits[id]))
+		var expr := str(exprs.get(id, "smile"))
+		var outfit := str(outfits.get(id, "uniform" if Cast.is_rival(id) else "sport"))
+		var t := UI.tex(Cast.sprite_path(id, expr, outfit))
 		if t == null:
 			continue
 		var sp := TextureRect.new()
@@ -38,11 +50,11 @@ func rebuild() -> void:
 		sp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		sp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var h := vs.y * (1.35 if not portrait else 0.78) * (1.06 if id == "sakura" else 1.0)
+		var h := vs.y * (1.18 if not portrait else 0.72) * (1.06 if id == "sakura" else (0.96 if id == "yui" else 1.0))
 		var w := h * float(t.get_width()) / float(t.get_height())
-		var cx: float = vs.x * float([0.44, 0.62, 0.8][i] if not portrait else [0.22, 0.5, 0.78][i])
+		var cx: float = vs.x * _slot_ratio(i, order.size(), portrait)
 		sp.size = Vector2(w, h)
-		var y := vs.y * (0.08 if not portrait else 0.2) - (vs.y * 0.02 if id == "sakura" else 0.0)
+		var y := vs.y * (0.10 if not portrait else 0.2) - (vs.y * 0.02 if id == "sakura" else 0.0)
 		sp.position = Vector2(cx - w / 2.0, y + 40)
 		add_child(sp)
 		if id != "sakura":
@@ -52,9 +64,11 @@ func rebuild() -> void:
 		tw.tween_interval(0.15 * i)
 		tw.chain().tween_property(sp, "position:y", y, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tw.parallel().tween_property(sp, "modulate:a", 1.0, 0.6)
-	# 桜を前面に
+	# 桜を前面に（いないグループでは最後の立ち絵を前面に）
+	var front := "sakura" if order.has("sakura") else str(order[-1])
+	var front_path := Cast.sprite_path(front, str(exprs.get(front, "smile")), str(outfits.get(front, "uniform" if Cast.is_rival(front) else "sport")))
 	for c in get_children():
-		if c is TextureRect and (c as TextureRect).texture == UI.tex(Cast.sprite_path("sakura", "smile", "sport")):
+		if c is TextureRect and (c as TextureRect).texture == UI.tex(front_path):
 			move_child(c, get_child_count() - 1)
 	var shade := UI.gradient_rect(Color(0.03, 0.06, 0.15, 0.0), Color(0.03, 0.06, 0.15, 0.85))
 	shade.anchor_top = 0.62 if not portrait else 0.55
@@ -97,9 +111,9 @@ func rebuild() -> void:
 		menu.position = Vector2(60, vs.y - 60 - (items.size() * 64))
 	else:
 		menu.position = Vector2(80, vs.y - 60 - (items.size() * 64))
-	var foot_text := "© 汐風ラリー 制作版 v0.1（3人版）　画像・音楽はAI生成によるオリジナル素材"
+	var foot_text := "© 汐風ラリー 制作版 v0.1（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
 	if portrait:
-		foot_text = "© 汐風ラリー 制作版 v0.1（3人版）／AI生成素材"
+		foot_text = "© 汐風ラリー 制作版 v0.1（%d人版）／AI生成素材" % Cast.HEROINES.size()
 	var foot := UI.label(foot_text, 13 if not portrait else 12, Color(1, 1, 1, 0.55), "medium")
 	foot.anchor_top = 1.0
 	foot.anchor_bottom = 1.0
@@ -128,6 +142,37 @@ func rebuild() -> void:
 	_audio_hint.offset_top = 58 if rank != "" else 26
 	_audio_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_audio_hint)
+
+func _title_cast() -> Array:
+	if Cast.HEROINES.size() <= 4:
+		var base := ["yui", "akane", "sakura", "fuko"]
+		return base.filter(func(x: String) -> bool: return Cast.HEROINES.has(x))
+	var group: Array = GROUPS[_group_index % GROUPS.size()]
+	_group_index += 1
+	var out: Array = []
+	for id: String in group[1]:
+		if Cast.HEROINES.has(id):
+			out.append(id)
+	# グループの実装人数が4未満なら、他の実装済みから補う。
+	for id2: String in Cast.HEROINES:
+		if out.size() >= 4:
+			break
+		if not out.has(id2):
+			out.append(id2)
+	return out.slice(0, 4)
+
+func _slot_ratio(i: int, n: int, portrait: bool) -> float:
+	if portrait:
+		match n:
+			1: return 0.5
+			2: return [0.3, 0.7][i]
+			3: return [0.2, 0.5, 0.8][i]
+			_: return [0.12, 0.37, 0.62, 0.87][mini(i, 3)]
+	match n:
+		1: return 0.62
+		2: return [0.55, 0.72][i]
+		3: return [0.48, 0.61, 0.74][i]
+		_: return [0.45, 0.58, 0.71, 0.84][mini(i, 3)]
 
 func _process(_delta: float) -> void:
 	if _audio_hint != null and is_instance_valid(_audio_hint) and AudioDirector.is_unlocked():

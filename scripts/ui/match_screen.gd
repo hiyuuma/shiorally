@@ -12,6 +12,12 @@ signal _next_sub(auto: bool)
 class TableView extends Control:
 	var ball := Vector2(0.5, 0.5)
 	var trail: Array = []
+	var trail_h: Array = []
+	var ball_h := 0.0
+	var impact := Vector2(0.5, 0.5)
+	var impact_t := 0.0
+	var hit_pos := Vector2(0.5, 0.5)
+	var hit_t := 0.0
 	var flash_side := -1
 	var flash_t := 0.0
 	var side_a_color := Color("5b7fd6")
@@ -19,6 +25,10 @@ class TableView extends Control:
 	func _process(delta: float) -> void:
 		if flash_t > 0.0:
 			flash_t = maxf(0.0, flash_t - delta)
+		if impact_t > 0.0:
+			impact_t = maxf(0.0, impact_t - delta * 2.6)
+		if hit_t > 0.0:
+			hit_t = maxf(0.0, hit_t - delta * 3.8)
 		queue_redraw()
 	func _map(p: Vector2) -> Vector2:
 		var fy := size.y * 0.17
@@ -68,14 +78,29 @@ class TableView extends Control:
 		if flash_t > 0.0 and flash_side >= 0:
 			var half := PackedVector2Array([_map(Vector2(0, 0)), _map(Vector2(0.5, 0)), _map(Vector2(0.5, 1)), _map(Vector2(0, 1))]) if flash_side == 1 else PackedVector2Array([_map(Vector2(0.5, 0)), _map(Vector2(1, 0)), _map(Vector2(1, 1)), _map(Vector2(0.5, 1))])
 			draw_colored_polygon(half, Color(1, 0.85, 0.3, 0.2 * flash_t))
-		# ボールと軌跡
+		# 着弾の波紋
+		if impact_t > 0.0:
+			var ip := _map(impact)
+			var k := 1.0 - impact_t
+			draw_arc(ip, 8.0 + k * 28.0, 0.0, TAU, 32, Color(1, 0.82, 0.38, 0.55 * impact_t), 2.5, true)
+			draw_circle(ip, 4.0 + k * 6.0, Color(1, 0.9, 0.6, 0.18 * impact_t))
+		# ボールと軌跡（高さを影で表現）
 		for i in trail.size():
 			var p: Vector2 = trail[i]
-			draw_circle(_map(p), 2.0 + i, Color(1, 0.75, 0.3, 0.1 * (i + 1)))
+			var th: float = float(trail_h[i]) if i < trail_h.size() else 0.0
+			var tp := _map(p) - Vector2(0, th)
+			draw_circle(tp, 1.8 + i * 0.65, Color(1, 0.76, 0.3, 0.07 * (i + 1)))
 		var bp := _map(ball)
-		draw_circle(bp + Vector2(3, 9), 6.0, Color(0, 0, 0, 0.22))
-		draw_circle(bp, 8.0, Color("ffb347"))
-		draw_circle(bp - Vector2(2, 2), 3.0, Color(1, 1, 1, 0.85))
+		var lift := Vector2(0, ball_h)
+		var shadow_scale := clampf(1.0 - ball_h / 110.0, 0.45, 1.0)
+		draw_circle(bp + Vector2(3, 9), 6.5 * shadow_scale, Color(0, 0, 0, 0.26 * shadow_scale))
+		var on_ball := bp - lift
+		draw_circle(on_ball, 13.0, Color(1, 0.72, 0.26, 0.12))
+		draw_circle(on_ball, 8.0, Color("ffb347"))
+		draw_circle(on_ball - Vector2(2, 2), 3.0, Color(1, 1, 1, 0.9))
+		if hit_t > 0.0:
+			var hp := _map(hit_pos) - Vector2(0, ball_h)
+			draw_arc(hp, 12.0 + (1.0 - hit_t) * 16.0, 0.0, TAU, 24, Color(1, 1, 1, 0.55 * hit_t), 2.0, true)
 		draw_rect(Rect2(Vector2(0, size.y - 4), Vector2(size.x * 0.48, 4)), side_a_color)
 		draw_rect(Rect2(Vector2(size.x * 0.52, size.y - 4), Vector2(size.x * 0.48, 4)), side_b_color)
 
@@ -115,8 +140,16 @@ var team_row: HBoxContainer
 var title_l: Label
 var insight_l: Label
 var banner_layer: Control
+var fx_layer: Control
+var status_l: Label
+var rally_chip: PanelContainer
+var rally_l: Label
 var speed_btn: Button
 var _portrait := false
+var _reduced := false
+var _cutin_active := false
+var _intro_shown := false
+var _stats := {"points": 0, "max_rally": 0, "signatures": 0, "cheers": 0}
 
 func setup(h: Node, a: Dictionary) -> void:
 	host = h
@@ -129,6 +162,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_portrait = UI.portrait(self)
+	_reduced = game.tune("ui.reduced_motion", 0.0) > 0.5
 	_build()
 	host.music("match")
 	if mode == "team":
@@ -150,15 +184,15 @@ func _build() -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
 	var vs := UI.vsize(self)
-	var col := UI.vbox(10)
+	var col := UI.vbox(8)
 	UI.full(col)
 	col.offset_left = 22
 	col.offset_right = -22
-	col.offset_top = 16
-	col.offset_bottom = -16
+	col.offset_top = 10
+	col.offset_bottom = -10
 	add_child(col)
 	var top := UI.hbox(12)
-	title_l = UI.title_label(str(args.get("title", "試合")), 22 if not _portrait else 20, Color.WHITE)
+	title_l = UI.title_label(str(args.get("title", "試合")), 22 if not _portrait else 18, Color.WHITE)
 	top.add_child(title_l)
 	top.add_child(UI.spacer(0, 0, true))
 	speed_btn = UI.ghost_button("速度 ×1", 15, Vector2(96, 36))
@@ -172,15 +206,15 @@ func _build() -> void:
 	col.add_child(team_row)
 	# 得点板
 	var board := PanelContainer.new()
-	board.add_theme_stylebox_override("panel", UI.box(Color(0.04, 0.07, 0.15, 0.85), 22, Color(1, 1, 1, 0.18), 1, true, Vector4(24, 12, 24, 12)))
+	board.add_theme_stylebox_override("panel", UI.box(Color(0.04, 0.07, 0.15, 0.85), 22, Color(1, 1, 1, 0.18), 1, true, Vector4(22, 8, 22, 8)))
 	col.add_child(board)
 	var bh := UI.hbox(18)
 	board.add_child(bh)
 	var la := UI.vbox(2)
 	la.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	la.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	name_a = UI.label("", 22 if not _portrait else 19, Color("a8c4ff"), "bold")
-	serve_a = UI.label("", 13, UI.GOLD, "bold")
+	name_a = UI.label("", 22 if not _portrait else 18, Color("a8c4ff"), "bold")
+	serve_a = UI.label("", 12, UI.GOLD, "bold")
 	la.add_child(name_a)
 	la.add_child(serve_a)
 	bh.add_child(la)
@@ -207,25 +241,28 @@ func _build() -> void:
 	plab.custom_minimum_size = Vector2(50, 0)
 	plab.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	prow.add_child(plab)
-	pts_a = UI.title_label("0", 54 if not _portrait else 46, Color.WHITE)
+	pts_a = UI.title_label("0", 54 if not _portrait else 42, Color.WHITE)
 	var pdash := UI.label("-", 34, Color(1, 1, 1, 0.5), "display")
-	pts_b = UI.title_label("0", 54 if not _portrait else 46, Color.WHITE)
+	pts_b = UI.title_label("0", 54 if not _portrait else 42, Color.WHITE)
 	for c: Control in [pts_a, pdash, pts_b]:
 		(c as Label).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		prow.add_child(c)
 	center.add_child(prow)
+	status_l = UI.label("", 10, UI.GOLD, "bold")
+	status_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	center.add_child(status_l)
 	var lb := UI.vbox(2)
 	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	name_b = UI.label("", 22 if not _portrait else 19, Color("ffb0b0"), "bold")
+	name_b = UI.label("", 22 if not _portrait else 18, Color("ffb0b0"), "bold")
 	name_b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	serve_b = UI.label("", 13, UI.GOLD, "bold")
+	serve_b = UI.label("", 12, UI.GOLD, "bold")
 	serve_b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	lb.add_child(name_b)
 	lb.add_child(serve_b)
 	bh.add_child(lb)
 	# 中央：台＋実況
-	var mid := UI.hbox(14) if not _portrait else UI.vbox(10)
+	var mid := UI.hbox(14) if not _portrait else UI.vbox(7)
 	mid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(mid)
 	table = TableView.new()
@@ -234,13 +271,21 @@ func _build() -> void:
 	table.size_flags_stretch_ratio = 1.4
 	table.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mid.add_child(table)
+	rally_chip = PanelContainer.new()
+	rally_chip.add_theme_stylebox_override("panel", UI.box(Color(0.02, 0.05, 0.1, 0.62), 12, Color(1, 1, 1, 0.22), 1, false, Vector4(9, 3, 9, 4)))
+	rally_chip.position = Vector2(12, 12)
+	rally_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rally_chip.visible = false
+	rally_l = UI.label("", 12, Color.WHITE, "bold")
+	rally_chip.add_child(rally_l)
+	table.add_child(rally_chip)
 	var fp := PanelContainer.new()
 	fp.add_theme_stylebox_override("panel", UI.box(Color(0.04, 0.07, 0.15, 0.7), 18, Color(1, 1, 1, 0.12), 1, false, Vector4(16, 12, 16, 12)))
 	fp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if _portrait:
 		fp.size_flags_vertical = Control.SIZE_FILL
-		fp.custom_minimum_size = Vector2(0, 270)
+		fp.custom_minimum_size = Vector2(0, clampf(vs.y * 0.26, 175.0, 220.0))
 	mid.add_child(fp)
 	var fv := UI.vbox(8)
 	fp.add_child(fv)
@@ -248,31 +293,36 @@ func _build() -> void:
 	feed = UI.vbox(4)
 	feed.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	fv.add_child(feed)
-	insight_l = UI.wrap_label("", 14, Color("d7c8ff"), "medium")
+	insight_l = UI.wrap_label("", 13 if _portrait else 14, Color("d7c8ff"), "medium")
 	fv.add_child(insight_l)
 	# 指示バー
 	var cmd := PanelContainer.new()
-	cmd.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.9), 24, Color.WHITE, 1, true, Vector4(18, 12, 18, 12)))
+	cmd.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.9), 24, Color.WHITE, 1, true, Vector4(14, 7, 14, 7)))
 	col.add_child(cmd)
-	var cv := UI.vbox(8) if _portrait else UI.hbox(14)
+	var cv := UI.vbox(4) if _portrait else UI.hbox(14)
 	cmd.add_child(cv)
 	var cpb := UI.vbox(2)
-	cpb.add_child(UI.label("声援", 13, UI.INK_SOFT, "bold"))
+	cpb.add_child(UI.label("声援", 11, UI.INK_SOFT, "bold"))
 	cp_row = UI.hbox(5)
 	cpb.add_child(cp_row)
 	cv.add_child(cpb)
-	var g := UI.grid(3 if _portrait else 6, 8, 8)
+	var g := UI.grid(3 if _portrait else 6, 7, 7)
 	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cv.add_child(g)
 	cmd_row = g
+	var cmd_h := clampf(vs.y * 0.052, 44.0, 50.0) if _portrait else 58.0
 	for spec: Array in [["attack", "攻めていこう", "1CP・攻撃↑", UI.CORAL], ["defend", "一本粘ろう", "1CP・守備↑", UI.SEA], ["calm", "落ち着いて", "1CP・流れを切る", UI.MINT],
 			["sig_sakura", "桜花の先手", "2CP・奥義", Cast.color_of("sakura")], ["sig_fuko", "見える一手", "2CP・奥義", Cast.color_of("fuko")], ["timeout", "タイムアウト", "1試合1回", UI.INK_SOFT]]:
-		var b := UI.soft_button("%s\n%s" % [spec[1], spec[2]], 15, Vector2(0, 58), spec[3], 18)
+		var b := UI.soft_button("%s\n%s" % [spec[1], spec[2]], 13 if _portrait else 15, Vector2(0, cmd_h), spec[3], 18)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var k: String = spec[0]
 		b.pressed.connect(func() -> void: _command(k))
 		g.add_child(b)
 		cheer_btns[k] = b
+	fx_layer = Control.new()
+	UI.full(fx_layer)
+	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fx_layer)
 	banner_layer = Control.new()
 	UI.full(banner_layer)
 	banner_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -315,9 +365,26 @@ func _refresh() -> void:
 	cheer_btns.sig_fuko.disabled = not sim.can_signature("fuko")
 	cheer_btns.timeout.disabled = not sim.can_timeout()
 	insight_l.text = ("楓子：" + sim.tendency_text()) if game.has_met("fuko") else ""
+	status_l.text = _status_text()
+	status_l.add_theme_color_override("font_color", UI.CORAL if sim.game_point_for() >= 0 or sim.is_deuce() else Color(1, 1, 1, 0.42))
+
+func _side_label(i: int) -> String:
+	if i == 0:
+		return "汐風"
+	return Tour.school_short(game, str(sim.b.school))
+
+func _status_text() -> String:
+	if sim.is_deuce():
+		return "DEUCE"
+	var gp: int = sim.game_point_for()
+	if gp >= 0:
+		if int(sim.games[gp]) >= 2:
+			return "MATCH POINT  %s" % _side_label(gp)
+		return "GAME POINT  %s" % _side_label(gp)
+	return "第%dゲーム" % (int(sim.games[0]) + int(sim.games[1]) + 1)
 
 func _feed(text: String, color: Color = Color(0.9, 0.93, 1.0)) -> void:
-	var l := UI.wrap_label(text, 16, color, "medium")
+	var l := UI.wrap_label(text, 15 if _portrait else 16, color, "medium")
 	feed.add_child(l)
 	UI.fade_in(l, 0.15)
 	while feed.get_child_count() > (5 if not _portrait else 3):
@@ -335,65 +402,131 @@ func _command(k: String) -> void:
 			if msg != "":
 				host.sfx("confirm")
 				_feed("一毅　" + msg, UI.GOLD)
+				_stats["cheers"] += 1
 		"sig_sakura":
 			msg = sim.signature("sakura")
 			if msg != "":
-				_cutin("sakura", msg)
+				_stats["signatures"] += 1
+				await _cutin("sakura", msg)
 		"sig_fuko":
 			msg = sim.signature("fuko")
 			if msg != "":
-				_cutin("fuko", msg)
+				_stats["signatures"] += 1
+				await _cutin("fuko", msg)
 				_feed("楓子　" + sim.tendency_text(), Color("d7c8ff"))
 		"timeout":
 			msg = sim.timeout()
 			if msg != "":
 				host.sfx("notify")
 				_feed("汐風ベンチ、タイムアウト。呼吸を整える。", UI.GOLD)
+				_stats["cheers"] += 1
 	if msg == "":
 		host.sfx("invalid")
 	_refresh()
 
 func _cutin(h: String, skill: String) -> void:
+	_cutin_active = true
 	host.sfx("skill")
+	if fx_layer != null and is_instance_valid(fx_layer):
+		for c in fx_layer.get_children():
+			c.queue_free()
+	if rally_chip != null:
+		rally_chip.visible = false
 	var layer := Control.new()
 	UI.full(layer)
-	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	banner_layer.add_child(layer)
 	var vs := UI.vsize(self)
-	var band := ColorRect.new()
-	band.color = Color(Cast.color_of(h), 0.88)
-	band.position = Vector2(0, vs.y * 0.32)
-	band.size = Vector2(vs.x, vs.y * 0.3)
-	layer.add_child(band)
+	var accent := Cast.color_of(h)
+	var dim := ColorRect.new()
+	dim.color = Color(0.02, 0.03, 0.08, 0.82)
+	UI.full(dim)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(dim)
+	var content := Control.new()
+	UI.full(content)
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(content)
+	# 斜めの帯と集中線
+	var band := Polygon2D.new()
+	band.polygon = PackedVector2Array([Vector2(-vs.x * 0.12, vs.y * 0.18), Vector2(vs.x * 1.12, vs.y * 0.09),
+		Vector2(vs.x * 1.12, vs.y * 0.82), Vector2(-vs.x * 0.12, vs.y * 0.91)])
+	band.color = Color(accent, 0.94)
+	content.add_child(band)
+	var stripe := Polygon2D.new()
+	stripe.polygon = PackedVector2Array([Vector2(-vs.x * 0.12, vs.y * 0.20), Vector2(vs.x * 1.12, vs.y * 0.11),
+		Vector2(vs.x * 1.12, vs.y * 0.18), Vector2(-vs.x * 0.12, vs.y * 0.27)])
+	stripe.color = Color(1, 1, 1, 0.16)
+	content.add_child(stripe)
+	for i in 7:
+		var yy := vs.y * (0.22 + i * 0.095)
+		var line := Polygon2D.new()
+		line.polygon = PackedVector2Array([Vector2(-vs.x * 0.1, yy), Vector2(vs.x * 1.1, yy - vs.y * 0.06),
+			Vector2(vs.x * 1.1, yy - vs.y * 0.058), Vector2(-vs.x * 0.1, yy + 1.5)])
+		line.color = Color(1, 1, 1, 0.05 + (i % 3) * 0.025)
+		content.add_child(line)
+	# 立ち絵
 	var sp := TextureRect.new()
 	sp.texture = UI.tex(Cast.sprite_path(h, "focus", "sport"))
+	if sp.texture == null:
+		sp.texture = UI.tex(Cast.sprite_path(h, "focus", "uniform"))
 	sp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	sp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	sp.position = Vector2(vs.x * 0.08, vs.y * 0.32)
-	sp.size = Vector2(vs.x * 0.36, vs.y * 0.3)
+	sp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	sp.position = Vector2(vs.x * 0.02, vs.y * (0.10 if not _portrait else 0.08))
+	sp.size = Vector2(vs.x * (0.42 if not _portrait else 0.40), vs.y * 0.8)
 	sp.clip_contents = true
-	layer.add_child(sp)
-	if sp.texture != null:
-		var at := AtlasTexture.new()
-		at.atlas = sp.texture
-		var tw0: float = sp.texture.get_width()
-		at.region = Rect2(0, 0, tw0, tw0 * 0.6)
-		sp.texture = at
-	var l := UI.shadowed(UI.title_label(skill, 52 if not _portrait else 40, Color.WHITE), Color(0, 0, 0, 0.5), Vector2(0, 3))
-	l.position = Vector2(vs.x * 0.46, vs.y * 0.4)
-	layer.add_child(l)
-	var sub := UI.label("SIGNATURE", 18, Color(1, 1, 1, 0.75), "bold")
-	sub.position = Vector2(vs.x * 0.46, vs.y * 0.36)
-	layer.add_child(sub)
-	layer.position.x = -vs.x * 0.3
+	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(sp)
+	var glow := ColorRect.new()
+	glow.color = Color(1, 1, 1, 0.10)
+	glow.position = Vector2(vs.x * 0.02, vs.y * 0.14)
+	glow.size = Vector2(vs.x * 0.40, 3)
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(glow)
+	# テキスト
+	var tag := UI.label("SIGNATURE PLAY", 14, Color(1, 1, 1, 0.72), "bold")
+	tag.position = Vector2(vs.x * (0.48 if not _portrait else 0.46), vs.y * 0.25)
+	content.add_child(tag)
+	var nm := UI.label(Cast.display_name(h), 18, Color(1, 1, 1, 0.86), "bold")
+	nm.position = Vector2(vs.x * (0.48 if not _portrait else 0.46), vs.y * 0.30)
+	content.add_child(nm)
+	var l := UI.shadowed(UI.title_label(skill, 52 if not _portrait else 34, Color.WHITE), Color(0, 0, 0, 0.42), Vector2(0, 3))
+	l.position = Vector2(vs.x * (0.48 if not _portrait else 0.46), vs.y * 0.36)
+	l.size = Vector2(vs.x * (0.48 if not _portrait else 0.50), 90)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(l)
+	var rule := ColorRect.new()
+	rule.color = Color(1, 1, 1, 0.72)
+	rule.position = Vector2(vs.x * (0.48 if not _portrait else 0.46), vs.y * 0.51)
+	rule.size = Vector2(vs.x * (0.34 if not _portrait else 0.40), 2)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(rule)
+	var hint := UI.label("ここで、流れを変える。", 16, Color(1, 1, 1, 0.78), "medium")
+	hint.position = Vector2(vs.x * (0.48 if not _portrait else 0.46), vs.y * 0.54)
+	content.add_child(hint)
+	content.pivot_offset = vs * 0.5
+	content.position.x = -vs.x * 0.10
+	content.scale = Vector2(0.97, 0.97)
 	layer.modulate.a = 0.0
 	var tw := layer.create_tween()
-	tw.tween_property(layer, "position:x", 0.0, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(layer, "modulate:a", 1.0, 0.18)
-	tw.tween_interval(0.9)
-	tw.tween_property(layer, "modulate:a", 0.0, 0.3)
-	tw.tween_callback(layer.queue_free)
-	_feed("★ %s！" % skill, Cast.color_of(h).lightened(0.4))
+	tw.tween_property(layer, "modulate:a", 1.0, 0.16)
+	tw.parallel().tween_property(content, "position:x", 0.0, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(content, "scale", Vector2.ONE, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if not _reduced:
+		var flash := ColorRect.new()
+		flash.color = Color(1, 1, 1, 0.0)
+		UI.full(flash)
+		flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(flash)
+		var ft := flash.create_tween()
+		ft.tween_property(flash, "color:a", 0.42, 0.08)
+		ft.tween_property(flash, "color:a", 0.0, 0.24)
+	tw.tween_interval(1.15 if not _reduced else 0.8)
+	tw.tween_property(layer, "modulate:a", 0.0, 0.28)
+	await tw.finished
+	layer.queue_free()
+	_cutin_active = false
+	_feed("★ %s！" % skill, accent.lightened(0.4))
 
 func _banner(text: String, sub: String = "", color: Color = UI.SEA) -> void:
 	var p := PanelContainer.new()
@@ -425,25 +558,37 @@ func _banner(text: String, sub: String = "", color: Color = UI.SEA) -> void:
 
 # ================================================================ 1試合
 func _play_sim() -> int:
+	_stats = {"points": 0, "max_rally": 0, "signatures": 0, "cheers": 0, "won": 0, "lost": 0}
 	_refresh()
+	if not _intro_shown:
+		_intro_shown = true
+		_banner("MATCH START", "%s  vs  %s" % ["・".join(sim.a.names), "・".join(sim.b.names)], UI.SEA)
+		await get_tree().create_timer(1.0).timeout
 	_feed("試合開始。%s のサーブから。" % ("汐風" if sim.server == 0 else "相手"), Color(1, 1, 1, 0.7))
 	_playing = true
 	while not sim.finished:
 		if not is_inside_tree():
 			return 0
+		while _cutin_active and not sim.finished:
+			await get_tree().process_frame
 		if _auto:
 			sim.auto_cheer = true
 			sim.play_out()
 			break
 		var wait := 1.15 / _speed
 		await get_tree().create_timer(wait * 0.55).timeout
+		while _cutin_active and not sim.finished:
+			await get_tree().process_frame
 		var ev: Dictionary = sim.step()
-		await _animate_point(ev)
+		var hits: int = await _animate_point(ev)
+		_stats["points"] += 1
+		_stats["max_rally"] = maxi(int(_stats["max_rally"]), hits)
+		_show_point_fx(ev, hits)
 		if str(ev.note) != "":
 			_feed(str(ev.note), Color("ffc9a0"))
 		var who := "汐風" if int(ev.winner) == 0 else Tour.school_short(game, str(sim.b.school))
 		var server_name := "・".join((sim.a if int(ev.server) == 0 else sim.b).names)
-		_feed("%s → %s、%sの得点" % [server_name + "のサーブ", str(ev.text), who], Color("a8c4ff") if int(ev.winner) == 0 else Color("ffb0b0"))
+		_feed("%s → %s、%sの得点（%d球）" % [server_name + "のサーブ", str(ev.text), who, hits], Color("a8c4ff") if int(ev.winner) == 0 else Color("ffb0b0"))
 		host.sfx("point" if int(ev.winner) == 0 else "hit")
 		if sim.is_close() and not _close_music:
 			_close_music = true
@@ -451,7 +596,7 @@ func _play_sim() -> int:
 		if bool(ev.get("game_end", false)):
 			var gs: Array = ev.game_score
 			host.sfx("game")
-			_banner("ゲーム %s" % ("汐風" if gs[0] > gs[1] else "相手"), "%d - %d" % [gs[0], gs[1]], UI.SEA if gs[0] > gs[1] else UI.CORAL)
+			_banner("GAME  %s" % ("汐風" if gs[0] > gs[1] else "相手"), "%d - %d" % [gs[0], gs[1]], UI.SEA if gs[0] > gs[1] else UI.CORAL)
 			_refresh()
 			pts_a.text = str(gs[0])
 			pts_b.text = str(gs[1])
@@ -459,33 +604,97 @@ func _play_sim() -> int:
 		_refresh()
 		await get_tree().create_timer(wait * 0.45).timeout
 	_playing = false
+	if rally_chip != null:
+		rally_chip.visible = false
 	_refresh()
 	if _close_music:
 		_close_music = false
 		host.music("match")
 	return int(sim.winner)
 
-func _animate_point(ev: Dictionary) -> void:
+func _ball_arc(t: float, from: Vector2, to: Vector2, arc: float) -> void:
+	if not is_instance_valid(table):
+		return
+	table.ball = from.lerp(to, t)
+	table.ball_h = sin(t * PI) * arc
+
+func _show_point_fx(ev: Dictionary, hits: int) -> void:
+	var w := int(ev.winner)
+	var accent := UI.SEA if w == 0 else UI.CORAL
+	_pulse_label(pts_a if w == 0 else pts_b)
+	_spawn_point_pop(w, "+1", accent)
+	if w == 0:
+		_stats["won"] += 1
+	else:
+		_stats["lost"] += 1
+	if bool(ev.get("game_end", false)):
+		_pulse_label(games_a if w == 0 else games_b)
+
+func _pulse_label(l: Label) -> void:
+	if l == null or not is_instance_valid(l):
+		return
+	l.pivot_offset = l.size * 0.5
+	l.scale = Vector2(1.24, 1.24)
+	l.modulate = Color(1.25, 1.12, 0.82, 1.0)
+	var tw := l.create_tween().set_parallel(true)
+	tw.tween_property(l, "scale", Vector2.ONE, 0.30).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "modulate", Color.WHITE, 0.34)
+
+func _spawn_point_pop(side: int, text: String, color: Color) -> void:
+	if fx_layer == null or not is_instance_valid(fx_layer):
+		return
+	var rect := table.get_global_rect()
+	var point := rect.position + Vector2(rect.size.x * (0.30 if side == 0 else 0.70), 18)
+	var local := fx_layer.get_global_transform().affine_inverse() * point
+	var l := UI.shadowed(UI.title_label(text, 26, color), Color(0, 0, 0, 0.42), Vector2(0, 2))
+	l.position = local - Vector2(18, 30)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx_layer.add_child(l)
+	l.modulate.a = 0.0
+	var tw := l.create_tween()
+	tw.tween_property(l, "position:y", l.position.y - 28, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(l, "modulate:a", 1.0, 0.08)
+	tw.tween_property(l, "modulate:a", 0.0, 0.18)
+	tw.tween_callback(l.queue_free)
+
+func _animate_point(ev: Dictionary) -> int:
 	var srv := int(ev.server)
 	var w := int(ev.winner)
-	var hits := 2 + (randi() % 4)
+	var hits := 2 + (randi() % 5)
 	var x_from := 0.05 if srv == 0 else 0.95
 	table.trail.clear()
+	table.trail_h.clear()
 	table.ball = Vector2(x_from, randf_range(0.2, 0.8))
-	var dur := 0.12 / _speed
+	table.ball_h = 0.0
+	rally_chip.visible = true
+	var dur := (0.11 if not _reduced else 0.08) / _speed
 	for i in hits:
 		var to_b := (i % 2 == 0) == (srv == 0)
 		var target := Vector2(randf_range(0.6, 0.95) if to_b else randf_range(0.05, 0.4), randf_range(0.12, 0.88))
 		if i == hits - 1:
 			target.x = randf_range(0.6, 0.98) if w == 0 else randf_range(0.02, 0.4)
+		var from := table.ball
+		var arc := randf_range(22.0, 44.0) * (1.0 if not _reduced else 0.45)
+		rally_l.text = "RALLY  %d" % (i + 1)
 		var tw := create_tween()
-		tw.tween_property(table, "ball", target, dur)
+		tw.tween_method(_ball_arc.bind(from, target, arc), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		await tw.finished
-		table.trail.append(target)
-		if table.trail.size() > 4:
+		table.ball_h = 0.0
+		table.hit_pos = target
+		table.hit_t = 1.0
+		for j in 2:
+			var tt := 0.52 + j * 0.18
+			table.trail.append(from.lerp(target, tt))
+			table.trail_h.append(sin(tt * PI) * arc)
+		if table.trail.size() > 7:
 			table.trail.pop_front()
+		if table.trail_h.size() > 7:
+			table.trail_h.pop_front()
 	table.flash_side = w
 	table.flash_t = 1.0
+	table.impact = table.ball
+	table.impact_t = 1.0
+	return hits
 
 func _single_loop() -> void:
 	if bool(args.get("tutorial", false)):
@@ -505,7 +714,10 @@ func _tutorial() -> void:
 	await dlg.chosen
 
 func _result_card(won: bool, score: String) -> void:
-	var dlg: Control = host.open_screen("res://scripts/ui/confirm_dialog.gd", {"title": "試合結果", "body": "%s\n%s　%s" % ["・".join(sim.a.names) + " vs " + "・".join(sim.b.names), "勝利" if won else "敗戦", score], "options": ["次へ"]})
+	var body := "%s\n%s　%s\n\n最大ラリー　%d球\n奥義　%d回　　声援　%d回\n獲得ポイント　%d - %d" % [
+		"・".join(sim.a.names) + " vs " + "・".join(sim.b.names), "勝利" if won else "敗戦", score,
+		int(_stats["max_rally"]), int(_stats["signatures"]), int(_stats["cheers"]), int(_stats["won"]), int(_stats["lost"])]
+	var dlg: Control = host.open_screen("res://scripts/ui/confirm_dialog.gd", {"title": "試合結果", "body": body, "options": ["次へ"]})
 	await dlg.chosen
 
 # ================================================================ 団体戦

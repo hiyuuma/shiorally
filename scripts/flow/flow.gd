@@ -116,7 +116,10 @@ func _morning() -> void:
 	if d == Cal.day_of(9, 1):
 		game.retire_third_years()
 		game.lineup = {}
-		_note("3年生（澪・めぐみ・琴子）が引退した。新体制のスタート。")
+		var names: Array = []
+		for pid: String in game.THIRD_YEARS:
+			names.append(Cast.display_name(pid))
+		_note("3年生（%s）が引退した。新体制のスタート。" % "・".join(names))
 	if d == Cal.day_of(10, 1) and game.route == "":
 		_note("想いの行き先を決めないまま、季節は秋へ。")
 	var fe := Cal.fixed_event(d)
@@ -226,7 +229,9 @@ func _after_event(ev: String) -> void:
 
 func _chat(h: String) -> void:
 	var hs: Dictionary = game.heroines[h]
-	var lines: Array = Cast.CHAT[h]
+	var lines: Array = Cast.chat_lines(h)
+	if lines.is_empty():
+		return
 	var i := int(hs.get("chat_i", 0)) % lines.size()
 	hs.chat_i = i + 1
 	var gain := 2.0 if int(hs.get("chat_day", -9)) != game.day else 0.5
@@ -257,10 +262,34 @@ func _end_day() -> void:
 	game.day += 1
 	game.slot = "morning"
 	game.meta["practiced"] = practiced
+	var gains: Dictionary = {}
+	if practiced:
+		gains = (game.meta.get("last_gains", {}) as Dictionary).duplicate(true)
+	game.meta["pending_report"] = {
+		"label": Cal.date_label(d),
+		"practiced": practiced,
+		"menu": str(game.MENU_JA.get(str(game.plan.main), "")),
+		"sub": str(game.MENU_JA.get(str(game.plan.sub), "")),
+		"intensity": str(game.INTENSITY[str(game.plan.intensity)].ja),
+		"gains": gains,
+		"lines": day_report.duplicate(),
+		"team": int(game.team),
+		"fatigue": _average_fatigue(),
+	}
+
+func _average_fatigue() -> int:
+	var total := 0.0
+	var n := 0
+	for pid: String in game.active_players():
+		total += float(game.players[pid].fatigue)
+		n += 1
+	return int(round(total / maxf(1.0, float(n))))
 
 func _show_day_report() -> void:
 	if hub != null and is_instance_valid(hub) and main.current_screen == hub:
-		await hub.show_day_transition()
+		var snap: Dictionary = game.meta.get("pending_report", {})
+		await hub.show_day_transition(snap)
+		game.meta.erase("pending_report")
 
 # ================================================================ 合同練習（4/19）
 func _joint_practice() -> void:

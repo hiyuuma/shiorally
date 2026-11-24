@@ -17,6 +17,10 @@ var partner := "sakura"
 var _mode := "top"
 var _portrait := false
 var _busy := false
+var _reduced := false
+var _short := false
+var _report_checked := false
+var _school_filter := "shiokaze"
 
 func setup(h: Node, _args: Dictionary) -> void:
 	host = h
@@ -25,11 +29,14 @@ func setup(h: Node, _args: Dictionary) -> void:
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	rebuild()
+	call_deferred("_maybe_show_pending_report")
 
 func rebuild() -> void:
 	for c in get_children():
 		c.queue_free()
 	_portrait = UI.portrait(self)
+	_short = false
+	_reduced = game.tune("ui.reduced_motion", 0.0) > 0.5
 	_mode = "top"
 	_pick_partner()
 	root = Control.new()
@@ -68,18 +75,36 @@ func _pick_partner() -> void:
 	var rh: String = game.route_heroine()
 	if rh != "":
 		partner = rh
-		if rh == "akane" and not bool(game.availability("akane").ok):
-			partner = "akane" if game.slot == "night" else "sakura"
+		if not bool(game.availability(rh).ok):
+			partner = rh if game.slot == "night" else "sakura"
 		return
-	var opts: Array = ["sakura", "fuko"]
-	if bool(game.availability("akane").ok) and game.has_met("akane"):
-		opts.append("akane")
+	var opts: Array = []
+	for hid: String in Cast.targets_for_school(_school_filter, true):
+		if bool(game.availability(hid).ok) and game.has_met(hid):
+			opts.append(hid)
+	if opts.is_empty():
+		for hid2: String in Cast.HEROINES:
+			if bool(game.availability(hid2).ok) and game.has_met(hid2):
+				opts.append(hid2)
+	if opts.is_empty():
+		opts = ["sakura"]
 	partner = str(opts[(game.day + (1 if game.slot == "main2" else 0)) % opts.size()])
 
 func _partner_outfit() -> String:
 	if game.slot == "night" or Cal.is_holiday(game.day) and game.slot == "main2":
 		return "uniform"
-	return "sport" if partner != "akane" else ("sport" if Cal.is_camp(game.day) else "uniform")
+	if partner == "akane" and not Cal.is_camp(game.day):
+		return "uniform"
+	return "sport"
+
+func _partner_expr() -> String:
+	if game.route_heroine() == partner:
+		return "shy" if game.route_mode() == "r" else "smile"
+	if _has_event(partner):
+		return "smile"
+	if game.bond(partner) >= 55.0:
+		return "smile"
+	return "normal"
 
 func _build_bg() -> void:
 	var img := UI.image("res://assets/backgrounds/%s.webp" % _bg_id())
@@ -90,7 +115,9 @@ func _build_bg() -> void:
 	root.add_child(veil)
 	var vs := UI.vsize(self)
 	var sp := TextureRect.new()
-	sp.texture = UI.tex(Cast.sprite_path(partner, "normal", _partner_outfit()))
+	sp.texture = UI.tex(Cast.sprite_path(partner, _partner_expr(), _partner_outfit()))
+	if sp.texture == null:
+		sp.texture = UI.tex(Cast.sprite_path(partner, "normal", _partner_outfit()))
 	sp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	sp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -109,6 +136,7 @@ func _build_bg() -> void:
 	var tw := sp.create_tween().set_parallel(true)
 	tw.tween_property(sp, "position", target, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(sp, "modulate:a", 1.0, 0.4)
+	tw.chain().tween_callback(func() -> void: _start_idle_bob(sp, target))
 	# 吹き出し
 	var bub := PanelContainer.new()
 	bub.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.92), 22, Color(Cast.color_of(partner), 0.6), 2, true, Vector4(18, 10, 18, 12)))
@@ -132,9 +160,20 @@ func _build_bg() -> void:
 	bub.custom_minimum_size = Vector2(320, 0)
 	bub.reset_size.call_deferred()
 	UI.fade_in(bub, 0.35, 0.3)
+	bubble_label.visible_ratio = 0.0
+	var btw := bubble_label.create_tween()
+	btw.tween_interval(0.45)
+	btw.tween_property(bubble_label, "visible_ratio", 1.0, 0.55)
+
+func _start_idle_bob(sp: TextureRect, target: Vector2) -> void:
+	if _reduced or not is_instance_valid(sp):
+		return
+	var tw := sp.create_tween().set_loops()
+	tw.tween_property(sp, "position:y", target.y - 5.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(sp, "position:y", target.y, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _idle_line() -> String:
-	var lines: Array = Cast.CHAT[partner]
+	var lines: Array = Cast.chat_lines(partner)
 	return str(lines[(game.day * 3 + partner.length()) % lines.size()][1])
 
 # ================================================================ レイアウト
@@ -168,6 +207,8 @@ func _build_landscape() -> void:
 
 func _build_portrait() -> void:
 	var vs := UI.vsize(self)
+	# UIは480×939の仮想座標で組まれるため、実機の低い画面では939前後で判定する。
+	_short = vs.y < 980.0
 	var top := UI.vbox(10)
 	top.position = Vector2(18, 18)
 	top.custom_minimum_size = Vector2(vs.x - 36, 0)
@@ -176,11 +217,12 @@ func _build_portrait() -> void:
 	row.add_child(_date_card())
 	top.add_child(row)
 	top.add_child(_relation_cards(true))
+	top.size.x = vs.x - 36
 	var sheet := PanelContainer.new()
 	sheet.add_theme_stylebox_override("panel", UI.glass(28, Vector4(22, 18, 22, 16), 0.95))
 	# 縦画面は 0.36 に固定し、端末の高さが変わっても吹き出しと重ならないようにする。
 	var sh := vs.y * 0.36
-	sheet.position = Vector2(14, vs.y - sh - 150)
+	sheet.position = Vector2(14, vs.y - sh - (140 if _short else 150))
 	sheet.size = Vector2(vs.x - 28, sh)
 	sheet.custom_minimum_size = Vector2(vs.x - 28, sh)
 	root.add_child(sheet)
@@ -189,7 +231,7 @@ func _build_portrait() -> void:
 	sscroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sscroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sheet.add_child(sscroll)
-	cmd_box = UI.vbox(4 if _portrait else 10)
+	cmd_box = UI.vbox((3 if _short else 4) if _portrait else 10)
 	cmd_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sscroll.add_child(cmd_box)
 	var bar := _menu_bar(true)
@@ -239,46 +281,165 @@ func _date_card() -> Control:
 	return p
 
 func _relation_cards(compact: bool = false) -> Control:
-	var box := UI.hbox(8) if compact else UI.vbox(8)
-	for hid: String in Cast.HEROINES:
-		var met: bool = game.has_met(hid)
-		var p := PanelContainer.new()
-		var accent: Color = Cast.color_of(hid)
-		var is_route: bool = game.route_heroine() == hid
-		p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.82), 20, accent if is_route else Color(1, 1, 1, 0.9), 2 if is_route else 1, true, Vector4(10, 8, 14, 8)))
-		if compact:
-			p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var h := UI.hbox(10)
-		p.add_child(h)
-		h.add_child(UI.face(hid, 46 if not compact else 40, accent))
-		var v := UI.vbox(2)
-		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var nm := UI.hbox(6)
-		nm.add_child(UI.label(Cast.display_name(hid) if met else "？？？", 17, UI.INK, "bold"))
-		if is_route:
-			nm.add_child(UI.chip("恋" if game.route_mode() == "r" else "友", accent, 12))
-		if met and _has_event(hid):
-			nm.add_child(UI.chip("EVENT", UI.CORAL, 11))
-		v.add_child(nm)
+	var panel := UI.vbox(6)
+	# 学校タブ。実装済みの対象がいる学校だけを出す（F0では汐風・夕凪）。
+	var tab_scroll := ScrollContainer.new()
+	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tab_scroll.custom_minimum_size = Vector2(0, 32)
+	tab_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var tabs := UI.hbox(4)
+	for school: String in Cast.SCHOOL_ORDER:
+		var ids: Array = Cast.targets_for_school(school, true)
+		if ids.is_empty():
+			continue
+		tabs.add_child(_school_tab(school, ids.size(), school == _school_filter))
+	tab_scroll.add_child(tabs)
+	panel.add_child(tab_scroll)
+	var shown: Array = Cast.targets_for_school(_school_filter, true)
+	if shown.is_empty():
+		for school2: String in Cast.SCHOOL_ORDER:
+			shown = Cast.targets_for_school(school2, true)
+			if not shown.is_empty():
+				break
+	if compact:
+		var hscroll := ScrollContainer.new()
+		hscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		hscroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		hscroll.custom_minimum_size = Vector2(0, 72)
+		hscroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var row := UI.hbox(6)
+		for hid: String in shown:
+			row.add_child(_relation_card(hid, true))
+		hscroll.add_child(row)
+		panel.add_child(hscroll)
+	else:
+		var list := UI.vbox(6)
+		for hid2: String in shown:
+			list.add_child(_relation_card(hid2, false))
+		var scroll := UI.scroll(list)
+		# 横画面では下端のメニューバーまで余白があるため、高さに応じて4枚前後を見せる。
+		scroll.custom_minimum_size = Vector2(0, 420 if UI.vsize(self).y >= 650 else 320)
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		panel.add_child(scroll)
+	return panel
+
+func _school_tab(school: String, count: int, active: bool) -> Button:
+	var first: Array = Cast.targets_for_school(school, true)
+	var accent: Color = Cast.color_of(str(first[0])) if not first.is_empty() else UI.SEA_DEEP
+	var b := UI.soft_button("%s %d" % [str(Cast.SCHOOL_LABELS.get(school, school)), count], 12, Vector2(0, 30), accent)
+	if active:
+		b.add_theme_stylebox_override("normal", UI.box(accent, 15, accent.lightened(0.25), 1, false, Vector4(12, 3, 12, 4)))
+		b.add_theme_stylebox_override("hover", UI.box(accent.lightened(0.08), 15, Color.WHITE, 1, true, Vector4(12, 3, 12, 4)))
+		b.add_theme_color_override("font_color", Color.WHITE)
+		b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.pressed.connect(func() -> void:
+		if _school_filter == school:
+			return
+		host.sfx("confirm")
+		_school_filter = school
+		rebuild())
+	return b
+
+func _relation_card(hid: String, compact: bool) -> Control:
+	var met: bool = game.has_met(hid)
+	var accent: Color = Cast.color_of(hid)
+	var is_route: bool = game.route_heroine() == hid
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.90), 18,
+		accent if is_route else Color(1, 1, 1, 0.95), 2 if is_route else 1, true,
+		Vector4(7, 6, 7, 7) if compact else Vector4(9, 7, 10, 8)))
+	if compact:
+		p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		p.custom_minimum_size = Vector2(118, 0)
+	var v := UI.vbox(3)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.add_child(v)
+	var top_line := ColorRect.new()
+	top_line.color = accent if met else Color(0.75, 0.78, 0.84)
+	top_line.custom_minimum_size = Vector2(0, 3)
+	top_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(top_line)
+	if compact:
+		# 縦画面では学校ごとに横スクロールし、立ち絵の顔を隠さない高さに抑える。
+		var ch := UI.hbox(4)
+		ch.add_child(UI.face(hid, 26, accent))
+		var cm := UI.vbox(1)
+		cm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cm.add_child(UI.label(Cast.display_name(hid) if met else "？", 12, UI.INK, "bold"))
 		if met:
-			v.add_child(UI.hearts(game.bond(hid), UI.CORAL, 14 if not compact else 12))
-			if not compact:
-				var tr := UI.hbox(6)
-				tr.add_child(UI.label("信頼", 12, UI.INK_FAINT, "medium"))
-				tr.add_child(UI.bar(game.trust(hid), 100, UI.SEA, 6, 120))
-				v.add_child(tr)
+			var cs := UI.hbox(3)
+			cs.add_child(UI.label("♥%d" % int(game.bond(hid)), 8, UI.CORAL, "bold"))
+			cs.add_child(UI.label("信%d" % int(game.trust(hid)), 8, UI.SEA, "bold"))
+			cm.add_child(cs)
 		else:
-			v.add_child(UI.label("まだ出会っていない", 12, UI.INK_FAINT))
-		h.add_child(v)
-		if not compact:
-			p.custom_minimum_size = Vector2(300, 0)
+			cm.add_child(UI.label("未遭遇", 8, UI.INK_FAINT, "medium"))
+		ch.add_child(cm)
+		v.add_child(ch)
 		p.gui_input.connect(func(e: InputEvent) -> void:
 			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and met:
 				_open("res://scripts/ui/profile_screen.gd", {"id": hid}))
 		p.mouse_filter = Control.MOUSE_FILTER_STOP
 		p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		box.add_child(p)
-	return box
+		return p
+	var h := UI.hbox(7)
+	h.add_child(UI.face(hid, 36 if compact else 44, accent))
+	var mid := UI.vbox(0)
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var nm := UI.hbox(4)
+	nm.add_child(UI.label(Cast.display_name(hid) if met else "？？？", 15 if compact else 17, UI.INK, "bold"))
+	if is_route:
+		nm.add_child(UI.chip("恋" if game.route_mode() == "r" else "友", accent, 9 if compact else 11))
+	if met and _has_event(hid):
+		nm.add_child(UI.label("●", 9 if compact else 11, UI.CORAL, "bold"))
+	mid.add_child(nm)
+	if met:
+		var hb := UI.hbox(3)
+		hb.add_child(UI.hearts(game.bond(hid), UI.CORAL, 10 if compact else 13))
+		hb.add_child(UI.label(str(int(game.bond(hid))), 9 if compact else 11, UI.CORAL, "bold"))
+		mid.add_child(hb)
+	else:
+		mid.add_child(UI.label("まだ出会っていない", 9 if compact else 11, UI.INK_FAINT, "medium"))
+	h.add_child(mid)
+	v.add_child(h)
+	if met:
+		var tr := UI.hbox(4)
+		tr.add_child(UI.label("信頼", 9 if compact else 11, UI.INK_FAINT, "medium"))
+		tr.add_child(UI.bar(game.trust(hid), 100, UI.SEA, 4 if compact else 6))
+		tr.add_child(UI.label(str(int(game.trust(hid))), 9 if compact else 10, UI.INK_SOFT, "bold"))
+		v.add_child(tr)
+		if not compact:
+			var stage := UI.hbox(4)
+			stage.add_child(UI.label(_bond_stage(hid), 11, UI.INK_SOFT, "medium"))
+			if _has_event(hid):
+				stage.add_child(UI.chip("物語", UI.CORAL, 10))
+			v.add_child(stage)
+	if not compact:
+		p.custom_minimum_size = Vector2(300, 0)
+		p.tooltip_text = "タップしてプロフィール"
+	p.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and met:
+			_open("res://scripts/ui/profile_screen.gd", {"id": hid}))
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	p.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	return p
+
+func _bond_stage(hid: String) -> String:
+	if game.flag("couple_" + hid):
+		return "恋人"
+	if game.route_heroine() == hid:
+		return "最高の相棒" if game.route_mode() == "f" else "特別な関係"
+	var b: float = game.bond(hid)
+	var t: float = game.trust(hid)
+	if b >= 70.0:
+		return "かけがえのない存在"
+	if b >= 45.0:
+		return "心を開きはじめた"
+	if t >= 45.0:
+		return "信頼されはじめた"
+	if b >= 20.0:
+		return "仲間としての距離"
+	return "顔見知り"
 
 func _has_event(hid: String) -> bool:
 	if not bool(game.availability(hid).ok):
@@ -331,22 +492,22 @@ func _clear_cmd() -> void:
 func _cmd_header(title: String, sub: String, back: bool) -> void:
 	var h := UI.hbox(8)
 	if back:
-		var b := UI.soft_button("‹ 戻る", 16, Vector2(88, 38))
+		var b := UI.soft_button("‹ 戻る", 15 if _short else 16, Vector2(80 if _short else 88, 34 if _short else 38))
 		b.pressed.connect(func() -> void:
 			host.sfx("cancel")
 			_show_commands())
 		h.add_child(b)
 	var v := UI.vbox(0)
-	v.add_child(UI.title_label(title, 24, UI.INK))
+	v.add_child(UI.title_label(title, 20 if _short else 24, UI.INK))
 	if sub != "":
-		v.add_child(UI.label(sub, 14, UI.INK_FAINT, "medium"))
+		v.add_child(UI.label(sub, 12 if _short else 14, UI.INK_FAINT, "medium"))
 	h.add_child(v)
 	cmd_box.add_child(h)
 	cmd_box.add_child(UI.hsep())
 
 func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enabled: bool = true, badge: String = "", face_id: String = "") -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(0, (46 if _portrait else 62) if desc != "" else (44 if _portrait else 52))
+	b.custom_minimum_size = Vector2(0, ((40 if _short else 46) if _portrait else 62) if desc != "" else ((40 if _short else 44) if _portrait else 52))
 	b.disabled = not enabled
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var pad := Vector4(16, 6, 16, 6)
@@ -376,9 +537,9 @@ func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enable
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(UI.label(title, 19, UI.INK if enabled else UI.INK_FAINT, "bold"))
+	v.add_child(UI.label(title, 17 if _short else 19, UI.INK if enabled else UI.INK_FAINT, "bold"))
 	if desc != "":
-		v.add_child(UI.label(desc, 13, UI.INK_SOFT if enabled else UI.INK_FAINT, "medium"))
+		v.add_child(UI.label(desc, 11 if _short else 13, UI.INK_SOFT if enabled else UI.INK_FAINT, "medium"))
 	h.add_child(v)
 	if badge != "":
 		var c := UI.chip(badge, UI.CORAL, 12)
@@ -423,7 +584,7 @@ func _show_commands() -> void:
 	for hid: String in Cast.HEROINES:
 		if _has_event(hid):
 			ev = true
-	_cmd_button("交流する", "桜・茜・楓子や部員たちと過ごす", UI.CORAL, _show_talk_menu, true, "EVENT" if ev else "")
+	_cmd_button("交流する", "部員や他校の選手と過ごす", UI.CORAL, _show_talk_menu, true, "EVENT" if ev else "")
 	_cmd_button("個別指導", "選手1人の弱点を集中的に伸ばす", Color("f08a3c"), _show_coach_menu)
 	var fuko_ok: bool = game.has_met("fuko")
 	_cmd_button("楓子と分析", "記録を集め、報告を検証し、選手に伝える", UI.VIOLET, _show_analysis_menu, fuko_ok)
@@ -433,15 +594,20 @@ func _show_commands() -> void:
 func _show_talk_menu() -> void:
 	_clear_cmd()
 	_cmd_header("交流する", "誰と過ごす？", true)
-	for hid: String in Cast.HEROINES:
-		var av: Dictionary = game.availability(hid)
-		var desc: String = str(Cast.ROLE_LABEL[hid]) if bool(av.ok) else str(av.why)
-		var ev: String = game.next_event(hid) if bool(av.ok) else ""
-		var badge := "EVENT" if ev != "" else ""
-		var h := hid
-		_cmd_button(Cast.FULL_NAMES[hid], desc, Cast.color_of(hid), func() -> void: _emit("talk", h), bool(av.ok), badge, hid)
-		if game.confession_available(hid) and bool(av.ok):
-			_cmd_button("　%sに想いを伝える" % Cast.display_name(hid), "告白する（好感・信頼が足りないと届かないことも）", UI.CORAL, func() -> void: _confirm_confess(h), true, "告白")
+	for school: String in Cast.SCHOOL_ORDER:
+		var ids: Array = Cast.targets_for_school(school, true)
+		if ids.is_empty():
+			continue
+		cmd_box.add_child(UI.label(str(Cast.SCHOOL_LABELS.get(school, school)), 13, UI.INK_FAINT, "bold"))
+		for hid: String in ids:
+			var av: Dictionary = game.availability(hid)
+			var desc: String = Cast.role_label(hid) if bool(av.ok) else str(av.why)
+			var ev: String = game.next_event(hid) if bool(av.ok) else ""
+			var badge := "EVENT" if ev != "" else ""
+			var h := hid
+			_cmd_button(Cast.full_name(hid), desc, Cast.color_of(hid), func() -> void: _emit("talk", h), bool(av.ok), badge, hid)
+			if game.confession_available(hid) and bool(av.ok):
+				_cmd_button("　%sに想いを伝える" % Cast.display_name(hid), "告白する（好感・信頼が足りないと届かないことも）", UI.CORAL, func() -> void: _confirm_confess(h), true, "告白")
 	_cmd_button("部員たちと話す", "部の雰囲気を良くする", UI.MINT, func() -> void: _emit("talk", "team"))
 
 func _confirm_confess(h: String) -> void:
@@ -579,44 +745,181 @@ func show_chat(h: String, expr: String, line: String, gain: float) -> void:
 	await tw.finished
 	layer.queue_free()
 
-func show_day_transition() -> void:
+func _maybe_show_pending_report() -> void:
+	if _report_checked:
+		return
+	_report_checked = true
+	var snap: Variant = game.meta.get("pending_report", {})
+	if snap is Dictionary and not (snap as Dictionary).is_empty():
+		await show_day_transition(snap)
+		game.meta.erase("pending_report")
+
+func _report_data(snapshot: Dictionary) -> Dictionary:
+	if not snapshot.is_empty():
+		return snapshot
+	var practiced: bool = bool(game.meta.get("practiced", false))
+	return {
+		"label": Cal.date_label(game.day),
+		"practiced": practiced,
+		"menu": str(game.MENU_JA.get(str(game.plan.main), "")),
+		"sub": str(game.MENU_JA.get(str(game.plan.sub), "")),
+		"intensity": str(game.INTENSITY[str(game.plan.intensity)].ja),
+		"gains": game.meta.get("last_gains", {}),
+		"lines": [],
+		"team": int(game.team),
+		"fatigue": _average_fatigue(),
+	}
+
+func _average_fatigue() -> int:
+	var total := 0.0
+	var n := 0
+	for pid: String in game.active_players():
+		total += float(game.players[pid].fatigue)
+		n += 1
+	return int(round(total / maxf(1.0, float(n))))
+
+func _gain_rows(gains: Dictionary) -> Array:
+	var ranked: Array = []
+	for pid: String in gains:
+		var total := 0.0
+		for k: String in gains[pid]:
+			total += float(gains[pid][k])
+		ranked.append([pid, total])
+	ranked.sort_custom(func(a: Array, b: Array) -> bool: return float(a[1]) > float(b[1]))
+	var max_total := 1.0
+	if ranked.size() > 0:
+		max_total = maxf(1.0, float(ranked[0][1]))
+	var rows: Array = []
+	for i in mini(3, ranked.size()):
+		var pid: String = str(ranked[i][0])
+		var total: float = float(ranked[i][1])
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.055), 12, Color(1, 1, 1, 0.10), 1, false, Vector4(10, 6, 10, 7)))
+		var h := UI.hbox(9)
+		h.add_child(UI.face(pid, 30, Color(1, 1, 1, 0.7)))
+		var v := UI.vbox(1)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var top := UI.hbox(6)
+		var pname := str(game.roster.players[pid].short) if game.roster.players.has(pid) else pid
+		top.add_child(UI.label(pname, 14, Color.WHITE, "bold"))
+		top.add_child(UI.label("+%.1f" % total, 13, UI.MINT, "bold"))
+		v.add_child(top)
+		var stats: Array = []
+		for k: String in gains[pid]:
+			stats.append([k, float(gains[pid][k])])
+		stats.sort_custom(func(a: Array, b: Array) -> bool: return float(a[1]) > float(b[1]))
+		var parts: Array = []
+		for j in mini(2, stats.size()):
+			parts.append("%s +%.1f" % [str(game.KEY_JA.get(str(stats[j][0]), str(stats[j][0]))), float(stats[j][1])])
+		if parts.size() > 0:
+			v.add_child(UI.label("　".join(parts), 10, Color(0.78, 0.86, 1.0, 0.78), "medium"))
+		h.add_child(v)
+		var bar := UI.bar(total, max_total, UI.MINT, 4, 54)
+		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(bar)
+		p.add_child(h)
+		rows.append(p)
+	return rows
+
+func show_day_transition(snapshot: Dictionary = {}) -> void:
+	if not is_inside_tree():
+		return
+	game.meta.erase("pending_report")
+	var data := _report_data(snapshot)
+	var vs := UI.vsize(self)
 	var layer := Control.new()
 	UI.full(layer)
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(layer)
 	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.05, 0.12, 0.0)
+	dim.color = Color(0.02, 0.04, 0.10, 0.0)
 	UI.full(dim)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(dim)
-	var v := UI.vbox(10)
-	v.set_anchors_preset(Control.PRESET_CENTER)
-	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	v.grow_vertical = Control.GROW_DIRECTION_BOTH
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	layer.add_child(v)
-	var d := UI.shadowed(UI.title_label(Cal.date_label(game.day), 44, Color.WHITE))
-	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(d)
-	var lines := _practice_summary()
-	for l: String in lines:
-		var lb := UI.label(l, 18, Color(0.88, 0.93, 1.0), "medium")
-		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(lb)
-	v.modulate.a = 0.0
-	var tw := layer.create_tween()
-	tw.tween_property(dim, "color:a", 0.82, 0.25)
-	tw.parallel().tween_property(v, "modulate:a", 1.0, 0.3)
-	var skip := [false]
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UI.box(Color(0.035, 0.06, 0.13, 0.94), 26, Color(1, 1, 1, 0.20), 1, true, Vector4(22, 18, 22, 18)))
+	card.set_anchors_preset(Control.PRESET_CENTER)
+	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card.grow_vertical = Control.GROW_DIRECTION_BOTH
+	card.custom_minimum_size = Vector2(minf(vs.x - 28, 680), 0)
+	layer.add_child(card)
+	var v := UI.vbox(9)
+	card.add_child(v)
+	var head := UI.hbox(12)
+	var dv := UI.vbox(-2)
+	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dv.add_child(UI.label("DAY REPORT", 11, UI.GOLD, "bold"))
+	var date_l := UI.title_label(str(data.get("label", Cal.date_label(game.day))), 32 if not _portrait else 27, Color.WHITE)
+	date_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dv.add_child(date_l)
+	head.add_child(dv)
+	var mood := int(data.get("team", int(game.team)))
+	head.add_child(UI.chip("部の雰囲気 %d" % mood, UI.MINT, 12))
+	v.add_child(head)
+	var rule := ColorRect.new()
+	rule.color = Color(UI.GOLD, 0.7)
+	rule.custom_minimum_size = Vector2(0, 2)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(rule)
+	var practice_row := UI.hbox(6)
+	if bool(data.get("practiced", false)):
+		practice_row.add_child(UI.chip("練習", UI.SEA, 12))
+		var menu := str(data.get("menu", ""))
+		var sub := str(data.get("sub", ""))
+		if menu != "":
+			practice_row.add_child(UI.chip(menu, UI.SEA_DEEP, 12))
+		if sub != "":
+			practice_row.add_child(UI.chip(sub, UI.VIOLET, 12))
+		var inten := str(data.get("intensity", ""))
+		if inten != "":
+			practice_row.add_child(UI.chip(inten, UI.CORAL, 12))
+	else:
+		practice_row.add_child(UI.label("今日は練習なし", 14, Color(0.82, 0.88, 1.0, 0.78), "medium"))
+	v.add_child(practice_row)
+	var gains: Dictionary = data.get("gains", {})
+	if not gains.is_empty():
+		v.add_child(UI.label("成長", 11, Color(1, 1, 1, 0.46), "bold"))
+		for row: Control in _gain_rows(gains):
+			v.add_child(row)
+	var lines: Array = data.get("lines", [])
+	if lines.size() > 0:
+		v.add_child(UI.label("今日の記録", 11, Color(1, 1, 1, 0.46), "bold"))
+		for i in mini(3, lines.size()):
+			var lb := UI.wrap_label("・" + str(lines[i]), 13, Color(0.86, 0.91, 1.0, 0.86), "medium")
+			v.add_child(lb)
+	var foot := UI.hbox(6)
+	foot.add_child(UI.chip("平均疲労 %d" % int(data.get("fatigue", 0)), UI.CORAL if int(data.get("fatigue", 0)) >= 55 else UI.SEA, 11))
+	foot.add_child(UI.spacer(0, 0, true))
+	var close := UI.soft_button("次へ", 15, Vector2(96, 42), UI.SEA, 21)
+	foot.add_child(close)
+	v.add_child(foot)
+	var hint := UI.label("タップでも閉じます", 10, Color(1, 1, 1, 0.36), "medium")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(hint)
+	await get_tree().process_frame
+	if not is_instance_valid(card):
+		return
+	card.pivot_offset = card.size * 0.5
+	card.modulate.a = 0.0
+	if not _reduced:
+		card.scale = Vector2(0.96, 0.96)
+	var closed := [false]
+	close.pressed.connect(func() -> void: closed[0] = true)
 	layer.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed:
-			skip[0] = true)
+		if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
+			closed[0] = true)
+	var tw := layer.create_tween()
+	tw.tween_property(dim, "color:a", 0.86, 0.25)
+	tw.parallel().tween_property(card, "modulate:a", 1.0, 0.30)
+	if not _reduced:
+		tw.parallel().tween_property(card, "scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	host.sfx("notify")
 	var t := 0.0
-	while t < 1.3 and not skip[0]:
+	while t < 3.2 and not closed[0]:
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	var tw2 := layer.create_tween()
-	tw2.tween_property(layer, "modulate:a", 0.0, 0.25)
+	tw2.tween_property(layer, "modulate:a", 0.0, 0.22)
 	await tw2.finished
 	layer.queue_free()
 
