@@ -7752,9 +7752,16 @@
         "sha256": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "size": 21443,
         "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "share/883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce.png",
+        "sha256": "sha256:883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce",
+        "size": 107903,
+        "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:f50ca69e2f9c143674c168a842a348e04d1b7cbc9f34731f6c6398b139a20b5c",
+    "pckSha256": "sha256:8072829627b48d99bb6ad36dbcb4ee945b3c2107b810bbb50bb3344957d8027b",
     "profile": "release",
     "sourceFingerprint": "sha256:8dbed0e5a8ef14e7921804df66295bf132586ff7cf87800315a0d6fb54064859"
   },
@@ -7783,9 +7790,9 @@
       "used": 0
     },
     "exportedHostMedia": {
-      "paths": 3,
+      "paths": 4,
       "uniqueHashes": 3,
-      "unmatchedSourcePaths": 3
+      "unmatchedSourcePaths": 4
     },
     "files": {
       "downloaded": 0,
