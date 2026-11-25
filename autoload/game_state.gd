@@ -232,6 +232,97 @@ func choose_route(h: String, mode: String) -> void:
 	set_flag("route_" + route)
 	heroines[h].last_day = day
 
+## 物語ガイド用。今その相手の物語を進められるか、次に何が必要かを返す。
+## ready=true のときは「会いに行く」でイベント・告白・ルート選択に進める。
+func story_hint(h: String) -> Dictionary:
+	if not has_met(h):
+		return {"ready": false, "label": "未遭遇", "hint": "合同練習や交流で出会う", "kind": "none"}
+	var av: Dictionary = availability(h)
+	var eid: String = next_event(h)
+	if eid != "":
+		if bool(av.ok):
+			return {"ready": true, "label": "物語が進められます", "hint": event_kind_label(eid), "kind": event_kind(eid), "event": eid}
+		return {"ready": false, "label": "今は会えない", "hint": str(av.why), "kind": event_kind(eid), "event": eid}
+	if confession_available(h):
+		return {"ready": bool(av.ok), "label": "告白できます" if bool(av.ok) else "告白期間中", "hint": "11/1〜12/24" if bool(av.ok) else str(av.why), "kind": "confession"}
+	if can_choose_route(h):
+		return {"ready": true, "label": "ルートを選べます", "hint": "9/30まで", "kind": "route"}
+	return {"ready": false, "label": "次の物語を待っています", "hint": _next_story_hint(h), "kind": "wait"}
+
+func event_kind(eid: String) -> String:
+	var parts := eid.split("_")
+	if parts.is_empty():
+		return "common"
+	var tail := str(parts[parts.size() - 1])
+	if tail.begins_with("r") or tail == "revise":
+		return "romance"
+	if tail.begins_with("f"):
+		return "friendship"
+	if tail.begins_with("d"):
+		return "graduation"
+	if tail.begins_with("msg"):
+		return "message"
+	if tail.begins_with("end"):
+		return "ending"
+	return "common"
+
+func event_kind_label(eid: String) -> String:
+	match event_kind(eid):
+		"romance":
+			return "恋愛ルートの物語"
+		"friendship":
+			return "友情ルートの物語"
+		"graduation":
+			return "卒業前の物語"
+		"message":
+			return "夜の連絡"
+		"ending":
+			return "エンディング"
+		_:
+			return "共通の物語"
+
+## 次の共通イベント・ルートイベントの目安。日付と関係値の両方を短く示す。
+func _next_story_hint(h: String) -> String:
+	if not seen.has(h + "_c1"):
+		return "4/20以降に交流" if Cast.is_rival(h) else "4/2以降に交流"
+	if route_heroine() == h:
+		if route_mode() == "r":
+			if not seen.has(h + "_r1"):
+				return "7/1以降に交流"
+			if not seen.has(h + "_r2"):
+				return "9/20以降・好感48以上"
+			if not seen.has(h + "_r3"):
+				return "11/1〜12/24に告白"
+			if not seen.has(h + "_r4"):
+				return "1/10以降・好感78以上"
+			if flag("confession_failed") and not seen.has(h + "_revise"):
+				return "12/31までに再考"
+			return "卒業前の物語を待っています"
+		if not seen.has(h + "_f1"):
+			return "7/1以降に交流"
+		if not seen.has(h + "_f2"):
+			return "9/20以降・信頼48以上"
+		if not seen.has(h + "_f3"):
+			return "11/1以降・信頼62以上"
+		if not seen.has(h + "_f4"):
+			return "1/10以降・信頼76以上"
+		return "卒業前の物語を待っています"
+	if not seen.has(h + "_c2"):
+		return "4/15以降・好感+信頼24以上"
+	if not seen.has(h + "_c3"):
+		return "5/1以降・好感+信頼38以上"
+	if not seen.has(h + "_c4"):
+		return "5/20以降・好感+信頼52以上"
+	if not seen.has(h + "_s1"):
+		return "6/15以降・好感40/信頼35以上"
+	if not seen.has(h + "_s2"):
+		return "7/1以降・好感55/信頼48以上"
+	if not seen.has(h + "_c5"):
+		return "9/3以降に交流"
+	if not seen.has(h + "_c6"):
+		return "11/15以降・好感+信頼90以上" if h == "yui" else "10/1以降・好感+信頼90以上"
+	return "条件を満たすと次の物語が発生"
+
 func confess_ready(h: String) -> bool:
 	return bond(h) >= tune("gameplay.confess_bond", 72.0) and trust(h) >= tune("gameplay.confess_trust", 55.0)
 

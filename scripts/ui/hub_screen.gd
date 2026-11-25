@@ -4,6 +4,11 @@ extends Control
 const UI = preload("res://scripts/ui/ui_kit.gd")
 const Cal = preload("res://scripts/data/calendar.gd")
 const Cast = preload("res://scripts/data/cast.gd")
+const GUIDE_STEPS := [
+	{"target": "plan", "title": "練習計画を決める", "desc": "主メニューと強度を選んで、今日の練習を決めよう"},
+	{"target": "talk", "title": "部員と交流する", "desc": "気になる選手と話して、好感と信頼を育てよう"},
+	{"target": "calendar", "title": "予定表を確認する", "desc": "次の大会とテスト期間を見て、見通しを立てよう"},
+]
 
 signal action_chosen(act: Dictionary)
 
@@ -21,6 +26,7 @@ var _reduced := false
 var _short := false
 var _report_checked := false
 var _school_filter := "shiokaze"
+var _pending_talk := ""
 
 func setup(h: Node, _args: Dictionary) -> void:
 	host = h
@@ -176,6 +182,94 @@ func _idle_line() -> String:
 	var lines: Array = Cast.chat_lines(partner)
 	return str(lines[(game.day * 3 + partner.length()) % lines.size()][1])
 
+# ================================================================ 初回ガイド
+func _guide_state() -> Dictionary:
+	var g: Variant = game.meta.get("guide", {})
+	return g if g is Dictionary else {}
+
+func _guide_active() -> bool:
+	var g := _guide_state()
+	return bool(g.get("active", false)) and int(g.get("step", 0)) < GUIDE_STEPS.size()
+
+func _guide_step() -> Dictionary:
+	if not _guide_active():
+		return {}
+	var g := _guide_state()
+	return GUIDE_STEPS[clampi(int(g.get("step", 0)), 0, GUIDE_STEPS.size() - 1)]
+
+func _guide_card() -> Control:
+	var st := _guide_step()
+	if st.is_empty():
+		return UI.spacer()
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.94), 18, Color(UI.CORAL, 0.45), 2, true, Vector4(12, 8, 12, 8)))
+	var v := UI.vbox(3)
+	p.add_child(v)
+	var h := UI.hbox(8)
+	h.add_child(UI.chip("はじめて %d/3" % (int(_guide_state().get("step", 0)) + 1), UI.CORAL, 11))
+	var t := UI.label(str(st.title), 14, UI.INK, "bold")
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(t)
+	var b := UI.soft_button("開く", 12, Vector2(54, 30), UI.CORAL, 16)
+	b.pressed.connect(_guide_open)
+	h.add_child(b)
+	v.add_child(h)
+	v.add_child(UI.wrap_label(str(st.desc), 11, UI.INK_SOFT, "medium"))
+	return p
+
+func _guide_open() -> void:
+	var st := _guide_step()
+	if st.is_empty():
+		return
+	host.sfx("confirm")
+	match str(st.target):
+		"plan":
+			_menu_action("res://scripts/ui/plan_screen.gd")
+		"talk":
+			_show_talk_menu()
+		"calendar":
+			_menu_action("res://scripts/ui/calendar_screen.gd")
+
+func _guide_complete(target: String) -> void:
+	var g := _guide_state()
+	if not bool(g.get("active", false)):
+		return
+	var idx := int(g.get("step", 0))
+	if idx < 0 or idx >= GUIDE_STEPS.size():
+		return
+	if str(GUIDE_STEPS[idx].target) != target:
+		return
+	idx += 1
+	g["step"] = idx
+	var done: Array = g.get("done", [])
+	if not done.has(target):
+		done.append(target)
+	g["done"] = done
+	if idx >= GUIDE_STEPS.size():
+		g["active"] = false
+		host.toast("はじめてガイドを完了しました", UI.MINT)
+	else:
+		host.toast("ガイド %d/3 完了" % idx, UI.MINT)
+	game.meta["guide"] = g
+	host.autosave()
+
+func _open_story_guide() -> void:
+	if _opening:
+		return
+	_opening = true
+	var s: Control = host.open_screen("res://scripts/ui/story_guide_screen.gd", {})
+	if s.has_signal("talk_requested"):
+		s.talk_requested.connect(func(hid: String) -> void:
+			_pending_talk = hid)
+	await s.closed
+	_opening = false
+	if _pending_talk != "":
+		var h := _pending_talk
+		_pending_talk = ""
+		_emit("talk", h)
+	elif is_inside_tree():
+		rebuild()
+
 # ================================================================ レイアウト
 func _build_landscape() -> void:
 	var vs := UI.vsize(self)
@@ -183,6 +277,8 @@ func _build_landscape() -> void:
 	left.position = Vector2(24, 20)
 	left.custom_minimum_size = Vector2(330, 0)
 	root.add_child(left)
+	if _guide_active():
+		left.add_child(_guide_card())
 	left.add_child(_date_card())
 	left.add_child(_relation_cards())
 	var right := PanelContainer.new()
@@ -213,6 +309,8 @@ func _build_portrait() -> void:
 	top.position = Vector2(18, 18)
 	top.custom_minimum_size = Vector2(vs.x - 36, 0)
 	root.add_child(top)
+	if _guide_active():
+		top.add_child(_guide_card())
 	var row := UI.hbox(10)
 	row.add_child(_date_card())
 	top.add_child(row)
@@ -277,11 +375,19 @@ func _date_card() -> Control:
 	st.add_child(UI.bar(game.team, 100, UI.MINT, 8, 90))
 	iv.add_child(st)
 	h.add_child(iv)
-	UI.slide_in(p, Vector2(-20, 0), 0.35)
+	# VBox 内で position を動かすとガイドカードと重なるため、フェードのみにする。
+	UI.fade_in(p, 0.3)
 	return p
 
 func _relation_cards(compact: bool = false) -> Control:
 	var panel := UI.vbox(6)
+	var head := UI.hbox(8)
+	head.add_child(UI.label("関係", 12, UI.INK_FAINT, "bold"))
+	head.add_child(UI.spacer(0, 0, true))
+	var guide_btn := UI.soft_button("物語ガイド", 12, Vector2(0, 30), UI.CORAL, 15)
+	guide_btn.pressed.connect(_open_story_guide)
+	head.add_child(guide_btn)
+	panel.add_child(head)
 	# 学校タブ。実装済みの対象がいる学校だけを出す（F0では汐風・夕凪）。
 	var tab_scroll := ScrollContainer.new()
 	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -302,6 +408,15 @@ func _relation_cards(compact: bool = false) -> Control:
 			shown = Cast.targets_for_school(school2, true)
 			if not shown.is_empty():
 				break
+	# 物語が進められる相手を先頭に。同順位の並びは学校順のまま。
+	var ready_ids: Array = []
+	var other_ids: Array = []
+	for hid0: String in shown:
+		if _has_event(hid0):
+			ready_ids.append(hid0)
+		else:
+			other_ids.append(hid0)
+	shown = ready_ids + other_ids
 	if compact:
 		var hscroll := ScrollContainer.new()
 		hscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -319,7 +434,10 @@ func _relation_cards(compact: bool = false) -> Control:
 			list.add_child(_relation_card(hid2, false))
 		var scroll := UI.scroll(list)
 		# 横画面では下端のメニューバーまで余白があるため、高さに応じて4枚前後を見せる。
-		scroll.custom_minimum_size = Vector2(0, 420 if UI.vsize(self).y >= 650 else 320)
+		var list_h := 420 if UI.vsize(self).y >= 650 else 320
+		if _guide_active():
+			list_h -= 120
+		scroll.custom_minimum_size = Vector2(0, list_h)
 		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		panel.add_child(scroll)
 	return panel
@@ -375,6 +493,14 @@ func _relation_card(hid: String, compact: bool) -> Control:
 		else:
 			cm.add_child(UI.label("未遭遇", 8, UI.INK_FAINT, "medium"))
 		ch.add_child(cm)
+		if met and _has_event(hid):
+			var dot := Panel.new()
+			dot.custom_minimum_size = Vector2(8, 8)
+			dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			dot.tooltip_text = "物語が進められます"
+			dot.add_theme_stylebox_override("panel", UI.box(UI.CORAL, 4, Color(1, 1, 1, 0.9), 1, false, Vector4(0, 0, 0, 0)))
+			ch.add_child(dot)
 		v.add_child(ch)
 		p.gui_input.connect(func(e: InputEvent) -> void:
 			if UI.is_primary_tap(e) and met:
@@ -442,6 +568,8 @@ func _bond_stage(hid: String) -> String:
 	return "顔見知り"
 
 func _has_event(hid: String) -> bool:
+	if not game.has_met(hid):
+		return false
 	if not bool(game.availability(hid).ok):
 		return false
 	return game.next_event(hid) != "" or game.confession_available(hid) or game.can_choose_route(hid)
@@ -482,6 +610,10 @@ func _open(path: String, args: Dictionary) -> void:
 	if _opening:
 		return
 	_opening = true
+	if path.ends_with("plan_screen.gd"):
+		_guide_complete("plan")
+	elif path.ends_with("calendar_screen.gd"):
+		_guide_complete("calendar")
 	var s: Control = host.open_screen(path, args)
 	if s.has_signal("closed"):
 		await s.closed
@@ -559,6 +691,8 @@ func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enable
 func _emit(kind: String, arg: Variant = "", free: bool = false) -> void:
 	if _busy:
 		return
+	if kind == "talk":
+		_guide_complete("talk")
 	_busy = true
 	action_chosen.emit({"kind": kind, "arg": arg, "free": free})
 	await get_tree().process_frame

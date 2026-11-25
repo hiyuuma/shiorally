@@ -67,6 +67,7 @@ func _run() -> void:
 	await _open_and_close("res://scripts/ui/profile_screen.gd", {"id": "sakura"}, "profile")
 	await _open_and_close("res://scripts/ui/gallery_screen.gd", {}, "gallery")
 	await _open_and_close("res://scripts/ui/settings_screen.gd", {}, "settings")
+	await _open_and_close("res://scripts/ui/story_guide_screen.gd", {}, "story guide")
 	await _open_and_close("res://scripts/ui/save_screen.gd", {"mode": "save"}, "save")
 	await _open_and_close("res://scripts/ui/save_screen.gd", {"mode": "load"}, "load")
 

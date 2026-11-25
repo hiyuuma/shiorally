@@ -183,7 +183,7 @@ func play_event(eid: String, is_replay: bool = false) -> void:
 
 # ================================================================ セーブ
 func save_summary() -> Dictionary:
-	return {"label": Cal.date_label(game.day), "route": game.route_label(), "team": int(game.team), "playtime": int(game.playtime)}
+	return {"label": Cal.date_label(game.day), "route": game.route_label(), "team": int(game.team), "playtime": int(game.playtime), "heroine": game.route_heroine()}
 
 func save_game(slot: String) -> bool:
 	return save.write_slot(slot, game.to_dict(), save_summary())
@@ -219,6 +219,8 @@ func new_game() -> void:
 	close_all_overlays()
 	await fade_black(0.5)
 	game.new_game()
+	# 初回だけ、ホームに3日分の短いガイドを出す。既存セーブには影響しない。
+	game.meta["guide"] = {"active": true, "step": 0, "done": []}
 	flow.start()
 	await unfade(0.4)
 

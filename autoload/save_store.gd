@@ -5,6 +5,7 @@ const SAVE_PATH := "user://shiorally_save.json"
 const TEMP_PATH := "user://shiorally_save.tmp"
 const SAVE_VERSION := 1
 const SLOT_IDS: Array[String] = ["auto", "1", "2", "3", "4", "5", "6"]
+const CODE_PREFIX := "SMG1:"
 
 var _data: Dictionary = {}
 
@@ -83,6 +84,68 @@ func latest_slot() -> String:
 			best_t = int(s.get("saved_at", 0))
 			best = sid
 	return best
+
+func latest_saved_at() -> int:
+	var sid := latest_slot()
+	if sid == "":
+		return 0
+	return int(read_slot(sid).get("saved_at", 0))
+
+## 全セーブデータを1本のコードにする。JSON→gzip→Base64。
+## 形式: SMG1:<元サイズ>:<Base64>:<JSONのSHA-256先頭12文字>
+func export_code() -> String:
+	var json := JSON.stringify(_data)
+	var raw := json.to_utf8_buffer()
+	var packed := raw.compress(FileAccess.COMPRESSION_GZIP)
+	return CODE_PREFIX + str(raw.size()) + ":" + Marshalls.raw_to_base64(packed) + ":" + json.sha256_text().substr(0, 12)
+
+## コードを検証してからセーブデータを置き換える。失敗時は既存データを保持する。
+func import_code(code: String) -> Dictionary:
+	var text := code.strip_edges().replace("\n", "").replace("\r", "").replace(" ", "").replace("\t", "")
+	if not text.begins_with(CODE_PREFIX):
+		return {"ok": false, "error": "コードの形式が違います"}
+	var rest := text.substr(CODE_PREFIX.length())
+	var parts := rest.split(":")
+	if parts.size() != 3:
+		return {"ok": false, "error": "コードが途中で切れています"}
+	var raw_size := int(parts[0])
+	if raw_size <= 0 or raw_size > 16000000:
+		return {"ok": false, "error": "データサイズが不正です"}
+	var packed := Marshalls.base64_to_raw(parts[1])
+	if packed.is_empty():
+		return {"ok": false, "error": "データを復号できません"}
+	if packed.size() < 18 or packed[0] != 0x1f or packed[1] != 0x8b:
+		return {"ok": false, "error": "データを復号できません"}
+	var raw := packed.decompress_dynamic(raw_size, FileAccess.COMPRESSION_GZIP)
+	if raw.is_empty():
+		return {"ok": false, "error": "データを展開できません"}
+	var json := raw.get_string_from_utf8()
+	if json.sha256_text().substr(0, 12) != str(parts[2]):
+		return {"ok": false, "error": "チェックサムが一致しません"}
+	var parsed: Variant = JSON.parse_string(json)
+	if not parsed is Dictionary:
+		return {"ok": false, "error": "データを読み取れません"}
+	var d: Dictionary = parsed
+	if int(d.get("version", 0)) != SAVE_VERSION:
+		return {"ok": false, "error": "対応していないセーブ形式です"}
+	var next := _default_data()
+	for k: String in ["slots", "endings", "cgs", "read"]:
+		if d.get(k) is Dictionary:
+			next[k] = (d[k] as Dictionary).duplicate(true)
+	if d.get("settings") is Dictionary:
+		(next.settings as Dictionary).merge(d.settings, true)
+	next.best_rank = str(d.get("best_rank", ""))
+	var slots: Dictionary = next.slots
+	for sid: String in slots.keys():
+		var s: Variant = slots[sid]
+		if not s is Dictionary or not (s as Dictionary).get("game") is Dictionary:
+			slots.erase(sid)
+	var old := _data
+	_data = next
+	if not save():
+		_data = old
+		return {"ok": false, "error": "保存に失敗しました"}
+	return {"ok": true, "slots": slots.size()}
 
 func record_ending(ending_id: String, rank: String) -> void:
 	_data.endings[ending_id] = int((_data.endings as Dictionary).get(ending_id, 0)) + 1
