@@ -24,6 +24,10 @@
     "template": {
       "name": "Template",
       "order": 0
+    },
+    "ui": {
+      "name": "Ui",
+      "order": 70
     }
   },
   "bundles": {},
@@ -211,6 +215,30 @@
       "assetType": "image",
       "groupId": "backgrounds",
       "used": true
+    },
+    "assets/backgrounds/date_bookstore.webp": {
+      "path": "/manus-storage/game/sha256/f68f495a9e522b2245acf8e9574bf99b927b5939e14373dcb897084af765c130.webp",
+      "sha256": "sha256:f68f495a9e522b2245acf8e9574bf99b927b5939e14373dcb897084af765c130",
+      "size": 369316,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": false
+    },
+    "assets/backgrounds/date_cafe.webp": {
+      "path": "/manus-storage/game/sha256/45ec9ca84448ec88513d687f309e4d4251bfb453ad9bc7087cf4d2095ccd4aa7.webp",
+      "sha256": "sha256:45ec9ca84448ec88513d687f309e4d4251bfb453ad9bc7087cf4d2095ccd4aa7",
+      "size": 425742,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": false
+    },
+    "assets/backgrounds/date_seaside.webp": {
+      "path": "/manus-storage/game/sha256/315c078293db9d3902b2e9b64baf72427f084f0d3a69073b052b66977f2b7bc1.webp",
+      "sha256": "sha256:315c078293db9d3902b2e9b64baf72427f084f0d3a69073b052b66977f2b7bc1",
+      "size": 748036,
+      "assetType": "image",
+      "groupId": "backgrounds",
+      "used": false
     },
     "assets/backgrounds/gym_day.webp": {
       "path": "/manus-storage/game/sha256/83fb5bee1e95203dc893be6180e4c25915f2c8a7854371f22aa6602d1b3c0b92.webp",
@@ -2875,6 +2903,14 @@
       "assetType": "image",
       "groupId": "template",
       "used": false
+    },
+    "assets/ui/app_icon.png": {
+      "path": "/manus-storage/game/sha256/af0302b4136849bbcb3b16d0b370f26d520ebb650e003ff18ba22db4316bf33b.png",
+      "sha256": "sha256:af0302b4136849bbcb3b16d0b370f26d520ebb650e003ff18ba22db4316bf33b",
+      "size": 88014,
+      "assetType": "image",
+      "groupId": "ui",
+      "used": true
     }
   }
 }

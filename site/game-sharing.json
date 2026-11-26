@@ -6,12 +6,12 @@
   "defaultCaptions": {},
   "assets": {
     "favicon": {
-      "digest": "sha256:883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce",
-      "path": "share/883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce.png",
+      "digest": "sha256:74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728",
+      "path": "share/74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728.png",
       "mime": "image/png",
-      "width": 256,
-      "height": 256,
-      "sizeBytes": 107903
+      "width": 1024,
+      "height": 1024,
+      "sizeBytes": 87871
     }
   }
 }

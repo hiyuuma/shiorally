@@ -7826,11 +7826,18 @@
         "sha256": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "size": 21443,
         "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "share/74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728.png",
+        "sha256": "sha256:74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728",
+        "size": 87871,
+        "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:777710c7ba3d3e8e89b06fe6231f2faa9c063adf7d4188cd7af2066b9db811bd",
+    "pckSha256": "sha256:40f523b21b31d86196e79fb3ec91934534323d14f10c7d520c3ed920f4d9ba3f",
     "profile": "release",
-    "sourceFingerprint": "sha256:f65050be242fec320b5256d7ffde852fc6b20406904f63f73497301f4e140324"
+    "sourceFingerprint": "sha256:0df235c92a1b23f53e8e66520ef4247af1006fe64daca7b2c73241c7adb86ff2"
   },
   "procedures": {},
   "summary": {
@@ -7857,9 +7864,9 @@
       "used": 0
     },
     "exportedHostMedia": {
-      "paths": 3,
+      "paths": 4,
       "uniqueHashes": 3,
-      "unmatchedSourcePaths": 3
+      "unmatchedSourcePaths": 4
     },
     "files": {
       "downloaded": 0,
