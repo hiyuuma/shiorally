@@ -1,6 +1,7 @@
 extends Node
 
 const TourScript = preload("res://scripts/sim/tournament.gd")
+const Cal = preload("res://scripts/data/calendar.gd")
 
 ## スマッシュ・ガールズ スモークテスト
 ## 実行: godot --headless --path . test/test_suite.tscn
@@ -23,6 +24,8 @@ func _ready() -> void:
 	print("[game-generic-tests] team ok")
 	_test_save_roundtrip()
 	print("[game-generic-tests] save ok")
+	_test_dates()
+	print("[game-generic-tests] dates ok")
 	_test_events()
 	print("[game-generic-tests] events ok")
 	print("[game-generic-tests] PASS: %d checks" % _ok)
@@ -99,6 +102,31 @@ func _test_save_roundtrip() -> void:
 	_check(g.day == 123, "save roundtrip day")
 	_check(abs(g.team - 55.5) < 0.01, "save roundtrip team")
 	_check(abs(g.bond("sakura") - (before + 12.0)) < 0.01, "save roundtrip bond")
+
+func _test_dates() -> void:
+	var g: Node = get_node("/root/Game")
+	g.new_game(11)
+	g.seen["com_01"] = 0
+	g.heroines["sakura"].bond = 24.0
+	var holiday := Cal.day_of(5, 3)
+	for d: int in range(Cal.day_of(4, 20), Cal.day_of(8, 31)):
+		if Cal.is_holiday(d) and not Cal.is_exam(d) and Cal.tournament(d).is_empty():
+			holiday = d
+			break
+	g.day = holiday
+	g.slot = "main1"
+	_check(g.date_spots().size() == 3, "three date spots")
+	_check(g.date_available("sakura"), "date available on holiday")
+	var eid: String = g.date_event("sakura", "cafe")
+	_check(eid != "" and g.story.has(eid), "date event generated")
+	var info: Dictionary = g.record_date("sakura", "cafe")
+	_check(bool(info.get("first", false)), "date memory recorded")
+	_check(g.date_memory_unlocked("sakura", "cafe"), "date memory unlocked")
+	_check(not g.date_available("sakura"), "one date per day")
+	var save: Dictionary = g.to_dict()
+	g.new_game(12)
+	g.from_dict(save)
+	_check(g.date_count("sakura") == 1 and g.meta.get("last_date_day", -1) == holiday, "date state roundtrip")
 
 func _test_events() -> void:
 	var g: Node = get_node("/root/Game")

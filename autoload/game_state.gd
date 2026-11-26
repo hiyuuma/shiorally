@@ -39,11 +39,13 @@ var fuko_work := {"progress": 0, "reports": 0, "verified": 0, "pending": 0, "exp
 var action_log: Array = []             # 行動ログ（最近の成長など）
 var playtime := 0.0
 var meta := {}                    # 追加情報（試合記録など）
+var _date_data := {}
 
 func _ready() -> void:
 	roster = _load_json("res://config/roster.json")
 	var s := _load_json("res://config/story.json")
 	story = s.get("events", {})
+	_ensure_date_data()
 
 func _load_json(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
@@ -52,6 +54,108 @@ func _load_json(path: String) -> Dictionary:
 		return {}
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	return d if d is Dictionary else {}
+
+func _ensure_date_data() -> void:
+	if not _date_data.is_empty():
+		return
+	_date_data = _load_json("res://config/date_scenes.json")
+
+func date_spots() -> Array:
+	_ensure_date_data()
+	return (_date_data.get("spots", []) as Array).duplicate(true)
+
+func date_spot(spot_id: String) -> Dictionary:
+	_ensure_date_data()
+	for s: Dictionary in _date_data.get("spots", []):
+		if str(s.get("id", "")) == spot_id:
+			return s.duplicate(true)
+	return {}
+
+func date_favorite(h: String) -> String:
+	_ensure_date_data()
+	var hd: Dictionary = (_date_data.get("heroines", {}) as Dictionary).get(h, {})
+	return str(hd.get("favorite", ""))
+
+func date_lines(h: String, spot_id: String) -> Array:
+	_ensure_date_data()
+	var hd: Dictionary = (_date_data.get("heroines", {}) as Dictionary).get(h, {})
+	var lines: Variant = hd.get(spot_id, [])
+	if lines is Array and (lines as Array).size() >= 2:
+		return (lines as Array).duplicate()
+	return ["……一緒に来てくれて、うれしい。", "今日のこと、覚えておきたい。"]
+
+func date_available(h: String) -> bool:
+	if not Cast.HEROINES.has(h) or not has_met(h):
+		return false
+	if not Cal.is_holiday(day) or Cal.is_exam(day):
+		return false
+	if not Cal.tournament(day).is_empty():
+		return false
+	if int(meta.get("last_date_day", -1)) == day:
+		return false
+	if bond(h) < date_min_bond():
+		return false
+	return bool(availability(h).ok)
+
+func date_min_bond() -> float:
+	return tune("gameplay.date_min_bond", 12.0)
+
+func date_event(h: String, spot_id: String) -> String:
+	if not Cast.HEROINES.has(h):
+		return ""
+	var s := date_spot(spot_id)
+	if s.is_empty():
+		return ""
+	var lines := date_lines(h, spot_id)
+	var fav := date_favorite(h) == spot_id
+	var eid := "__date_%s_%s" % [h, spot_id]
+	var ops: Array = []
+	ops.append(["title", "休日デート　%s" % str(s.get("short", "デート"))])
+	ops.append(["bgm", "intimate"])
+	ops.append(["bg", str(s.get("bg", "road_sunset"))])
+	ops.append(["show", h, "smile" if fav else "normal", "center"])
+	ops.append(["say", "narr", "", str(s.get("intro", ""))])
+	ops.append(["say", h, "smile" if fav else "normal", str(lines[0])])
+	ops.append(["fx", ["bond", h, 2.0 + (1.0 if fav else 0.0)]])
+	ops.append(["fx", ["trust", h, 1.0]])
+	ops.append(["choice", [
+		{"text": str(s.get("choice_a", "相手の話を聞く")), "fx": [["bond", h, 4.0], ["trust", h, 2.0]], "goto": "A"},
+		{"text": str(s.get("choice_b", "自分の話をする")), "fx": [["bond", h, 3.0], ["trust", h, 4.0]], "goto": "B"},
+	]])
+	var labels := {}
+	labels["A"] = ops.size()
+	ops.append(["say", "narr", "", str(s.get("reply_a", ""))])
+	ops.append(["goto", "JOIN"])
+	labels["B"] = ops.size()
+	ops.append(["say", "narr", "", str(s.get("reply_b", ""))])
+	labels["JOIN"] = ops.size()
+	ops.append(["say", h, "smile" if fav else "normal", str(lines[1])])
+	ops.append(["say", "narr", "", str(s.get("outro", ""))])
+	ops.append(["hide", h])
+	story[eid] = {"ops": ops, "labels": labels}
+	return eid
+
+func date_memories() -> Array:
+	return (meta.get("date_memories", []) as Array).duplicate()
+
+func date_memory_unlocked(h: String, spot_id: String) -> bool:
+	return date_memories().has("%s:%s" % [h, spot_id])
+
+func date_count(h: String) -> int:
+	return int((meta.get("date_counts", {}) as Dictionary).get(h, 0))
+
+func record_date(h: String, spot_id: String) -> Dictionary:
+	var key := "%s:%s" % [h, spot_id]
+	var arr := date_memories()
+	var first := not arr.has(key)
+	if first:
+		arr.append(key)
+	meta["date_memories"] = arr
+	var counts: Dictionary = (meta.get("date_counts", {}) as Dictionary).duplicate(true)
+	counts[h] = int(counts.get(h, 0)) + 1
+	meta["date_counts"] = counts
+	meta["last_date_day"] = day
+	return {"first": first, "favorite": date_favorite(h) == spot_id, "count": int(counts[h])}
 
 func _process(delta: float) -> void:
 	playtime += delta
@@ -96,6 +200,7 @@ func new_game(s: int = 0) -> void:
 	action_log = []
 	playtime = 0.0
 	meta = {}
+	_ensure_meta_defaults()
 	changed.emit()
 
 func to_dict() -> Dictionary:
@@ -141,7 +246,16 @@ func from_dict(d: Dictionary) -> void:
 	action_log = d.get("log", [])
 	playtime = float(d.get("playtime", 0.0))
 	meta = d.get("meta", {})
+	_ensure_meta_defaults()
 	changed.emit()
+
+func _ensure_meta_defaults() -> void:
+	if not meta.has("date_memories"):
+		meta["date_memories"] = []
+	if not meta.has("date_counts"):
+		meta["date_counts"] = {}
+	if not meta.has("last_date_day"):
+		meta["last_date_day"] = -1
 
 func summary_line() -> String:
 	var r := route_label()

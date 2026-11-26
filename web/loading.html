@@ -4,7 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="manus-game-loading-screen" content="1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="スマッシュ・ガールズ">
+  <meta name="format-detection" content="telephone=no">
   <title>スマッシュ・ガールズ</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./index.apple-touch-icon.png">
+  <script>
+    // プラットフォーム既定のマニフェストは旧プロジェクト名を返すため、
+    // このアプリ自身の名前・アイコンでマニフェストを生成する。
+    (function () {
+      var origin = location.origin;
+      if (!/^https?:$/.test(location.protocol)) return;
+      var icon = new URL("index.icon.png", location.href).href;
+      var manifest = {
+        id: origin + "/",
+        name: "スマッシュ・ガールズ",
+        short_name: "スマッシュ・ガールズ",
+        description: "女子卓球部の育成SLG＋恋愛ADV。一年間の指導と、16人の選手たちとの関係を描く。",
+        lang: "ja",
+        start_url: origin + "/",
+        scope: origin + "/",
+        display: "standalone",
+        orientation: "any",
+        background_color: "#070b16",
+        theme_color: "#070b16",
+        categories: ["games"],
+        icons: [
+          { src: icon, sizes: "512x512", type: "image/png", purpose: "any" }
+        ]
+      };
+      var blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      var link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+  </script>
   $GODOT_HEAD_INCLUDE
   <style>
     :root { --ink:#f7f9ff; --sea:#6cb7ee; --coral:#ff8a9a; --navy:#070b16; }
@@ -69,11 +107,102 @@
     <noscript>このゲームのプレイにはJavaScriptが必要です。</noscript>
   </section>
   <script>
+    // セーブコードの共有・コピー・ファイル保存。Godot から JavaScriptBridge.eval で呼ぶ。
+    window.smgCopyText = async function (text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return 'copied';
+        }
+      } catch (error) {}
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        area.remove();
+        return ok ? 'copied' : 'failed';
+      } catch (error) {
+        return 'failed';
+      }
+    };
+    window.smgShareText = async function (text) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'スマッシュ・ガールズ セーブコード', text: text });
+          return 'shared';
+        } catch (error) {
+          if (error && error.name === 'AbortError') return 'cancelled';
+        }
+      }
+      return await window.smgCopyText(text);
+    };
+    window.smgDownloadText = function (text, filename) {
+      try {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename || 'smash-girls-save.txt';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        return 'downloaded';
+      } catch (error) {
+        return 'failed';
+      }
+    };
+  </script>
+  <script>
     // Published builds remap index.wasm/index.pck to /manus-storage/ URLs.
     // The pack redirect is not readable with fetch/XHR in every browser, so
     // stream it through a sandboxed opaque-origin iframe (Origin: null).
     (() => {
       const nativeFetch = window.fetch.bind(window);
+      const CACHE_NAME = 'smg-assets-v1';
+      const cacheAllowed = () => {
+        try {
+          return 'caches' in window && window.isSecureContext
+            && !(navigator.connection && navigator.connection.saveData);
+        } catch (error) {
+          return false;
+        }
+      };
+      const cacheKey = (url) => {
+        try { return new URL(url, location.href).href; } catch (error) { return url; }
+      };
+      // Cache API は Service Worker なしでも読める。Godot の fetch を包み、
+      // 一度落とした PCK/WASM を次回は Cache Storage から返す。
+      const loadWithCache = async (url, loader) => {
+        if (!cacheAllowed()) return loader(url);
+        let cache;
+        try { cache = await caches.open(CACHE_NAME); } catch (error) { return loader(url); }
+        const key = cacheKey(url);
+        try {
+          const hit = await cache.match(key);
+          if (hit) return hit;
+        } catch (error) {}
+        const response = await loader(url);
+        try {
+          if (response.ok && response.status === 200) {
+            const copy = response.clone();
+            cache.put(key, copy).catch(() => {});
+          }
+        } catch (error) {}
+        return response;
+      };
+      if (cacheAllowed()) {
+        caches.keys().then((keys) => keys.forEach((key) => {
+          if (key.startsWith('smg-assets-') && key !== CACHE_NAME) caches.delete(key);
+        })).catch(() => {});
+      }
       const remap = {};
       for (const script of document.querySelectorAll('script')) {
         const match = (script.textContent || '').match(/var\s+R\s*=\s*(\{.*?\});/);
@@ -211,11 +340,11 @@
       window.fetch = (input, init) => {
         const pack = packUrl(input);
         if (pack) {
-          return pack.split('?')[0].endsWith('.pck') ? sandboxFetch(pack) : xhrFetch(pack);
+          return loadWithCache(pack, pack.split('?')[0].endsWith('.pck') ? sandboxFetch : xhrFetch);
         }
         const url = storageUrl(input);
         if (!url) return nativeFetch(input, init);
-        return url.split('?')[0].endsWith('.pck') ? sandboxFetch(url) : xhrFetch(url);
+        return loadWithCache(url, url.split('?')[0].endsWith('.pck') ? sandboxFetch : xhrFetch);
       };
     })();
   </script>

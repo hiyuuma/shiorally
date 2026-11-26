@@ -112,9 +112,9 @@ func rebuild() -> void:
 		menu.position = Vector2(60, vs.y - 60 - (items.size() * 64))
 	else:
 		menu.position = Vector2(80, vs.y - 60 - (items.size() * 64))
-	var foot_text := "© スマッシュ・ガールズ v1.1（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
+	var foot_text := "© スマッシュ・ガールズ v1.2（%d人版）　画像・音楽はAI生成によるオリジナル素材" % Cast.HEROINES.size()
 	if portrait:
-		foot_text = "© スマッシュ・ガールズ v1.1（%d人版）／AI生成素材" % Cast.HEROINES.size()
+		foot_text = "© スマッシュ・ガールズ v1.2（%d人版）／AI生成素材" % Cast.HEROINES.size()
 	var foot := UI.label(foot_text, 13 if not portrait else 12, Color(1, 1, 1, 0.55), "medium")
 	foot.anchor_top = 1.0
 	foot.anchor_bottom = 1.0

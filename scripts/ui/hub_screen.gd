@@ -643,6 +643,8 @@ func _cmd_header(title: String, sub: String, back: bool) -> void:
 
 func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enabled: bool = true, badge: String = "", face_id: String = "") -> void:
 	var b := Button.new()
+	b.set_meta("title", title)
+	b.tooltip_text = title
 	b.custom_minimum_size = Vector2(0, ((40 if _short else 46) if _portrait else 62) if desc != "" else ((40 if _short else 44) if _portrait else 52))
 	b.disabled = not enabled
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -691,7 +693,7 @@ func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enable
 func _emit(kind: String, arg: Variant = "", free: bool = false) -> void:
 	if _busy:
 		return
-	if kind == "talk":
+	if kind == "talk" or kind == "date":
 		_guide_complete("talk")
 	_busy = true
 	action_chosen.emit({"kind": kind, "arg": arg, "free": free})
@@ -723,6 +725,23 @@ func _show_commands() -> void:
 		if _has_event(hid):
 			ev = true
 	_cmd_button("交流する", "部員や他校の選手と過ごす", UI.CORAL, _show_talk_menu, true, "EVENT" if ev else "")
+	if Cal.is_holiday(game.day):
+		var date_ok := false
+		var date_count := 0
+		for hid: String in Cast.HEROINES:
+			if game.date_available(hid):
+				date_ok = true
+				date_count += 1
+		var date_desc := "16人それぞれの行き先と思い出"
+		if int(game.meta.get("last_date_day", -1)) == game.day:
+			date_desc = "今日はもうデートした（1日1回）"
+		elif not Cal.tournament(game.day).is_empty():
+			date_desc = "大会・合同練習の日はデートできない"
+		elif Cal.is_exam(game.day):
+			date_desc = "模試の日はデートできない"
+		elif not date_ok:
+			date_desc = "好感12以上の相手と、休日に出かけよう"
+		_cmd_button("デートする", date_desc, UI.CORAL, _show_date_menu, date_ok, "誘える %d人" % date_count if date_ok else "")
 	_cmd_button("個別指導", "選手1人の弱点を集中的に伸ばす", Color("f08a3c"), _show_coach_menu)
 	var fuko_ok: bool = game.has_met("fuko")
 	_cmd_button("楓子と分析", "記録を集め、報告を検証し、選手に伝える", UI.VIOLET, _show_analysis_menu, fuko_ok)
@@ -747,6 +766,62 @@ func _show_talk_menu() -> void:
 			if game.confession_available(hid) and bool(av.ok):
 				_cmd_button("　%sに想いを伝える" % Cast.display_name(hid), "告白する（好感・信頼が足りないと届かないことも）", UI.CORAL, func() -> void: _confirm_confess(h), true, "告白")
 	_cmd_button("部員たちと話す", "部の雰囲気を良くする", UI.MINT, func() -> void: _emit("talk", "team"))
+
+func _show_date_menu() -> void:
+	_clear_cmd()
+	_cmd_header("デートする", "休日の街へ。誰を誘う？", true)
+	for school: String in Cast.SCHOOL_ORDER:
+		var ids: Array = Cast.targets_for_school(school, true)
+		if ids.is_empty():
+			continue
+		cmd_box.add_child(UI.label(str(Cast.SCHOOL_LABELS.get(school, school)), 13, UI.INK_FAINT, "bold"))
+		for hid: String in ids:
+			if not game.has_met(hid):
+				continue
+			var h := hid
+			var ok: bool = game.date_available(hid)
+			var fav: Dictionary = game.date_spot(game.date_favorite(hid))
+			var desc := "好み：%s　思い出 %d回" % [str(fav.get("short", "街歩き")), game.date_count(hid)]
+			if not ok:
+				desc = _date_reason(hid)
+			_cmd_button(Cast.full_name(hid), desc, Cast.color_of(hid), func() -> void: _show_date_spots(h), ok, "好み" if game.date_favorite(hid) != "" else "", hid)
+	if cmd_box.get_child_count() <= 2:
+		cmd_box.add_child(UI.label("まだデートできる相手がいません。まずは交流して好感を深めましょう。", 14, UI.INK_SOFT, "medium"))
+
+func _date_reason(h: String) -> String:
+	if not game.has_met(h):
+		return "まだ出会っていない"
+	if int(game.meta.get("last_date_day", -1)) == game.day:
+		return "今日はもうデートした"
+	if not Cal.is_holiday(game.day):
+		return "デートは休日だけ"
+	if Cal.is_exam(game.day):
+		return "模試の日はデートできない"
+	if not Cal.tournament(game.day).is_empty():
+		return "大会・合同練習の日はデートできない"
+	if game.bond(h) < game.date_min_bond():
+		return "好感%d以上で誘える（現在 %d）" % [int(game.date_min_bond()), int(game.bond(h))]
+	var av: Dictionary = game.availability(h)
+	if not bool(av.ok):
+		return str(av.why)
+	return "今日は誘えない"
+
+func _show_date_spots(h: String) -> void:
+	_clear_cmd()
+	_cmd_header("%sを誘う" % Cast.display_name(h), "行き先を選ぶ", true)
+	for s: Dictionary in game.date_spots():
+		var sid := str(s.get("id", ""))
+		var spot_name := str(s.get("name", "デート"))
+		var desc := str(s.get("desc", ""))
+		if game.date_memory_unlocked(h, sid):
+			desc += "　思い出あり"
+		else:
+			desc += "　初めて"
+		var badge := ""
+		if game.date_favorite(h) == sid:
+			desc = "好みの場所　" + desc
+			badge = "好み"
+		_cmd_button(spot_name, desc, UI.CORAL if badge != "" else UI.SEA, func() -> void: _emit("date", {"heroine": h, "spot": sid}), true, badge, h)
 
 func _confirm_confess(h: String) -> void:
 	var dlg: Control = host.open_screen("res://scripts/ui/confirm_dialog.gd", {"title": "想いを伝える", "body": "%sに、自分の気持ちを伝えますか？\n（告白は一度きりです）" % Cast.display_name(h), "options": ["伝える", "まだやめておく"]})

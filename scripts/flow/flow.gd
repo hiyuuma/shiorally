@@ -156,6 +156,24 @@ func _perform(act: Dictionary) -> void:
 	var k := str(act.kind)
 	var arg: Variant = act.get("arg", "")
 	match k:
+		"date":
+			var d: Dictionary = arg if arg is Dictionary else {}
+			var h := str(d.get("heroine", ""))
+			var spot := str(d.get("spot", ""))
+			if not game.date_available(h) or game.date_spot(spot).is_empty():
+				_result_text("今日はデートの約束ができなかった。")
+				return
+			var ev: String = game.date_event(h, spot)
+			if ev == "":
+				_result_text("デートの行き先が見つからなかった。")
+				return
+			await _play_event(ev)
+			var info: Dictionary = game.record_date(h, spot)
+			var s: Dictionary = game.date_spot(spot)
+			_result_text("%sと%sへデート。%s（好感・信頼が深まった）" % [
+				Cast.display_name(h), str(s.get("short", "街")),
+				"初めての思い出を記録した" if bool(info.get("first", false)) else "思い出を重ねた",
+			])
 		"talk":
 			var h := str(arg)
 			if h == "team":

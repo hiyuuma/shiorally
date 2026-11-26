@@ -29,7 +29,7 @@ func _ready() -> void:
 	p.set_anchors_preset(Control.PRESET_CENTER)
 	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	p.grow_vertical = Control.GROW_DIRECTION_BOTH
-	p.custom_minimum_size = Vector2(minf(UI.vsize(self).x - 30, 880), 0)
+	p.custom_minimum_size = Vector2(minf(UI.vsize(self).x - 30, 880), UI.vsize(self).y - 48)
 	add_child(p)
 	var v := UI.vbox(14)
 	p.add_child(v)
@@ -58,16 +58,24 @@ func _ready() -> void:
 	var g := UI.grid(3, 10, 10)
 	for hid: String in Cast.HEROINES:
 		g.add_child(_rel_card(hid))
-	v.add_child(g)
+	v.add_child(UI.scroll(g))
 	v.add_child(UI.hsep())
 	var row := UI.hbox(12)
 	row.alignment = BoxContainer.ALIGNMENT_END
-	var gal := UI.soft_button("ギャラリー", 18, Vector2(170, 52), UI.VIOLET)
+	var rep := UI.soft_button("回収レポート", 15 if portrait else 17, Vector2(0, 52), UI.GOLD)
+	rep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rep.pressed.connect(func() -> void:
+		host.sfx("confirm")
+		host.open_screen("res://scripts/ui/gallery_screen.gd", {"tab": 4}))
+	row.add_child(rep)
+	var gal := UI.soft_button("ギャラリー", 15 if portrait else 17, Vector2(0, 52), UI.VIOLET)
+	gal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gal.pressed.connect(func() -> void:
 		host.sfx("confirm")
 		host.open_screen("res://scripts/ui/gallery_screen.gd", {}))
 	row.add_child(gal)
-	var ttl := UI.soft_button("タイトルへ", 18, Vector2(170, 52))
+	var ttl := UI.soft_button("タイトルへ", 15 if portrait else 17, Vector2(0, 52))
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ttl.pressed.connect(func() -> void:
 		host.sfx("confirm")
 		host.return_to_title())

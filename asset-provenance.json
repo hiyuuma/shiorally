@@ -538,6 +538,60 @@
       "used": true,
       "usedBy": []
     },
+    "assets/backgrounds/date_bookstore.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:f68f495a9e522b2245acf8e9574bf99b927b5939e14373dcb897084af765c130",
+      "shipped": true,
+      "size": 369316,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/backgrounds/date_cafe.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:45ec9ca84448ec88513d687f309e4d4251bfb453ad9bc7087cf4d2095ccd4aa7",
+      "shipped": true,
+      "size": 425742,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/backgrounds/date_seaside.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:315c078293db9d3902b2e9b64baf72427f084f0d3a69073b052b66977f2b7bc1",
+      "shipped": true,
+      "size": 748036,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
     "assets/backgrounds/gym_day.webp": {
       "declaredUseEvidence": [],
       "generator": {},
@@ -6123,7 +6177,6 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
-        "project.godot",
         "scripts/data/asset_manifest.gd"
       ],
       "regions": [],
@@ -6134,7 +6187,6 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
-        "project.godot",
         "scripts/data/asset_manifest.gd"
       ],
       "used": true,
@@ -7725,6 +7777,28 @@
       "useEvidence": [],
       "used": false,
       "usedBy": []
+    },
+    "assets/ui/app_icon.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "project.godot"
+      ],
+      "regions": [],
+      "sha256": "sha256:af0302b4136849bbcb3b16d0b370f26d520ebb650e003ff18ba22db4316bf33b",
+      "shipped": true,
+      "size": 88014,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "project.godot"
+      ],
+      "used": true,
+      "usedBy": []
     }
   },
   "discoveries": {},
@@ -7735,15 +7809,15 @@
       {
         "contentMatches": [],
         "path": "index.apple-touch-icon.png",
-        "sha256": "sha256:72aef2899ce40e246f15373758206ebcc81774b9e438c65801be7969348a25ab",
-        "size": 57509,
+        "sha256": "sha256:e3ef6a068177888758cdcaa8c0facfa1d03a2d2f7e81e7a211228358cf7c2f1b",
+        "size": 11821,
         "sourcePaths": []
       },
       {
         "contentMatches": [],
         "path": "index.icon.png",
-        "sha256": "sha256:883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce",
-        "size": 107903,
+        "sha256": "sha256:74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728",
+        "size": 87871,
         "sourcePaths": []
       },
       {
@@ -7752,18 +7826,11 @@
         "sha256": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "size": 21443,
         "sourcePaths": []
-      },
-      {
-        "contentMatches": [],
-        "path": "share/883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce.png",
-        "sha256": "sha256:883cf55df6ed354a164daede36b06a17914ee4d6956b0052bb3c72de62ba23ce",
-        "size": 107903,
-        "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:8072829627b48d99bb6ad36dbcb4ee945b3c2107b810bbb50bb3344957d8027b",
+    "pckSha256": "sha256:777710c7ba3d3e8e89b06fe6231f2faa9c063adf7d4188cd7af2066b9db811bd",
     "profile": "release",
-    "sourceFingerprint": "sha256:8dbed0e5a8ef14e7921804df66295bf132586ff7cf87800315a0d6fb54064859"
+    "sourceFingerprint": "sha256:f65050be242fec320b5256d7ffde852fc6b20406904f63f73497301f4e140324"
   },
   "procedures": {},
   "summary": {
@@ -7790,15 +7857,15 @@
       "used": 0
     },
     "exportedHostMedia": {
-      "paths": 4,
+      "paths": 3,
       "uniqueHashes": 3,
-      "unmatchedSourcePaths": 4
+      "unmatchedSourcePaths": 3
     },
     "files": {
       "downloaded": 0,
-      "retained": 356,
-      "shipped": 356,
-      "used": 293
+      "retained": 360,
+      "shipped": 360,
+      "used": 294
     },
     "origins": {
       "ai": {
@@ -7832,9 +7899,9 @@
         "used": 0
       },
       "unknown": {
-        "retained": 341,
-        "shipped": 341,
-        "used": 293
+        "retained": 345,
+        "shipped": 345,
+        "used": 294
       }
     },
     "packs": {

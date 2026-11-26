@@ -119,8 +119,17 @@ func _code_tab(b: VBoxContainer) -> void:
 	var copy_btn := UI.soft_button("コピー", 14, Vector2(100, 40), accent, 20)
 	copy_btn.pressed.connect(_copy_code)
 	row.add_child(copy_btn)
+	if OS.has_feature("web"):
+		var share_btn := UI.soft_button("共有", 14, Vector2(0, 40), UI.CORAL, 20)
+		share_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		share_btn.pressed.connect(_share_code)
+		row.add_child(share_btn)
+		var file_btn := UI.soft_button("ファイル保存", 14, Vector2(0, 40), UI.SEA, 20)
+		file_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		file_btn.pressed.connect(_save_code_file)
+		row.add_child(file_btn)
 	content.add_child(row)
-	content.add_child(UI.wrap_label("長いコードのため、コピーできない場合は全文を選択してください。", 11, UI.INK_FAINT, "medium"))
+	content.add_child(UI.wrap_label("共有シート対応端末では共有、非対応ではコピーされます。長いコードのため、コピーできない場合は全文を選択してください。", 11, UI.INK_FAINT, "medium"))
 	content.add_child(UI.hsep())
 	content.add_child(UI.label("セーブコードを読み込む", 17, UI.INK, "bold"))
 	content.add_child(UI.wrap_label("貼り付けて「読み込む」を押すと、現在のセーブデータを置き換えます。", 12, UI.INK_SOFT, "medium"))
@@ -162,12 +171,40 @@ func _copy_code() -> void:
 	if _code_edit == null or _code_edit.text.strip_edges() == "":
 		host.toast("先にセーブコードを発行してください", UI.CORAL)
 		return
+	if OS.has_feature("web"):
+		var js := "window.smgCopyText ? window.smgCopyText(%s) : false" % JSON.stringify(_code_edit.text)
+		JavaScriptBridge.eval(js, true)
+		host.toast("セーブコードをコピーしました", accent)
+		return
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		DisplayServer.clipboard_set(_code_edit.text)
 		host.toast("セーブコードをコピーしました", accent)
 	else:
 		_code_edit.select_all()
 		host.toast("全文を選択しました。長押しでコピーしてください", UI.CORAL)
+
+func _share_code() -> void:
+	if _code_edit == null or _code_edit.text.strip_edges() == "":
+		host.toast("先にセーブコードを発行してください", UI.CORAL)
+		return
+	if not OS.has_feature("web"):
+		host.toast("共有はWeb版で利用できます", UI.CORAL)
+		return
+	var js := "window.smgShareText ? window.smgShareText(%s) : false" % JSON.stringify(_code_edit.text)
+	JavaScriptBridge.eval(js, true)
+	host.toast("共有シートを開きました（非対応の場合はコピーされます）", accent)
+
+func _save_code_file() -> void:
+	if _code_edit == null or _code_edit.text.strip_edges() == "":
+		host.toast("先にセーブコードを発行してください", UI.CORAL)
+		return
+	if not OS.has_feature("web"):
+		host.toast("ファイル保存はWeb版で利用できます", UI.CORAL)
+		return
+	var js := "window.smgDownloadText ? window.smgDownloadText(%s, %s) : false" % [
+		JSON.stringify(_code_edit.text), JSON.stringify("smash-girls-save.txt")]
+	JavaScriptBridge.eval(js, true)
+	host.toast("セーブコードをファイルに保存しました", accent)
 
 func _import_code() -> void:
 	var code := ""
