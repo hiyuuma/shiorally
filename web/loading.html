@@ -198,17 +198,25 @@
         } catch (error) {}
         return response;
       };
-      if (cacheAllowed()) {
-        caches.keys().then((keys) => keys.forEach((key) => {
-          if (key.startsWith('smg-assets-') && key !== CACHE_NAME) caches.delete(key);
-        })).catch(() => {});
-      }
       const remap = {};
       for (const script of document.querySelectorAll('script')) {
         const match = (script.textContent || '').match(/var\s+R\s*=\s*(\{.*?\});/);
         if (match) {
           try { Object.assign(remap, JSON.parse(match[1])); } catch (error) {}
         }
+      }
+      if (cacheAllowed()) {
+        caches.keys().then((keys) => keys.forEach((key) => {
+          if (key.startsWith('smg-assets-') && key !== CACHE_NAME) caches.delete(key);
+        })).catch(() => {});
+        // 旧バージョンのPCK/WASMを残すとCache Storageを圧迫するため、
+        // 現在のremapに含まれる資産だけを残す。
+        const active = new Set(Object.values(remap).map(cacheKey));
+        caches.open(CACHE_NAME).then((cache) => cache.keys().then((keys) => {
+          keys.forEach((request) => {
+            if (!active.has(request.url)) cache.delete(request);
+          });
+        })).catch(() => {});
       }
       const packUrl = (value) => {
         const raw = typeof value === 'string' ? value : (value && (value.url || value.href)) || '';
