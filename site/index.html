@@ -12,7 +12,7 @@
   <meta name="format-detection" content="telephone=no">
   
   
-  <script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/5639d72f2d2d5d65215f0312e52cd2ba8ae51c396614168469f7bdd135ed7a65.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
+  <script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/806fccf62a2dbfcfab191b20dd3f1c21555c55237d15b906cf6c19ff00de1ca5.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
 <script>
     // プラットフォーム既定のマニフェストは旧プロジェクト名を返すため、
     // このアプリ自身の名前・アイコンでマニフェストを生成する。
@@ -214,17 +214,25 @@
         } catch (error) {}
         return response;
       };
-      if (cacheAllowed()) {
-        caches.keys().then((keys) => keys.forEach((key) => {
-          if (key.startsWith('smg-assets-') && key !== CACHE_NAME) caches.delete(key);
-        })).catch(() => {});
-      }
       const remap = {};
       for (const script of document.querySelectorAll('script')) {
         const match = (script.textContent || '').match(/var\s+R\s*=\s*(\{.*?\});/);
         if (match) {
           try { Object.assign(remap, JSON.parse(match[1])); } catch (error) {}
         }
+      }
+      if (cacheAllowed()) {
+        caches.keys().then((keys) => keys.forEach((key) => {
+          if (key.startsWith('smg-assets-') && key !== CACHE_NAME) caches.delete(key);
+        })).catch(() => {});
+        // 旧バージョンのPCK/WASMを残すとCache Storageを圧迫するため、
+        // 現在のremapに含まれる資産だけを残す。
+        const active = new Set(Object.values(remap).map(cacheKey));
+        caches.open(CACHE_NAME).then((cache) => cache.keys().then((keys) => {
+          keys.forEach((request) => {
+            if (!active.has(request.url)) cache.delete(request);
+          });
+        })).catch(() => {});
       }
       const packUrl = (value) => {
         const raw = typeof value === 'string' ? value : (value && (value.url || value.href)) || '';
