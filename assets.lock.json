@@ -2911,6 +2911,14 @@
       "assetType": "image",
       "groupId": "ui",
       "used": true
+    },
+    "assets/ui/title_key_art.webp": {
+      "path": "/manus-storage/public/game/sha256/fbf91cb9388dec60537b53a14e1eb72452bea4d8976b47ca1a36cd8a33bc3634.webp",
+      "sha256": "sha256:fbf91cb9388dec60537b53a14e1eb72452bea4d8976b47ca1a36cd8a33bc3634",
+      "size": 297304,
+      "assetType": "image",
+      "groupId": "ui",
+      "used": true
     }
   }
 }

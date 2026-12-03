@@ -7801,6 +7801,28 @@
       ],
       "used": true,
       "usedBy": []
+    },
+    "assets/ui/title_key_art.webp": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/ui/title_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:fbf91cb9388dec60537b53a14e1eb72452bea4d8976b47ca1a36cd8a33bc3634",
+      "shipped": true,
+      "size": 297304,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/ui/title_screen.gd"
+      ],
+      "used": true,
+      "usedBy": []
     }
   },
   "discoveries": {},
@@ -7837,9 +7859,9 @@
         "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:c4d6a996665c1799e02b2c14032c47c1a13948083e1eaab52701fbe743f28053",
+    "pckSha256": "sha256:330cff1053747e42355e2019e9ddd47b7e67a5350918e7f22c79c6117c468b7a",
     "profile": "release",
-    "sourceFingerprint": "sha256:513c9097037eec39b5c5db0d786f7a647c9dc3e5d8f4bbe1b60a165e1f7cc818"
+    "sourceFingerprint": "sha256:cf7ff34c2b70b2894764786b50e32459cfa2853c9a4ef7730f4963012f9f123b"
   },
   "procedures": {},
   "summary": {
@@ -7872,9 +7894,9 @@
     },
     "files": {
       "downloaded": 0,
-      "retained": 360,
-      "shipped": 360,
-      "used": 294
+      "retained": 361,
+      "shipped": 361,
+      "used": 295
     },
     "origins": {
       "ai": {
@@ -7908,9 +7930,9 @@
         "used": 0
       },
       "unknown": {
-        "retained": 345,
-        "shipped": 345,
-        "used": 294
+        "retained": 346,
+        "shipped": 346,
+        "used": 295
       }
     },
     "packs": {

@@ -22,9 +22,13 @@ Web版ではWeb Share APIに対応した環境では画像付き共有シート�
 
 バックログには話者・セリフの検索欄を追加した。入力に合わせて行を絞り込み、表示件数と全件数を並べて表示する。該当がない場合は「該当するログがありません。」と表示する。
 
+### 4. タイトルキービジュアル
+タイトル画面を、桜・茜・風子の3人が並ぶキービジュアル1枚に差し替えた。背景に立ち絵を重ねる従来の構成をやめ、キービジュアル、ロゴ、メニュー、フッターで構成している。横画面では3人全員が入る16:9の構図、縦画面では中央の桜を基準にしたカバー表示になる。
+
 ## バージョン
 - `project.godot` の `config/version` を `1.3.0` に更新
 - タイトル画面フッターを `v1.3（16人版）` に更新
+- タイトルキービジュアルを `assets/ui/title_key_art.webp` に差し替え
 - After Storyデータを `config/after_stories.json` に追加
 - シェアカード描画を `scripts/ui/share_card.gd` に追加
 
@@ -36,7 +40,8 @@ Web版ではWeb Share APIに対応した環境では画像付き共有シート�
 - 公開URL `https://shiorally-9snkor25.manus.game/` をChromiumで起動し、タイトル画面の `v1.3（16人版）` 表記、PCK/WASMの読み込み、`smgShareImage` / `smgDownloadDataUrl` の存在を確認
 
 ### 画面キャプチャ
-![公開タイトル画面](screenshots_v13/public_title_v1.3.png)
+![タイトル画面（デスクトップ）](screenshots_v13/title_key_art_desktop.png)
+![タイトル画面（モバイル）](screenshots_v13/title_key_art_mobile.png)
 ![結果画面（モバイル）](screenshots_v13/result_mobile_390x844.png)
 ![After Story](screenshots_v13/after_story_mobile.png)
 ![ギャラリーのAfter Storyセクション](screenshots_v13/gallery_after_mobile.png)
