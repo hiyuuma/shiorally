@@ -33,8 +33,10 @@ Web版ではWeb Share APIに対応した環境では画像付き共有シート�
 - `test/test_suite.gd`（42 checks PASS）
 - `npm run check` / `npm run build` / `npm run check -- --pack`
 - 実レンダラー（xvfb）で 390×844、390×763、1280×720 の結果画面、ギャラリー、ホーム、After Story、バックログ検索、シェアカードをキャプチャ
+- 公開URL `https://shiorally-9snkor25.manus.game/` をChromiumで起動し、タイトル画面の `v1.3（16人版）` 表記、PCK/WASMの読み込み、`smgShareImage` / `smgDownloadDataUrl` の存在を確認
 
 ### 画面キャプチャ
+![公開タイトル画面](screenshots_v13/public_title_v1.3.png)
 ![結果画面（モバイル）](screenshots_v13/result_mobile_390x844.png)
 ![After Story](screenshots_v13/after_story_mobile.png)
 ![ギャラリーのAfter Storyセクション](screenshots_v13/gallery_after_mobile.png)
