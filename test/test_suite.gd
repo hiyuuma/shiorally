@@ -2,6 +2,7 @@ extends Node
 
 const TourScript = preload("res://scripts/sim/tournament.gd")
 const Cal = preload("res://scripts/data/calendar.gd")
+const Cast = preload("res://scripts/data/cast.gd")
 
 ## スマッシュ・ガールズ スモークテスト
 ## 実行: godot --headless --path . test/test_suite.tscn
@@ -28,6 +29,8 @@ func _ready() -> void:
 	print("[game-generic-tests] dates ok")
 	_test_events()
 	print("[game-generic-tests] events ok")
+	_test_after_story()
+	print("[game-generic-tests] after story ok")
 	print("[game-generic-tests] PASS: %d checks" % _ok)
 	if _ng > 0:
 		print("[game-generic-tests] FAIL: %d checks" % _ng)
@@ -136,3 +139,29 @@ func _test_events() -> void:
 	var e: String = g.next_event("sakura")
 	_check(e == "" or g.story.has(e), "next_event returns known id")
 	_check(g.event_story_exists("sakura_c1"), "event_story_exists works")
+
+func _test_after_story() -> void:
+	var g: Node = get_node("/root/Game")
+	g.new_game(5)
+	var n := 0
+	for hid: String in Cast.HEROINES:
+		var data: Dictionary = g.after_story(hid)
+		if not data.is_empty() and (data.get("lines", []) as Array).size() >= 7:
+			n += 1
+	_check(n == 16, "16 after stories loaded")
+	var eid: String = g.after_event("sakura")
+	_check(eid == "__after_sakura" and g.story.has(eid), "after story event generated")
+	var ops: Array = (g.story.get(eid, {}) as Dictionary).get("ops", [])
+	_check(ops.size() >= 10, "after story has enough ops")
+	var has_show := false
+	var has_say := false
+	var has_hide := false
+	for op: Array in ops:
+		if str(op[0]) == "show":
+			has_show = true
+		if str(op[0]) == "say":
+			has_say = true
+		if str(op[0]) == "hide":
+			has_hide = true
+	_check(has_show and has_say and has_hide, "after story uses sprite and dialogue")
+	_check(g.after_title("sakura").contains("After Story"), "after story title")

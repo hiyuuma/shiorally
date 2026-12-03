@@ -321,9 +321,16 @@ func _collection_stats() -> Dictionary:
 			if game.date_memory_unlocked(hid, str(s.get("id", ""))):
 				date_got += 1
 	var total := cg_total + end_total + date_total
-	var got := cg_got + end_got + date_got
+	var after_total: int = Cast.HEROINES.size()
+	var after_got := 0
+	for hid2: String in Cast.HEROINES:
+		if host.save.is_read("__after_%s" % hid2, 0):
+			after_got += 1
+	total += after_total
+	var got := cg_got + end_got + date_got + after_got
 	return {"cg_total": cg_total, "cg_got": cg_got, "end_total": end_total, "end_got": end_got,
-		"date_total": date_total, "date_got": date_got, "total": total, "got": got,
+		"date_total": date_total, "date_got": date_got, "after_total": after_total, "after_got": after_got,
+		"total": total, "got": got,
 		"pct": int(round(100.0 * got / maxf(1.0, float(total))))}
 
 func _heroine_collection(hid: String) -> Dictionary:
@@ -345,7 +352,11 @@ func _heroine_collection(hid: String) -> Dictionary:
 			got += 1
 		else:
 			missing.append("デート")
-	return {"got": got, "total": 10, "missing": missing}
+	if host.save.is_read("__after_%s" % hid, 0):
+		got += 1
+	else:
+		missing.append("After")
+	return {"got": got, "total": 11, "missing": missing}
 
 func _collection_tab(b: VBoxContainer) -> void:
 	var st := _collection_stats()
@@ -360,8 +371,9 @@ func _collection_tab(b: VBoxContainer) -> void:
 	top.add_child(UI.title_label("%d%%" % int(st.pct), 38, UI.GOLD.darkened(0.08)))
 	v.add_child(top)
 	v.add_child(UI.bar(float(st.got), float(st.total), UI.GOLD, 12))
-	v.add_child(UI.label("CG %d/%d　エンド %d/%d　デート %d/%d" % [
-		int(st.cg_got), int(st.cg_total), int(st.end_got), int(st.end_total), int(st.date_got), int(st.date_total)],
+	v.add_child(UI.label("CG %d/%d　エンド %d/%d　デート %d/%d　After %d/%d" % [
+		int(st.cg_got), int(st.cg_total), int(st.end_got), int(st.end_total), int(st.date_got), int(st.date_total),
+		int(st.after_got), int(st.after_total)],
 		12, UI.INK_SOFT, "medium"))
 	content.add_child(p)
 	var quick := UI.hbox(8)
@@ -381,6 +393,14 @@ func _collection_tab(b: VBoxContainer) -> void:
 		filter = "all"
 		refresh_content())
 	quick.add_child(qend)
+	var qafter := UI.soft_button("After Storyを見る（TRUE ENDで解放）", 12, Vector2(0, 38), UI.GOLD)
+	qafter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	qafter.pressed.connect(func() -> void:
+		tab = 3
+		missing_only = false
+		filter = "all"
+		refresh_content())
+	content.add_child(qafter)
 	content.add_child(quick)
 	content.add_child(UI.label("次に狙う3人", 17, UI.INK, "bold"))
 	var rows: Array = []
@@ -394,7 +414,7 @@ func _collection_tab(b: VBoxContainer) -> void:
 		return ga > gb)
 	var targets: Array = []
 	for row: Array in rows:
-		if int((row[1] as Dictionary).got) < 10 and targets.size() < 3:
+		if int((row[1] as Dictionary).got) < int((row[1] as Dictionary).total) and targets.size() < 3:
 			targets.append(row)
 	if targets.is_empty():
 		content.add_child(UI.wrap_label("全員コンプリート。すべての思い出が手元にあります。", 14, UI.GOLD.darkened(0.15), "bold"))
@@ -417,9 +437,9 @@ func _collection_target(hid: String, st: Dictionary) -> Control:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(UI.label(Cast.display_name(hid), 15, UI.INK, "bold"))
 	var miss: Array = st.missing
-	v.add_child(UI.label("あと%d件　%s" % [10 - int(st.got), "・".join(miss.slice(0, 4))], 11, UI.INK_SOFT, "medium"))
+	v.add_child(UI.label("あと%d件　%s" % [int(st.total) - int(st.got), "・".join(miss.slice(0, 5))], 11, UI.INK_SOFT, "medium"))
 	h.add_child(v)
-	h.add_child(UI.chip("%d/10" % int(st.got), col, 11))
+	h.add_child(UI.chip("%d/%d" % [int(st.got), int(st.total)], col, 11))
 	p.add_child(h)
 	return p
 
@@ -432,9 +452,9 @@ func _collection_person(hid: String, st: Dictionary) -> Control:
 	var v := UI.vbox(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(UI.label(Cast.display_name(hid), 13, UI.INK, "bold"))
-	v.add_child(UI.bar(float(st.got), 10.0, col, 6))
+	v.add_child(UI.bar(float(st.got), float(st.total), col, 6))
 	h.add_child(v)
-	h.add_child(UI.label("%d/10" % int(st.got), 11, UI.INK_SOFT, "bold"))
+	h.add_child(UI.label("%d/%d" % [int(st.got), int(st.total)], 11, UI.INK_SOFT, "bold"))
 	p.add_child(h)
 	return p
 
@@ -445,9 +465,53 @@ func _ev_title(eid: String) -> String:
 			return str(op[1])
 	return eid
 
+func _after_section(list: VBoxContainer) -> void:
+	var read_n := 0
+	for hid: String in Cast.HEROINES:
+		if host.save.is_read("__after_%s" % hid, 0):
+			read_n += 1
+	list.add_child(UI.label("After Story", 19, UI.GOLD.darkened(0.12), "bold"))
+	list.add_child(UI.wrap_label("TRUE ENDを迎えた相手の、一年後の短編。全16話。既読 %d / 16" % read_n, 13, UI.INK_SOFT, "medium"))
+	var g := UI.grid(1 if portrait else 2, 8, 8)
+	for hid2: String in Cast.HEROINES:
+		var unlocked: bool = host.save.ending_seen("%s_end_true" % hid2)
+		var read: bool = host.save.is_read("__after_%s" % hid2, 0)
+		var col: Color = Cast.color_of(hid2)
+		var p := PanelContainer.new()
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		p.add_theme_stylebox_override("panel", UI.box(Color(col, 0.1) if unlocked else Color(0.95, 0.96, 0.98), 14,
+			Color(col, 0.35) if unlocked else Color(0, 0, 0, 0.05), 1, false, Vector4(10, 6, 10, 6)))
+		var h := UI.hbox(9)
+		h.add_child(UI.face(hid2, 34, col))
+		var v := UI.vbox(1)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(UI.label(Cast.display_name(hid2), 14, UI.INK if unlocked else UI.INK_FAINT, "bold"))
+		v.add_child(UI.label("既読" if read else ("未読" if unlocked else "TRUE ENDで解放"), 10,
+			UI.GOLD.darkened(0.1) if read else UI.INK_FAINT, "medium"))
+		h.add_child(v)
+		if unlocked:
+			var b := UI.soft_button("再読" if read else "読む", 11, Vector2(58, 30), col)
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			var hh := hid2
+			b.pressed.connect(func() -> void: _play_after(hh))
+			h.add_child(b)
+		else:
+			h.add_child(UI.chip("LOCK", UI.INK_FAINT, 9))
+		p.add_child(h)
+		g.add_child(p)
+	list.add_child(g)
+	list.add_child(UI.hsep())
+
+func _play_after(hid: String) -> void:
+	host.sfx("confirm")
+	closed.emit()
+	queue_free()
+	host.play_after_story(hid, {}, true)
+
 func _replay_tab(b: VBoxContainer) -> void:
 	var read: Array = host.save.read_events()
 	var list := UI.vbox(8)
+	_after_section(list)
 	for hid: String in ["com"] + Array(Cast.HEROINES):
 		var items: Array = []
 		for eid: String in game.story.keys():

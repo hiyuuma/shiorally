@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "390060c7b55b0c8c3401d3281b2e56206f9c9409",
+    "tree": "0e1f64073fd92f26ef439279b954d5a13f30ebcc",
     "entries": [
       {
         "path": ".gitignore",
@@ -4059,7 +4059,7 @@
         "path": "autoload/game_state.gd",
         "type": "file",
         "mode": "100644",
-        "object": "99440507e92a13880935a685270c44ec2ef13af3"
+        "object": "f057fa547dee73b0bafd3b696211afb2e841764a"
       },
       {
         "path": "autoload/game_state.gd.uid",
@@ -4114,6 +4114,12 @@
         "type": "file",
         "mode": "100644",
         "object": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+      },
+      {
+        "path": "config/after_stories.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "8777104bf3d3ef0cc26b3ef6a7de783872439fc1"
       },
       {
         "path": "config/cast_full.json",
@@ -4596,6 +4602,12 @@
         "object": "94d63b37e4a51d3f2a60cf8c4b9432692a5ad784"
       },
       {
+        "path": "docs/RELEASE_v1.3.md",
+        "type": "file",
+        "mode": "100644",
+        "object": "6fdf70651530cd73f8fda3077318225f4e9bb2c2"
+      },
+      {
         "path": "docs/STATE.md",
         "type": "file",
         "mode": "100644",
@@ -4830,6 +4842,114 @@
         "object": "7d21faed308ef480eb3466e200db2a23e296eebc"
       },
       {
+        "path": "docs/screenshots_v13/after_story_mobile.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "0bb0d85c2afdce0aa71c277ec4bf6ccda55519ca"
+      },
+      {
+        "path": "docs/screenshots_v13/after_story_mobile.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "ffd5e24fa84a53ac765f12dffa4b4c33e55248c6"
+      },
+      {
+        "path": "docs/screenshots_v13/backlog_search_mobile.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "c9fc41c7cffe052ca433aa9b98317524bec0b6f6"
+      },
+      {
+        "path": "docs/screenshots_v13/backlog_search_mobile.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "0dc145454f345baa7672e09bba53dd1e99aac43e"
+      },
+      {
+        "path": "docs/screenshots_v13/gallery_after_mobile.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "a613cc08e33ed5f6003684dc63aa990f91f5bd3c"
+      },
+      {
+        "path": "docs/screenshots_v13/gallery_after_mobile.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "1bd28c8a8d580f1ad825f9d25cfe26c9be1d1d25"
+      },
+      {
+        "path": "docs/screenshots_v13/hub_deadline_mobile.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "a689d73e2bb890ecaf470813c74ec564e0ea93d0"
+      },
+      {
+        "path": "docs/screenshots_v13/hub_deadline_mobile.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "2edb4431790602a567176b31519337c7fed4b586"
+      },
+      {
+        "path": "docs/screenshots_v13/hub_route_locked_mobile.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "869cd0e6ccb486fba120240115760cd9585b3890"
+      },
+      {
+        "path": "docs/screenshots_v13/hub_route_locked_mobile.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "97fc8981d2745f59b348658f1459a77d314a0216"
+      },
+      {
+        "path": "docs/screenshots_v13/result_desktop_1280x720.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "8da9c0bfcc6bb466cd342cc6baab1afc4c081e23"
+      },
+      {
+        "path": "docs/screenshots_v13/result_desktop_1280x720.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "b96f6c71c2136c3009e060217b9bbd1a5ea11c71"
+      },
+      {
+        "path": "docs/screenshots_v13/result_mobile_390x763.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "ee9cc2ab5479f69fdb52100eeb507a45ef3ca788"
+      },
+      {
+        "path": "docs/screenshots_v13/result_mobile_390x763.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "fa1bfbaad91f8a5fa8e746b750ca577aa390867c"
+      },
+      {
+        "path": "docs/screenshots_v13/result_mobile_390x844.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "73e20169030eb3d03759f43df3d7b1473472b9dc"
+      },
+      {
+        "path": "docs/screenshots_v13/result_mobile_390x844.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "b0be2e1e4085dc54c64bf975ad7ff1a1f36de535"
+      },
+      {
+        "path": "docs/screenshots_v13/share_card_1080x1350.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "912042a101c5885b35eadad26267e6b4b70ed9a9"
+      },
+      {
+        "path": "docs/screenshots_v13/share_card_1080x1350.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "0c82b3bcdbff7192f7ad55b147c839a5230803b5"
+      },
+      {
         "path": "docs/source/balance_defaults.json",
         "type": "file",
         "mode": "100644",
@@ -4881,7 +5001,7 @@
         "path": "project.godot",
         "type": "file",
         "mode": "100644",
-        "object": "c1d04eda6985f4ae7bdb2f89eb96dfcc68443bc2"
+        "object": "643ed5cec4722306d5c7c5203be12be2a5d3fdab"
       },
       {
         "path": "scenes/main.tscn",
@@ -4953,7 +5073,7 @@
         "path": "scripts/main.gd",
         "type": "file",
         "mode": "100644",
-        "object": "6fc8d255fb53cc2c355ad7a385eb3cda3bdf3049"
+        "object": "3ae522425086709918a81b9e1332c2356b3ca8a6"
       },
       {
         "path": "scripts/main.gd.uid",
@@ -5127,7 +5247,7 @@
         "path": "scripts/ui/gallery_screen.gd",
         "type": "file",
         "mode": "100644",
-        "object": "00ce8416b12b63da1c6cadd43ab47d70e025a52f"
+        "object": "25b2f572d926dec21dd2565b1553813c40f73f43"
       },
       {
         "path": "scripts/ui/gallery_screen.gd.uid",
@@ -5139,7 +5259,7 @@
         "path": "scripts/ui/hub_screen.gd",
         "type": "file",
         "mode": "100644",
-        "object": "a840fd99a041df13ea7ad8c52ba22dc2f875ef81"
+        "object": "73697aa7353d0026f49fbd5f2cc255fd3718de43"
       },
       {
         "path": "scripts/ui/hub_screen.gd.uid",
@@ -5199,7 +5319,7 @@
         "path": "scripts/ui/result_screen.gd",
         "type": "file",
         "mode": "100644",
-        "object": "9c50e28ec4c49c104ca17096d0f47d034a089ce8"
+        "object": "ae0296510c381d7e51b46af0c4eadf9ce10974f2"
       },
       {
         "path": "scripts/ui/result_screen.gd.uid",
@@ -5244,6 +5364,18 @@
         "object": "18674a7f8ee20ceb7681f0268034c63dd1858000"
       },
       {
+        "path": "scripts/ui/share_card.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "e1b3015baa2e823957b972ad7ee31886c5b09e99"
+      },
+      {
+        "path": "scripts/ui/share_card.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "977a2b1cf1aa35a61ed264a6dbd6ce78b6c41fb3"
+      },
+      {
         "path": "scripts/ui/story_guide_screen.gd",
         "type": "file",
         "mode": "100644",
@@ -5259,7 +5391,7 @@
         "path": "scripts/ui/story_screen.gd",
         "type": "file",
         "mode": "100644",
-        "object": "a46b0b988d48dd670f1c8ef7fdfb7b7759516bed"
+        "object": "d1204a34babd10b34b88c9bc70f2c23e0b17ef13"
       },
       {
         "path": "scripts/ui/story_screen.gd.uid",
@@ -5271,7 +5403,7 @@
         "path": "scripts/ui/title_screen.gd",
         "type": "file",
         "mode": "100644",
-        "object": "316586dd9f0714b9e5834d52cac5f8bdc9b1c7d3"
+        "object": "8e07db06220817c5d017a903227049ca33b476e6"
       },
       {
         "path": "scripts/ui/title_screen.gd.uid",
@@ -5304,10 +5436,22 @@
         "object": "4fad95346f5c75e70357defb5a1522a8e41f5806"
       },
       {
+        "path": "test/mini_probe.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "952acd9d8f80516bd23522cdb64fa50443e5a2f0"
+      },
+      {
+        "path": "test/mini_probe.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "978a1b3c8672789b50499ca0724e1e484754d06b"
+      },
+      {
         "path": "test/test_suite.gd",
         "type": "file",
         "mode": "100644",
-        "object": "21fa0021f0df145d5796f2aae63e033a9a611042"
+        "object": "2e5a858f2bf0abb34985e01d5a156b770dc5e0d6"
       },
       {
         "path": "test/test_suite.gd.uid",
@@ -5412,6 +5556,18 @@
         "object": "f1a3aceecc28aa59d4edb56ed1f2280db45456d3"
       },
       {
+        "path": "tests/make_after_code.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "6eb26d5849ce5dd61d7ea769a52bda94d71c6ad8"
+      },
+      {
+        "path": "tests/make_after_code.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "7c4ac779942241311b2a42daea91177c61d49ccf"
+      },
+      {
         "path": "tests/new_features_probe.gd",
         "type": "file",
         "mode": "100644",
@@ -5506,6 +5662,30 @@
         "type": "file",
         "mode": "100644",
         "object": "135d9ac5386bab52d2dac584f1835be751af3262"
+      },
+      {
+        "path": "tests/v13_probe.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "4bda176932ff58deff9785dc715fe74d8d6d90f6"
+      },
+      {
+        "path": "tests/v13_probe.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "01a45b835350d46c292db06be3321906e8edee62"
+      },
+      {
+        "path": "tests/v13_shots.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "ff2d78cd2b1aaec29d7ab0a3d7fe8ce064af2233"
+      },
+      {
+        "path": "tests/v13_shots.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "164c1aef7a6adf5353816a03292880c804c49a77"
       },
       {
         "path": "tools/build_cjk_font.py",
@@ -5793,12 +5973,12 @@
         "path": "web/loading.html",
         "type": "file",
         "mode": "100644",
-        "object": "a59866f222c205e491d153e71cde6019db9de6fe"
+        "object": "dac296a073fd91de74aa85b18666d17f9210705e"
       }
     ]
   },
   "build": {
-    "snapshotId": "sha256:3dfa64aa8a0a47a22d576be0685b589fea9ff4635ea6af0df210dbb239d2a00d",
+    "snapshotId": "sha256:60f3d88dcdc7f3a7ac85c0b6df9b832d0e2fd6c70248f016f8097215bfc41aff",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -5806,26 +5986,26 @@
         "debug": "sha256:08962aefef811b603541d7951ac67ef00413aad2d978855183c28adee98f626a",
         "release": "sha256:d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
       },
-      "runtimeDigest": "sha256:216f901722177c4a18661904917af742231dcf4d55eabf794ce5c4ba5bfb69e7"
+      "runtimeDigest": "sha256:6f208a0f5fc6c8642ea243c46936c6dd638480eca36cc95293a614072547d1d9"
     },
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:3dfa64aa8a0a47a22d576be0685b589fea9ff4635ea6af0df210dbb239d2a00d",
+      "snapshotId": "sha256:60f3d88dcdc7f3a7ac85c0b6df9b832d0e2fd6c70248f016f8097215bfc41aff",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:fe2c7a752a63dee71ff8c3d6d4ba0127c47805a409a622b1b0af4006286b79a5",
         "index.apple-touch-icon.png": "sha256:e3ef6a068177888758cdcaa8c0facfa1d03a2d2f7e81e7a211228358cf7c2f1b",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:d950bb0c2bc272ff821a73ed75898fb3c52db3b3d57629e84e1399e416843422",
+        "index.html": "sha256:ec68ded7f9ac95e0a5e893093dbe0b7946d1b6e757052c08df2029ac13045466",
         "index.icon.png": "sha256:74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:806fccf62a2dbfcfab191b20dd3f1c21555c55237d15b906cf6c19ff00de1ca5",
+        "index.pck": "sha256:6027b8d5aec1f37ce68ed76777dc080a708e008f7c11867df7c8aa65989ed66a",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9356a792cc078a2664cf9099dee6aa737ccc8ca6ef99952e860a9e47c7c38d37"
       },
-      "digest": "sha256:c9d0c7aaeb44189d90b9358aa99357147311f0319c49c48d661328c52a59a264"
+      "digest": "sha256:d5ffd5ffc09e15ed9ae16e2e7c2d8c6cbf2ddfcc940d8eec60c2c72725183a10"
     }
   },
   "artifacts": {
@@ -5834,8 +6014,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/806fccf62a2dbfcfab191b20dd3f1c21555c55237d15b906cf6c19ff00de1ca5.pck",
-      "sha256": "sha256:806fccf62a2dbfcfab191b20dd3f1c21555c55237d15b906cf6c19ff00de1ca5"
+      "path": "/manus-storage/public/game/sha256/6027b8d5aec1f37ce68ed76777dc080a708e008f7c11867df7c8aa65989ed66a.pck",
+      "sha256": "sha256:6027b8d5aec1f37ce68ed76777dc080a708e008f7c11867df7c8aa65989ed66a"
     }
   },
   "files": {
@@ -5844,7 +6024,7 @@
     "index.apple-touch-icon.png": "sha256:e3ef6a068177888758cdcaa8c0facfa1d03a2d2f7e81e7a211228358cf7c2f1b",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:41677893cc1d2981e8241c0e2f529798dea07b9839fbf5e6a8005ee7ec88c856",
+    "index.html": "sha256:120f5a871573d9c1d726cffbf8f81b3bd2bb859d34b8c11847564103a2982b88",
     "index.icon.png": "sha256:74dc24b9e99b814057d919e94163f0fbbf36215b1fddd6482e802d6e5bf94728",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

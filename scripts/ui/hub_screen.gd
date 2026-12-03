@@ -639,6 +639,16 @@ func _cmd_header(title: String, sub: String, back: bool) -> void:
 		v.add_child(UI.label(sub, 12 if _short else 14, UI.INK_FAINT, "medium"))
 	h.add_child(v)
 	cmd_box.add_child(h)
+	var rh: String = game.route_heroine()
+	if rh != "":
+		cmd_box.add_child(UI.label("ルート固定：%s（%s）" % [Cast.display_name(rh), "恋愛" if game.route_mode() == "r" else "友情"], 12 if _short else 13,
+			Cast.color_of(rh), "bold"))
+	elif game.route == "":
+		var left: int = int(Cal.day_of(9, 30)) - int(game.day)
+		if left > 0:
+			cmd_box.add_child(UI.label("ルート選択まで、あと%d日（9/30期限）" % left, 12 if _short else 13, UI.CORAL, "bold"))
+		elif left == 0:
+			cmd_box.add_child(UI.label("今日がルート選択の期限です", 12 if _short else 13, UI.CORAL, "bold"))
 	cmd_box.add_child(UI.hsep())
 
 func _cmd_button(title: String, desc: String, color: Color, cb: Callable, enabled: bool = true, badge: String = "", face_id: String = "") -> void:
@@ -840,7 +850,8 @@ func _show_route_menu() -> void:
 		_cmd_button("%s と友情を結ぶ" % Cast.display_name(hid), "対等な仲間としての一年へ", Cast.color_of(hid).lightened(0.2), func() -> void: _confirm_route(h, "f"), true, "友情", hid)
 
 func _confirm_route(h: String, mode: String) -> void:
-	var dlg: Control = host.open_screen("res://scripts/ui/confirm_dialog.gd", {"title": "想いの行き先を決める", "body": "%sと%sの物語を歩みます。\nこの選択は年度末まで変えられません。" % [Cast.display_name(h), "恋愛" if mode == "r" else "友情"], "options": ["決める", "考え直す"]})
+	var body := "%sと%sの物語を歩みます。\nこの選択は年度末まで変えられません。\n他の相手の恋愛・友情ルートは選べなくなります。\n（ギャラリー・回収の記録は引き継がれます）" % [Cast.display_name(h), "恋愛" if mode == "r" else "友情"]
+	var dlg: Control = host.open_screen("res://scripts/ui/confirm_dialog.gd", {"title": "想いの行き先を決める", "body": body, "options": ["決める", "考え直す"]})
 	var r: int = await dlg.chosen
 	if r == 0:
 		await _emit("route", "%s:%s" % [h, mode], true)

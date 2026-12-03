@@ -12,7 +12,7 @@
   <meta name="format-detection" content="telephone=no">
   
   
-  <script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/806fccf62a2dbfcfab191b20dd3f1c21555c55237d15b906cf6c19ff00de1ca5.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
+  <script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/public/game/sha256/6027b8d5aec1f37ce68ed76777dc080a708e008f7c11867df7c8aa65989ed66a.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
 <script>
     // プラットフォーム既定のマニフェストは旧プロジェクト名を返すため、
     // このアプリ自身の名前・アイコンでマニフェストを生成する。
@@ -174,6 +174,39 @@
       } catch (error) {
         return 'failed';
       }
+    };
+    // エンディングシェアカード。Godot から data:image/png;base64,... を受け取る。
+    window.smgDownloadDataUrl = function (dataUrl, filename) {
+      try {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename || 'smash-girls-ending.png';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return 'downloaded';
+      } catch (error) {
+        return 'failed';
+      }
+    };
+    window.smgShareImage = async function (dataUrl, filename) {
+      const name = filename || 'smash-girls-ending.png';
+      try {
+        const blob = await (await fetch(dataUrl)).blob();
+        const file = new File([blob], name, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            files: [file],
+            title: 'スマッシュ・ガールズ',
+            text: '一年間の記録をシェアします。'
+          });
+          return 'shared';
+        }
+      } catch (error) {
+        if (error && error.name === 'AbortError') return 'cancelled';
+      }
+      return window.smgDownloadDataUrl(dataUrl, name);
     };
   </script>
   <script>
@@ -374,7 +407,7 @@
   </script>
   <script>
     (() => {
-      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":67733000,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":67760936,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       const threads = false;
       const canvas = document.getElementById('canvas');
       const loading = document.getElementById('loading');

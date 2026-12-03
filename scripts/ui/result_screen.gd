@@ -60,6 +60,20 @@ func _ready() -> void:
 		g.add_child(_rel_card(hid))
 	v.add_child(UI.scroll(g))
 	v.add_child(UI.hsep())
+	var extra := UI.hbox(10)
+	if _is_true_end():
+		var hid := str(res.get("ending", "")).split("_")[0]
+		var after := UI.soft_button("After Storyを読む", 15 if portrait else 17, Vector2(0, 44), UI.VIOLET)
+		after.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		after.pressed.connect(func() -> void:
+			host.sfx("confirm")
+			host.play_after_story(hid, res))
+		extra.add_child(after)
+	var share := UI.soft_button("シェアカード", 15 if portrait else 17, Vector2(0, 44), UI.GOLD)
+	share.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	share.pressed.connect(_share_card)
+	extra.add_child(share)
+	v.add_child(extra)
 	var row := UI.hbox(12)
 	row.alignment = BoxContainer.ALIGNMENT_END
 	var rep := UI.soft_button("回収レポート", 15 if portrait else 17, Vector2(0, 52), UI.GOLD)
@@ -82,6 +96,43 @@ func _ready() -> void:
 	row.add_child(ttl)
 	v.add_child(row)
 	UI.fade_in(p, 0.5)
+
+func _share_card() -> void:
+	host.sfx("confirm")
+	var vp := SubViewport.new()
+	vp.size = Vector2i(1080, 1350)
+	vp.transparent_bg = false
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.gui_disable_input = true
+	add_child(vp)
+	var card: Control = load("res://scripts/ui/share_card.gd").new()
+	card.setup(host, res)
+	vp.add_child(card)
+	card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var img: Image = vp.get_texture().get_image()
+	vp.queue_free()
+	if img == null or img.is_empty():
+		host.toast("シェアカードを生成できませんでした", UI.CORAL)
+		return
+	var png := img.save_png_to_buffer()
+	if png.is_empty():
+		host.toast("シェアカードを生成できませんでした", UI.CORAL)
+		return
+	if OS.has_feature("web"):
+		var data := "data:image/png;base64," + Marshalls.raw_to_base64(png)
+		var arg := JSON.stringify(data)
+		var js := "window.smgShareImage ? window.smgShareImage(%s, 'smash-girls-ending.png') : (window.smgDownloadDataUrl ? window.smgDownloadDataUrl(%s, 'smash-girls-ending.png') : 'failed')" % [arg, arg]
+		JavaScriptBridge.eval(js, true)
+		host.toast("シェアカードを準備しました", UI.GOLD)
+	else:
+		var path := "user://smash_girls_ending.png"
+		if img.save_png(path) == OK:
+			host.toast("シェアカードを保存しました: %s" % ProjectSettings.globalize_path(path), UI.GOLD)
+		else:
+			host.toast("シェアカードを保存できませんでした", UI.CORAL)
 
 func _rank_color() -> Color:
 	match _rank:

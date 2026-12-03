@@ -181,6 +181,24 @@ func play_event(eid: String, is_replay: bool = false) -> void:
 	if not is_replay:
 		game.mark_seen(eid)
 
+## After Storyを再生し、結果画面またはギャラリーへ戻す。
+## 呼び出し元の画面は play_event 内で破棄されるため、待機は main 側で行う。
+func play_after_story(hid: String, return_args: Dictionary = {}, reopen_gallery: bool = false) -> void:
+	var eid: String = game.after_event(hid)
+	if eid == "":
+		toast("After Storyを開けませんでした", UI.CORAL)
+		return
+	await play_event(eid, true)
+	if reopen_gallery:
+		show_title()
+		open_screen("res://scripts/ui/gallery_screen.gd", {"tab": 3})
+	elif return_args.is_empty():
+		show_title()
+	else:
+		var s: Control = load("res://scripts/ui/result_screen.gd").new()
+		s.setup(self, return_args)
+		set_screen(s)
+
 # ================================================================ セーブ
 func save_summary() -> Dictionary:
 	return {"label": Cal.date_label(game.day), "route": game.route_label(), "team": int(game.team), "playtime": int(game.playtime), "heroine": game.route_heroine()}

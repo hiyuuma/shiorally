@@ -479,7 +479,8 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
-        "scripts/data/asset_manifest.gd"
+        "scripts/data/asset_manifest.gd",
+        "scripts/ui/share_card.gd"
       ],
       "regions": [],
       "sha256": "sha256:8132491b01f81dd0ff32eff44b0af4ec1a2e442133b29b84455d29b15b74e3ca",
@@ -489,7 +490,8 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
-        "scripts/data/asset_manifest.gd"
+        "scripts/data/asset_manifest.gd",
+        "scripts/ui/share_card.gd"
       ],
       "used": true,
       "usedBy": []
@@ -7835,9 +7837,9 @@
         "sourcePaths": []
       }
     ],
-    "pckSha256": "sha256:806fccf62a2dbfcfab191b20dd3f1c21555c55237d15b906cf6c19ff00de1ca5",
+    "pckSha256": "sha256:6027b8d5aec1f37ce68ed76777dc080a708e008f7c11867df7c8aa65989ed66a",
     "profile": "release",
-    "sourceFingerprint": "sha256:fe63eaebd78b8faa2f3702c49ec224c7d866880f4b8d24b421c9cd602ef0869d"
+    "sourceFingerprint": "sha256:5d08ba653200c982a3eeb7ab9eb15338354f07a1aaa83354fc8b870aeba1a11c"
   },
   "procedures": {},
   "summary": {
@@ -7964,6 +7966,7 @@
         {
           "id": "school_year_backgrounds",
           "reasons": [
+            "incomplete_review_inputs",
             "stale_rendered_evidence"
           ],
           "status": "unresolved"

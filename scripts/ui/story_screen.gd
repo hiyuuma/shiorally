@@ -58,6 +58,9 @@ var _skip := false
 var _hidden := false
 var _running := false
 var _history: Array = []
+var _log_search := ""
+var _log_list: VBoxContainer
+var _log_count: Label
 var _auto_timer := 0.0
 var _speaker := ""
 var _cur_read := false
@@ -1153,34 +1156,34 @@ func _show_log() -> void:
 	p.add_child(v)
 	var head := UI.hbox(10)
 	head.add_child(UI.title_label("バックログ", 26, Color.WHITE))
-	var count := UI.label("%d件" % _history.size(), 14, Color(1, 1, 1, 0.55), "bold")
-	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(count)
+	_log_count = UI.label("%d件" % _history.size(), 14, Color(1, 1, 1, 0.55), "bold")
+	_log_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(_log_count)
 	head.add_child(UI.spacer(0, 0, true))
 	var close := UI.ghost_button("閉じる", 18, Vector2(110, 44))
 	close.pressed.connect(_close_log)
 	head.add_child(close)
 	v.add_child(head)
+	var search := LineEdit.new()
+	search.placeholder_text = "話者・セリフを検索"
+	search.text = _log_search
+	search.custom_minimum_size = Vector2(0, 42)
+	search.add_theme_font_size_override("font_size", 16)
+	search.add_theme_font_override("font", UI.medium_font())
+	search.add_theme_color_override("font_color", Color.WHITE)
+	search.add_theme_color_override("font_placeholder_color", Color(1, 1, 1, 0.4))
+	search.add_theme_color_override("caret_color", UI.GOLD)
+	search.add_theme_stylebox_override("normal", UI.box(Color(1, 1, 1, 0.08), 12, Color(1, 1, 1, 0.2), 1, false, Vector4(12, 6, 12, 6)))
+	search.add_theme_stylebox_override("focus", UI.box(Color(1, 1, 1, 0.12), 12, UI.GOLD, 1, false, Vector4(12, 6, 12, 6)))
+	search.text_changed.connect(func(t: String) -> void:
+		_log_search = t
+		_fill_log())
+	v.add_child(search)
 	v.add_child(UI.hsep(Color(1, 1, 1, 0.15)))
-	var list := UI.vbox(18)
-	var sc := UI.scroll(list)
+	_log_list = UI.vbox(18)
+	var sc := UI.scroll(_log_list)
 	v.add_child(sc)
-	for h: Dictionary in _history:
-		var row := UI.hbox(12)
-		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var dot := PanelContainer.new()
-		dot.custom_minimum_size = Vector2(9, 9)
-		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		dot.add_theme_stylebox_override("panel", UI.box((h.color as Color).lightened(0.2), 5, Color(0, 0, 0, 0), 0, false, Vector4.ZERO))
-		row.add_child(dot)
-		var nm := UI.label(str(h.who), 18, (h.color as Color).lightened(0.35), "bold")
-		nm.custom_minimum_size = Vector2(96 if not _portrait else 70, 0)
-		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		row.add_child(nm)
-		var body := UI.wrap_label(str(h.text), 19, Color(0.9, 0.93, 1.0))
-		body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(body)
-		list.add_child(row)
+	_fill_log()
 	var hint := UI.label("画面外タップ / Esc / Enter で閉じる", 13, Color(1, 1, 1, 0.42))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(hint)
@@ -1192,6 +1195,38 @@ func _show_log() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	sc.scroll_vertical = int(sc.get_v_scroll_bar().max_value)
+
+func _fill_log() -> void:
+	if _log_list == null or not is_instance_valid(_log_list):
+		return
+	UI.clear(_log_list)
+	var q := _log_search.strip_edges().to_lower()
+	var shown := 0
+	for h: Dictionary in _history:
+		var who := str(h.who)
+		var text := str(h.text)
+		if q != "" and not (who.to_lower().contains(q) or text.to_lower().contains(q)):
+			continue
+		shown += 1
+		var row := UI.hbox(12)
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var dot := PanelContainer.new()
+		dot.custom_minimum_size = Vector2(9, 9)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		dot.add_theme_stylebox_override("panel", UI.box((h.color as Color).lightened(0.2), 5, Color(0, 0, 0, 0), 0, false, Vector4.ZERO))
+		row.add_child(dot)
+		var nm := UI.label(who, 18, (h.color as Color).lightened(0.35), "bold")
+		nm.custom_minimum_size = Vector2(96 if not _portrait else 70, 0)
+		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		row.add_child(nm)
+		var body := UI.wrap_label(text, 19, Color(0.9, 0.93, 1.0))
+		body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(body)
+		_log_list.add_child(row)
+	if shown == 0:
+		_log_list.add_child(UI.label("該当するログがありません。", 16, Color(1, 1, 1, 0.55), "medium"))
+	if _log_count != null and is_instance_valid(_log_count):
+		_log_count.text = "%d件 / 全%d件" % [shown, _history.size()]
 
 func _close_log() -> void:
 	if log_panel != null:

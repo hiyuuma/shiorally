@@ -159,6 +159,39 @@
         return 'failed';
       }
     };
+    // エンディングシェアカード。Godot から data:image/png;base64,... を受け取る。
+    window.smgDownloadDataUrl = function (dataUrl, filename) {
+      try {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename || 'smash-girls-ending.png';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return 'downloaded';
+      } catch (error) {
+        return 'failed';
+      }
+    };
+    window.smgShareImage = async function (dataUrl, filename) {
+      const name = filename || 'smash-girls-ending.png';
+      try {
+        const blob = await (await fetch(dataUrl)).blob();
+        const file = new File([blob], name, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            files: [file],
+            title: 'スマッシュ・ガールズ',
+            text: '一年間の記録をシェアします。'
+          });
+          return 'shared';
+        }
+      } catch (error) {
+        if (error && error.name === 'AbortError') return 'cancelled';
+      }
+      return window.smgDownloadDataUrl(dataUrl, name);
+    };
   </script>
   <script>
     // Published builds remap index.wasm/index.pck to /manus-storage/ URLs.

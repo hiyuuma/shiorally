@@ -40,12 +40,14 @@ var action_log: Array = []             # 行動ログ（最近の成長など）
 var playtime := 0.0
 var meta := {}                    # 追加情報（試合記録など）
 var _date_data := {}
+var _after_data := {}
 
 func _ready() -> void:
 	roster = _load_json("res://config/roster.json")
 	var s := _load_json("res://config/story.json")
 	story = s.get("events", {})
 	_ensure_date_data()
+	_ensure_after_data()
 
 func _load_json(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
@@ -59,6 +61,11 @@ func _ensure_date_data() -> void:
 	if not _date_data.is_empty():
 		return
 	_date_data = _load_json("res://config/date_scenes.json")
+
+func _ensure_after_data() -> void:
+	if not _after_data.is_empty():
+		return
+	_after_data = _load_json("res://config/after_stories.json")
 
 func date_spots() -> Array:
 	_ensure_date_data()
@@ -133,6 +140,34 @@ func date_event(h: String, spot_id: String) -> String:
 	ops.append(["say", "narr", "", str(s.get("outro", ""))])
 	ops.append(["hide", h])
 	story[eid] = {"ops": ops, "labels": labels}
+	return eid
+
+func after_story(h: String) -> Dictionary:
+	_ensure_after_data()
+	var stories: Dictionary = _after_data.get("stories", {})
+	return (stories.get(h, {}) as Dictionary).duplicate(true)
+
+func after_title(h: String) -> String:
+	return str(after_story(h).get("title", "After Story"))
+
+func after_event(h: String) -> String:
+	if not Cast.HEROINES.has(h):
+		return ""
+	var data := after_story(h)
+	if data.is_empty():
+		return ""
+	var eid := "__after_%s" % h
+	var ops: Array = []
+	ops.append(["title", after_title(h)])
+	ops.append(["bgm", str(data.get("bgm", "intimate"))])
+	ops.append(["bg", str(data.get("bg", "community"))])
+	ops.append(["show", h, "smile", "center"])
+	for line: Variant in data.get("lines", []):
+		if line is Array and (line as Array).size() >= 3:
+			ops.append(["say", str(line[0]), str(line[1]), str(line[2])])
+	ops.append(["say", "narr", "", str(data.get("closing", ""))])
+	ops.append(["hide", h])
+	story[eid] = {"ops": ops, "labels": {}}
 	return eid
 
 func date_memories() -> Array:
